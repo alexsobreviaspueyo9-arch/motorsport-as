@@ -4,12 +4,14 @@ import { configError, supabase } from "./supabase";
 import Login from "./Login";
 import Sessions from "./Sessions";
 import SessionView from "./SessionView";
+import Tunnel from "./tunnel/Tunnel";
 import type { Session } from "./supabase";
 
 export default function App() {
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState<Session | null>(null);
+  const [tab, setTab] = useState<"telemetry" | "tunnel">("telemetry");
 
   useEffect(() => {
     if (configError) return;
@@ -27,7 +29,15 @@ export default function App() {
   return (
     <>
       <header>
-        <strong>Motorsport AS</strong>
+        <nav>
+          <strong>Motorsport AS</strong>
+          {auth && (
+            <>
+              <button className={`tab ${tab === "telemetry" ? "on" : ""}`} onClick={() => setTab("telemetry")}>Telemetría</button>
+              <button className={`tab ${tab === "tunnel" ? "on" : ""}`} onClick={() => setTab("tunnel")}>Túnel de viento</button>
+            </>
+          )}
+        </nav>
         {auth && (
           <span>
             {auth.user.email}
@@ -37,7 +47,7 @@ export default function App() {
           </span>
         )}
       </header>
-      {!auth ? <Login /> : open ? <SessionView session={open} onBack={() => setOpen(null)} /> : <Sessions onOpen={setOpen} />}
+      {!auth ? <Login /> : tab === "tunnel" ? <Tunnel /> : open ? <SessionView session={open} onBack={() => setOpen(null)} /> : <Sessions onOpen={setOpen} />}
     </>
   );
 }

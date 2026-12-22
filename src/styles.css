@@ -51,3 +51,29 @@ tr.best td.mono { color: #c8f31d; font-weight: 600; }
 .uplot { font-family: inherit; color: #c9cbd2; }
 .u-legend { font-size: 12px; text-align: left; }
 .u-legend .u-marker { border-radius: 2px; }
+nav { display: flex; align-items: center; gap: 18px; }
+button.tab { background: none; color: #9a9ca5; font-weight: 500; padding: 6px 2px; border-radius: 0; border-bottom: 2px solid transparent; }
+button.tab.on { color: #e8e8ea; border-bottom-color: #c8f31d; }
+.card.tunnel { max-width: 1280px; }
+.tunnel-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+@media (max-width: 1000px) { .tunnel-grid { grid-template-columns: 1fr; } }
+.tunnel-canvas { width: 100%; height: auto; border-radius: 8px; display: block; background: #111318; }
+.readout { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+.readout div { background: #111318; border: 1px solid #2a2d35; border-radius: 8px; padding: 8px 10px; }
+.readout small { display: block; color: #9a9ca5; font-size: 12px; }
+.readout strong { font-size: 22px; font-family: ui-monospace, monospace; }
+.readout strong.state { font-size: 15px; font-family: inherit; }
+.controls h3 { font-size: 14px; margin: 16px 0 6px; color: #c9cbd2; }
+.slider { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; font-size: 13px; color: #9a9ca5; }
+.slider strong { color: #e8e8ea; }
+.slider input { width: 100%; accent-color: #c8f31d; padding: 0; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; }
+.seg { display: flex; gap: 0; margin-bottom: 8px; }
+.seg button { flex: 1; background: #111318; color: #9a9ca5; border: 1px solid #343843; border-radius: 0; }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+.seg button.on { background: #c8f31d; color: #111; }
+.wide-btn { width: 100%; margin: 8px 0; }
+.sweep { margin-top: 20px; border-top: 1px solid #2a2d35; padding-top: 14px; }
+.sweep-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sweep-chart svg { width: 100%; height: auto; background: #111318; border-radius: 8px; }

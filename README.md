@@ -30,3 +30,11 @@ En una sesión, elige **A** (referencia) y **B** (la vuelta a analizar). Debajo 
 - Delta B − A frente a distancia y los 3 tramos de 200 m donde B pierde más tiempo.
 - Velocidad, acelerador, freno, marcha y volante de las dos vueltas frente a distancia (cursor sincronizado; arrastra para hacer zoom, doble clic para deshacerlo).
 - Mapa x/z de A coloreado por velocidad, con un punto que sigue al ratón.
+
+## Túnel de viento 2D
+
+Pestaña **Túnel de viento**: simulación de fluidos Lattice Boltzmann D2Q9 con LES de Smagorinsky (400×200 celdas,
+Re ≈ 2.400) en un Web Worker (`src/tunnel/`). Perfil NACA 4 dígitos editable, ángulo de ataque, flap, alerón
+invertido y efecto suelo con suelo móvil. Muestra presión (Cp, media en el tiempo) o velocidad, partículas, CL, CD,
+eficiencia y un barrido de ángulos (−4° a 20°) para ver la entrada en pérdida. Es 2D y de Reynolds bajo: tendencias
+reales, valores no.
