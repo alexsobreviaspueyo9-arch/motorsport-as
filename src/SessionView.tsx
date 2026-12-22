@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { supabase, type Session } from "./supabase";
 import { checkLap, formatLapTime, lapsFromFile, toRow, type LapMessage, type LapRow } from "./lap";
+import Viewer, { type ViewerLap } from "./Viewer";
 
 const SIM_URL = ((import.meta.env.VITE_SIM_URL as string | undefined) || "http://localhost:3000").replace(/\/+$/, "");
 const SIM_ORIGIN = new URL(SIM_URL).origin;
@@ -11,6 +12,9 @@ export default function SessionView({ session, onBack }: { session: Session; onB
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const simRef = useRef<Window | null>(null);
+  const [selA, setSelA] = useState<string | null>(null);
+  const [selB, setSelB] = useState<string | null>(null);
+  const [full, setFull] = useState<Record<string, LapMessage>>({});
 
   const load = useCallback(async () => {
     const { data, error } = await supabase
@@ -25,6 +29,39 @@ export default function SessionView({ session, onBack }: { session: Session; onB
   useEffect(() => {
     load();
   }, [load]);
+
+  // Por defecto, A = la mejor vuelta válida
+  useEffect(() => {
+    if (selA || !laps?.length) return;
+    const valid = laps.filter((l) => l.valid && l.lap_time_ms);
+    const pick = (valid.length ? valid : laps).reduce((b, l) => ((l.lap_time_ms ?? Infinity) < (b.lap_time_ms ?? Infinity) ? l : b));
+    setSelA(pick.id);
+  }, [laps, selA]);
+
+  // Descarga los canales de las vueltas elegidas (solo una vez cada una)
+  useEffect(() => {
+    const want = [selA, selB].filter((id): id is string => !!id && !full[id]);
+    if (!want.length) return;
+    supabase
+      .from("laps")
+      .select("id, schema_version, meta, channels")
+      .in("id", want)
+      .then(({ data, error }) => {
+        if (error) return setError(error.message);
+        setFull((f) => {
+          const next = { ...f };
+          for (const r of data ?? []) next[r.id] = { type: "motorsportas:lap", schemaVersion: r.schema_version, meta: r.meta, channels: r.channels };
+          return next;
+        });
+      });
+  }, [selA, selB, full]);
+
+  const label = (id: string) => {
+    const l = laps?.find((x) => x.id === id);
+    return l ? `Vuelta ${l.lap_number} (${DRIVER_LABEL[l.driver] ?? l.driver})` : "";
+  };
+  const viewA: ViewerLap | null = selA && full[selA] ? { label: label(selA), lap: full[selA] } : null;
+  const viewB: ViewerLap | null = selB && selB !== selA && full[selB] ? { label: label(selB), lap: full[selB] } : null;
 
   /** Guarda vueltas ya validadas; las repetidas (misma fecha y número) se ignoran */
   const save = useCallback(
@@ -121,6 +158,8 @@ export default function SessionView({ session, onBack }: { session: Session; onB
         <table>
           <thead>
             <tr>
+              <th title="Vuelta de referencia">A</th>
+              <th title="Vuelta a comparar">B</th>
               <th>Vuelta</th>
               <th>Tiempo</th>
               <th>Piloto</th>
@@ -132,6 +171,19 @@ export default function SessionView({ session, onBack }: { session: Session; onB
           <tbody>
             {laps.map((l) => (
               <tr key={l.id} className={l.lap_time_ms === best ? "best" : undefined}>
+                <td>
+                  <input type="radio" name="selA" checked={selA === l.id} onChange={() => setSelA(l.id)} aria-label="Referencia A" />
+                </td>
+                <td>
+                  <input
+                    type="radio"
+                    name="selB"
+                    checked={selB === l.id}
+                    onChange={() => setSelB(l.id)}
+                    onClick={() => selB === l.id && setSelB(null)}
+                    aria-label="Comparar B"
+                  />
+                </td>
                 <td>{l.lap_number ?? "—"}</td>
                 <td className="mono">{formatLapTime(l.lap_time_ms)}</td>
                 <td>{DRIVER_LABEL[l.driver] ?? l.driver}</td>
@@ -149,6 +201,9 @@ export default function SessionView({ session, onBack }: { session: Session; onB
           </tbody>
         </table>
       )}
+      {laps && laps.length > 0 && <p className="muted small">Elige A (referencia) y B (la que quieres analizar). Vuelve a pulsar B para quitarla.</p>}
+      {viewA && <Viewer a={viewA} b={viewB} />}
+      {selA && !viewA && <p>Cargando canales…</p>}
     </main>
   );
 }

@@ -23,3 +23,10 @@ Las vueltas vienen del simulador `librecorsa-telemetry` (contrato en su `TELEMET
 2. En la web, entra en una sesión y pulsa **Abrir simulador**: abre `/play?telemetry=1` en otra ventana.
 3. Cada vuelta completa llega por `postMessage` (`motorsportas:lap`), se valida (origen, `type`, `schemaVersion`, canales) y se guarda en la sesión.
 4. **Importar JSON (F9)** sube un archivo descargado con F9. Las vueltas repetidas se ignoran.
+
+## Visor
+
+En una sesión, elige **A** (referencia) y **B** (la vuelta a analizar). Debajo salen:
+- Delta B − A frente a distancia y los 3 tramos de 200 m donde B pierde más tiempo.
+- Velocidad, acelerador, freno, marcha y volante de las dos vueltas frente a distancia (cursor sincronizado; arrastra para hacer zoom, doble clic para deshacerlo).
+- Mapa x/z de A coloreado por velocidad, con un punto que sigue al ratón.
