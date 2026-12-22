@@ -19,3 +19,13 @@ button:disabled { opacity: 0.5; }
 ul { list-style: none; padding: 0; margin: 16px 0 0; }
 li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #2a2d35; }
 li small { color: #9a9ca5; }
+.actions { display: flex; gap: 10px; margin-bottom: 12px; }
+label.button { padding: 10px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+label.button.secondary { color: #c8f31d; border: 1px solid #c8f31d; }
+li.clickable { cursor: pointer; }
+li.clickable:hover span { color: #c8f31d; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #2a2d35; }
+th { color: #9a9ca5; font-weight: 500; }
+td.mono { font-family: ui-monospace, monospace; }
+tr.best td.mono { color: #c8f31d; font-weight: 600; }

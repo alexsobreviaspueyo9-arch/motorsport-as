@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase, type Session } from "./supabase";
 
-export default function Sessions() {
+export default function Sessions({ onOpen }: { onOpen: (s: Session) => void }) {
   const [items, setItems] = useState<Session[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [title, setTitle] = useState("");
@@ -40,7 +40,7 @@ export default function Sessions() {
       {items?.length === 0 && <p className="empty">Aún no hay sesiones.</p>}
       <ul>
         {items?.map((s) => (
-          <li key={s.id}>
+          <li key={s.id} className="clickable" onClick={() => onOpen(s)}>
             <span>{s.title}</span>
             <small>{new Date(s.created_at).toLocaleString("es-ES")}</small>
           </li>

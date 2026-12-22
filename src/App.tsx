@@ -3,10 +3,13 @@ import type { Session as AuthSession } from "@supabase/supabase-js";
 import { configError, supabase } from "./supabase";
 import Login from "./Login";
 import Sessions from "./Sessions";
+import SessionView from "./SessionView";
+import type { Session } from "./supabase";
 
 export default function App() {
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState<Session | null>(null);
 
   useEffect(() => {
     if (configError) return;
@@ -34,7 +37,7 @@ export default function App() {
           </span>
         )}
       </header>
-      {auth ? <Sessions /> : <Login />}
+      {!auth ? <Login /> : open ? <SessionView session={open} onBack={() => setOpen(null)} /> : <Sessions onOpen={setOpen} />}
     </>
   );
 }

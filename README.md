@@ -7,7 +7,7 @@ Las vueltas vienen del simulador `librecorsa-telemetry` (contrato en su `TELEMET
 
 1. `npm install`
 2. Copia `.env.example` a `.env` y pon la URL y la clave anon de Supabase.
-3. Ejecuta `supabase/schema.sql` en el SQL Editor de Supabase (una vez).
+3. Ejecuta `supabase/schema.sql` y luego `supabase/002_lap_key.sql` en el SQL Editor de Supabase (una vez cada uno).
 4. `npm run dev` → http://localhost:5173
 
 ## Supabase
@@ -16,3 +16,10 @@ Las vueltas vienen del simulador `librecorsa-telemetry` (contrato en su `TELEMET
 - Cuando tengas tu cuenta creada, desactiva los registros nuevos (Authentication → Sign In / Providers → Allow new users to sign up).
 - Tablas: `sessions`, `laps` (meta + canales en JSONB), `notes`. RLS: cada usuario solo ve lo suyo.
 - Una vuelta ocupa ~1 MB en `laps.channels`; el plan gratis (500 MB) da para unos cientos.
+
+## Recibir vueltas del simulador
+
+1. Arranca el simulador (`npm run dev` en `librecorsa-telemetry`, puerto 3000).
+2. En la web, entra en una sesión y pulsa **Abrir simulador**: abre `/play?telemetry=1` en otra ventana.
+3. Cada vuelta completa llega por `postMessage` (`motorsportas:lap`), se valida (origen, `type`, `schemaVersion`, canales) y se guarda en la sesión.
+4. **Importar JSON (F9)** sube un archivo descargado con F9. Las vueltas repetidas se ignoran.
