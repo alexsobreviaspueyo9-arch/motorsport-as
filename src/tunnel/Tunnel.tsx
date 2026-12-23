@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { DEFAULT_WING, type WingParams } from "./geometry";
 import { GRID } from "./config";
 import type { FromWorker, ToWorker } from "./worker";
+import { makeSeeds, traceStreamlines, turbo, type Field } from "./streamlines";
+import Tunnel3D, { type Scene3DInput } from "./Tunnel3D";
 
-type View = "pressure" | "speed";
+type View = "pressure" | "speed" | "lines" | "3d";
 interface SweepRun {
   label: string;
   color: string;
@@ -32,6 +34,10 @@ const LUT_P = rampLut([...DIV_LOW, DIV_MID, ...DIV_HIGH]); // azul (baja presió
 const LUT_V = rampLut(SEQ);
 
 const N_PARTICLES = 1400;
+const VMAX = GRID.u0 * 1.8;
+const TURBO_CSS = Array.from({ length: 9 }, (_, i) => `rgb(${turbo(i / 8).join(",")})`).join(",");
+const BUCKETS = 32;
+const BUCKET_COLORS = Array.from({ length: BUCKETS }, (_, i) => `rgb(${turbo((i + 0.5) / BUCKETS).join(",")})`);
 
 export default function Tunnel() {
   const [wing, setWing] = useState<WingParams>(DEFAULT_WING);
@@ -46,6 +52,11 @@ export default function Tunnel() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const solidRef = useRef<Uint8Array | null>(null);
   const viewRef = useRef(view);
+  const fieldRef = useRef<Field | null>(null);
+  const shapesRef = useRef<{ shapes: [number, number][][]; x0: number; y0: number; ground: boolean } | null>(null);
+  const wingRef = useRef(wing);
+  wingRef.current = wing;
+  const scene3d = useRef<Scene3DInput>({ field: () => fieldRef.current, shapes: () => shapesRef.current, vmax: VMAX }).current;
   const partRef = useRef(particles);
   viewRef.current = view;
   partRef.current = particles;
@@ -68,10 +79,16 @@ export default function Tunnel() {
     for (let i = 0; i < N_PARTICLES; i++) seed(i, true);
     // Presión media en el tiempo: quita las ondas de sonido de la malla y deja el campo que importa
     const pAvg = new Float32Array(nx * ny).fill(1);
+    let lastLines = 0;
+    // Velocidad media en el tiempo para las líneas de corriente: muestra el flujo medio (como un CFD estacionario)
+    const avgUx = new Float32Array(nx * ny).fill(GRID.u0), avgUy = new Float32Array(nx * ny);
 
     w.onmessage = (e: MessageEvent<FromWorker>) => {
       const m = e.data;
-      if (m.type === "solid") solidRef.current = m.solid;
+      if (m.type === "solid") {
+        solidRef.current = m.solid;
+        shapesRef.current = { shapes: m.shapes, x0: m.x0, y0: m.y0, ground: wingRef.current.ground };
+      }
       else if (m.type === "unstable") setWarn("La simulación se ha vuelto inestable y se ha reiniciado. Prueba un ángulo menor o más altura.");
       else if (m.type === "sweepPoint") {
         setRuns((r) => {
@@ -84,9 +101,26 @@ export default function Tunnel() {
       else if (m.type === "frame") {
         setCoef({ cl: m.cl, cd: m.cd, settled: m.settled, steps: m.steps });
         const solid = solidRef.current;
+        for (let k = 0; k < nx * ny; k++) {
+          const a = m.ux[k], b = m.uy[k];
+          if (!Number.isFinite(a + b)) continue; // un fotograma inestable no debe envenenar la media
+          avgUx[k] += 0.06 * (a - avgUx[k]);
+          avgUy[k] += 0.06 * (b - avgUy[k]);
+        }
+        fieldRef.current = { nx, ny, ux: avgUx, uy: avgUy, solid };
+        if (viewRef.current === "3d") return;
+        if (viewRef.current === "lines") {
+          // Trazar las líneas cuesta: como mucho ~6 veces por segundo
+          const now = performance.now();
+          if (now - lastLines < 160) return;
+          lastLines = now;
+          drawStreamlines(ctx, canvasRef.current!, fieldRef.current, shapesRef.current);
+          lastLines = performance.now();
+          return;
+        }
         const d = img.data;
         const q = 0.5 * GRID.u0 * GRID.u0;
-        for (let k = 0; k < nx * ny; k++) pAvg[k] += 0.15 * (m.rho[k] - pAvg[k]);
+        for (let k = 0; k < nx * ny; k++) if (Number.isFinite(m.rho[k])) pAvg[k] += 0.15 * (m.rho[k] - pAvg[k]);
         // Referencia: presión media de la corriente libre a la entrada
         let ref = 0;
         for (let y = 0; y < ny; y++) ref += pAvg[y * nx + 2];
@@ -167,9 +201,23 @@ export default function Tunnel() {
       <h1>Túnel de viento 2D</h1>
       <div className="tunnel-grid">
         <div>
-          <canvas ref={canvasRef} width={1080} height={540} className="tunnel-canvas" aria-label="Flujo alrededor del alerón" />
+          <canvas
+            ref={canvasRef}
+            width={1200}
+            height={600}
+            className="tunnel-canvas"
+            style={{ display: view === "3d" ? "none" : "block" }}
+            aria-label="Flujo alrededor del alerón"
+          />
+          {view === "3d" && <Tunnel3D input={scene3d} />}
           <div className="ramp">
-            {view === "pressure" ? (
+            {view === "lines" || view === "3d" ? (
+              <>
+                <span>Velocidad 0</span>
+                <div style={{ background: `linear-gradient(to right, ${TURBO_CSS})` }} />
+                <span>{(VMAX / GRID.u0).toFixed(1)}× la del aire libre</span>
+              </>
+            ) : view === "pressure" ? (
               <>
                 <span>Baja presión (succión)</span>
                 <div style={{ background: `linear-gradient(to right, ${[...DIV_LOW, DIV_MID, ...DIV_HIGH].join(",")})` }} />
@@ -214,9 +262,16 @@ export default function Tunnel() {
             <button className={view === "pressure" ? "on" : ""} onClick={() => setView("pressure")}>Presión</button>
             <button className={view === "speed" ? "on" : ""} onClick={() => setView("speed")}>Velocidad</button>
           </div>
-          <label className="check">
-            <input type="checkbox" checked={particles} onChange={(e) => setParticles(e.target.checked)} /> Partículas
-          </label>
+          <div className="seg">
+            <button className={view === "lines" ? "on" : ""} onClick={() => setView("lines")}>Líneas de corriente</button>
+            <button className={view === "3d" ? "on" : ""} onClick={() => setView("3d")}>3D</button>
+          </div>
+          {(view === "pressure" || view === "speed") && (
+            <label className="check">
+              <input type="checkbox" checked={particles} onChange={(e) => setParticles(e.target.checked)} /> Partículas
+            </label>
+          )}
+          {view === "3d" && <p className="muted small">Arrastra para girar, rueda para acercar. El flujo es el de la simulación 2D, repetido a lo largo de la envergadura.</p>}
 
           <h3>Perfil · {naca}</h3>
           <Slider label="Ángulo de ataque" unit="°" min={-6} max={24} step={1} value={wing.aoa} onChange={(v) => set("aoa", v)} />
@@ -274,6 +329,63 @@ export default function Tunnel() {
       )}
     </main>
   );
+}
+
+/** Vista de líneas de corriente: fondo claro, alerón gris con contorno, líneas coloreadas por velocidad (turbo) */
+function drawStreamlines(
+  ctx: CanvasRenderingContext2D,
+  cv: HTMLCanvasElement,
+  f: Field,
+  sh: { shapes: [number, number][][]; x0: number; y0: number; ground: boolean } | null
+) {
+  const s = cv.width / f.nx;
+  const ch = GRID.chord;
+  ctx.fillStyle = "#f6f7f9";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  let yc = f.ny / 2;
+  if (sh) {
+    const all = sh.shapes.flat();
+    yc = sh.y0 - ((Math.max(...all.map((p) => p[1])) + Math.min(...all.map((p) => p[1]))) / 2) * ch;
+  }
+  const lines = traceStreamlines(f, makeSeeds(f.ny, yc, ch * 1.1, 60, 14), 1.2, 900);
+  ctx.lineWidth = 1.3;
+  ctx.lineCap = "round";
+  const paths = Array.from({ length: BUCKETS }, () => new Path2D());
+  for (const l of lines) {
+    for (let i = 0; i + 1 < l.n; i++) {
+      const b = Math.max(0, Math.min(BUCKETS - 1, Math.floor((l.v[i] / VMAX) * BUCKETS)));
+      if (!Number.isFinite(b) || !Number.isFinite(l.x[i + 1] + l.y[i + 1])) continue;
+      paths[b].moveTo(l.x[i] * s, l.y[i] * s);
+      paths[b].lineTo(l.x[i + 1] * s, l.y[i + 1] * s);
+    }
+  }
+  paths.forEach((p, b) => {
+    ctx.strokeStyle = BUCKET_COLORS[b];
+    ctx.stroke(p);
+  });
+  if (sh) {
+    for (const poly of sh.shapes) {
+      ctx.beginPath();
+      poly.forEach(([x, y], i) => {
+        const px = (sh.x0 + x * ch) * s, py = (sh.y0 - y * ch) * s;
+        if (i) ctx.lineTo(px, py);
+        else ctx.moveTo(px, py);
+      });
+      ctx.closePath();
+      const g = ctx.createLinearGradient(0, (yc - ch * 0.2) * s, 0, (yc + ch * 0.2) * s);
+      g.addColorStop(0, "#e4e6ea");
+      g.addColorStop(1, "#9aa0aa");
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.strokeStyle = "#2b2f36";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    if (sh.ground) {
+      ctx.fillStyle = "#9aa0aa";
+      ctx.fillRect(0, cv.height - 3, cv.width, 3);
+    }
+  }
 }
 
 function Slider(p: { label: string; unit: string; min: number; max: number; step: number; value: number; onChange: (v: number) => void }) {

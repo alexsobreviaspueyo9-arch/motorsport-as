@@ -35,6 +35,6 @@ En una sesión, elige **A** (referencia) y **B** (la vuelta a analizar). Debajo 
 
 Pestaña **Túnel de viento**: simulación de fluidos Lattice Boltzmann D2Q9 con LES de Smagorinsky (400×200 celdas,
 Re ≈ 2.400) en un Web Worker (`src/tunnel/`). Perfil NACA 4 dígitos editable, ángulo de ataque, flap, alerón
-invertido y efecto suelo con suelo móvil. Muestra presión (Cp, media en el tiempo) o velocidad, partículas, CL, CD,
+invertido y efecto suelo con suelo móvil. Vistas: presión (Cp media), velocidad con partículas, líneas de corriente coloreadas por velocidad (flujo medio) y 3D giratoria (three.js, el flujo 2D repetido a lo largo de la envergadura); CL, CD,
 eficiencia y un barrido de ángulos (−4° a 20°) para ver la entrada en pérdida. Es 2D y de Reynolds bajo: tendencias
 reales, valores no.

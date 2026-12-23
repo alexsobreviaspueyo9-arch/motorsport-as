@@ -77,3 +77,5 @@ button.tab.on { color: #e8e8ea; border-bottom-color: #c8f31d; }
 .sweep { margin-top: 20px; border-top: 1px solid #2a2d35; padding-top: 14px; }
 .sweep-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .sweep-chart svg { width: 100%; height: auto; background: #111318; border-radius: 8px; }
+.tunnel3d { width: 100%; border-radius: 8px; overflow: hidden; }
+.tunnel3d canvas { display: block; width: 100% !important; height: auto !important; }

@@ -100,6 +100,8 @@ function tick() {
       post({ type: "unstable" });
       sim.reset();
       sinceChange = sumL = sumD = count = 0;
+      setTimeout(tick, 8);
+      return;
     }
     const c = coeffs();
     const ux = sim.ux.slice(), uy = sim.uy.slice(), rho = sim.rho.slice();

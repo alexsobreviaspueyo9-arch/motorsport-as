@@ -232,7 +232,11 @@ export class Lbm {
 
   /** La simulación se ha vuelto inestable */
   unstable(): boolean {
-    const k = (this.ny >> 1) * this.nx + this.nx - 2;
-    return !Number.isFinite(this.ux[k]) || Math.abs(this.ux[k]) > 0.5;
+    for (let k = 0; k < this.n; k += 37) {
+      const u = this.ux[k];
+      if (!Number.isFinite(u) || Math.abs(u) > 0.5) return true;
+    }
+    return false;
   }
+
 }
