@@ -1,348 +1,466 @@
-import type { Lesson } from "../types";
+import type { WeekContent } from "../types";
 
-const VISOR = "Abre el **Caso 1** (o cualquier caso) y, en el visor, pulsa el botón **Neumáticos**.";
+/** Mapa de minisectores del Caso 2 (pérdida de B en cada uno, 20 minisectores de 267 m) */
+const MS = [0.003, 0, 0, 0, 0.001, 0.031, 0, 0.134, 0.665, 0.006, -0.002, -0.007, 0.132, 0.322, 0.004, 0.004, 0.001, 0, 0, 0.003];
+const FIG_MINIS = `<figure><svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="11">
+${MS.map((v, i) => {
+  const x = 20 + i * 30, h = Math.max(2, Math.abs(v) / 0.7 * 100), up = v >= 0;
+  const col = v > 0.05 ? "#e76624" : v < -0.005 ? "#c8f31d" : "#3a3e48";
+  return `<rect x="${x}" y="${up ? 120 - h : 120}" width="26" height="${h}" rx="3" fill="${col}"/><text x="${x + 13}" y="138" fill="#6d7079" text-anchor="middle">${i + 1}</text>` +
+    (Math.abs(v) > 0.05 ? `<text x="${x + 13}" y="${116 - h}" fill="#e8e9ec" text-anchor="middle">+${v.toFixed(2)}</text>` : "");
+}).join("")}
+<line x1="18" y1="120" x2="622" y2="120" stroke="#6d7079"/>
+<text x="20" y="160" fill="#9a9ca5">minisector (267 m cada uno) · altura = tiempo que pierde B frente a A en ese minisector</text>
+</svg><figcaption>Caso 2 en minisectores: casi todo es gris (igual). La pérdida está en cuatro minisectores: 8-9 (la T4) y 13-14 (la T6-7).</figcaption></figure>`;
 
-const lessons: Lesson[] = [
-  {
-    id: "w07-s1",
-    title: "Cómo agarra un neumático",
-    minutes: 40,
-    body: `
-Todo lo que hace un coche de carreras (frenar, girar, acelerar) pasa por **cuatro trozos de goma del tamaño de una hoja de papel**: la parte de cada neumático que toca el suelo, la **huella de contacto**. Esta semana aprendes cómo funcionan.
+const content: WeekContent = {
+  lessons: [
+    // ---------------------------------------------------------------------------------------------------------
+    {
+      id: "w07-s1",
+      title: "Minisectores",
+      concept: `
+Hasta ahora has analizado curva a curva. Esta semana das un paso atrás y miras la **vuelta entera** como lo haría un ingeniero de rendimiento: con números que permiten comparar, sumar y priorizar. La primera herramienta son los **minisectores**.
 
-## De dónde sale el agarre
+## Sectores y minisectores
 
-La goma agarra por dos efectos a la vez:
+Los circuitos se dividen oficialmente en **3 sectores**, con un cronómetro en cada frontera. Es la información que ves en la televisión (los colores morado, verde y amarillo). Pero 3 sectores son demasiado gruesos para un ingeniero: cada sector tiene varias curvas.
 
-1. **Adhesión**: a escala microscópica, la goma se "pega" al asfalto. Es como un celo muy débil que se despega y se vuelve a pegar continuamente.
-2. **Deformación (histéresis)**: la goma blanda se mete en los huecos del asfalto y, al moverse, tiene que deformarse para salir. Esa deformación absorbe energía y frena el deslizamiento.
+Por eso se usan **minisectores**: trozos mucho más pequeños, normalmente entre 15 y 50 por vuelta. Hay dos formas de hacerlos:
 
-Por eso los neumáticos de carreras son blandos, lisos (sin dibujo, con más goma tocando el suelo) y tienen que estar **calientes**: la goma fría es dura y agarra mucho menos.
+1. **Por distancia fija**: la vuelta en $N$ trozos iguales. Sencillo y objetivo.
+2. **Por curvas**: un minisector por cada zona (frenada, curva, recta). Más útil para dar órdenes, pero hay que definirlo a mano.
 
-## Más carga, más agarre... pero no proporcional
+El tiempo de un minisector entre $d_1$ y $d_2$:
 
-Cuanto más se aprieta el neumático contra el suelo (la **carga vertical**), más fuerza puede hacer. Pero no en la misma proporción: si doblas la carga, el agarre **no se dobla**, crece algo menos. Esto se llama **sensibilidad a la carga** y tiene una consecuencia muy importante que verás en la sesión 4: repartir la carga por igual entre las cuatro ruedas da más agarre total que cargar mucho una sola.
+$$t_{\\text{ms}} = t(d_2) - t(d_1)$$
 
-## El neumático siempre desliza un poco
+Y la diferencia entre dos vueltas en ese minisector:
 
-Esto sorprende: un neumático **nunca** agarra "pegado" del todo. Para hacer fuerza, siempre desliza un poco:
+$$\\Delta t_{\\text{ms}} = \\big(t_B(d_2) - t_B(d_1)\\big) - \\big(t_A(d_2) - t_A(d_1)\\big) = \\Delta t(d_2) - \\Delta t(d_1)$$
 
-- Para **girar**, la rueda avanza un poco torcida respecto a hacia dónde apunta: es el **ángulo de deriva** (sesión 2).
-- Para **frenar o acelerar**, la rueda gira un poco más despacio o más rápido de lo que avanza el coche: es el **slip ratio** (sesión 3).
+¡Es exactamente **la subida del delta** en ese trozo! Los minisectores son el delta "troceado".
 
-Con poco deslizamiento, poca fuerza. Con más, más fuerza... hasta un máximo. Si se pasa del máximo, la fuerza **cae** y el neumático desliza de verdad (bloqueo, patinazo, trompo).
+## El Caso 2 en minisectores
 
-> Un piloto rápido conduce **justo en el pico**: con el deslizamiento que da la fuerza máxima, ni menos ni más.
+Dividiendo RISE en 20 minisectores de 267 m:
 
-## Lo que mide nuestra telemetría
+${FIG_MINIS}
 
-Para cada rueda (FL, FR, RL, RR: delante-izquierda, delante-derecha, detrás-izquierda, detrás-derecha):
+| Minisector | Metros | Zona | B pierde |
+|---|---|---|---|
+| 8 | 1869-2136 | Final de la recta a la T4 | +0,13 s |
+| 9 | 2136-2403 | Frenada y curva T4 | +0,67 s |
+| 13 | 3204-3471 | Frenada y curva T6-7 | +0,13 s |
+| 14 | 3471-3738 | Salida de la T6-7 | +0,32 s |
+| El resto (16) | | | ±0,03 s |
 
-- Ángulo de deriva, slip ratio, carga vertical y temperatura.
-- Y la temperatura de cada disco de freno.
+En una sola tabla ves que **el 98 % del tiempo** está en 4 de 20 minisectores.
 
-En el visor, el botón **Neumáticos** muestra las medias por eje (delante y detrás), que es lo que más se usa para entender el coche.
+## Por qué los minisectores son tan útiles
+
+- **Son números**: se pueden ordenar, sumar, poner en una tabla de colores. El delta es una curva; los minisectores son una lista.
+- **Se comparan entre muchas vueltas**: con 30 vueltas de una sesión, puedes ver en qué minisectores es **consistente** el piloto y en cuáles no.
+- **Son la base de la vuelta teórica** (mañana).
+- **Separan zonas**: en el Caso 2, el minisector 8 es una recta (B levanta en una curva rápida que A hace a fondo) y el 9 es la curva lenta. Son dos cosas distintas en la misma "zona T4".
+
+## El tamaño importa
+
+- Minisectores **demasiado grandes**: mezclan una frenada con la curva y la salida, y no sabes qué fase falla.
+- Minisectores **demasiado pequeños**: cada uno dura 1-2 décimas, y el ruido (pequeñas diferencias sin importancia) parece importante.
+
+Una regla práctica: **cada minisector debería durar 2-6 segundos** y contener una sola fase importante.
+
+<div class="example">
+
+**Los colores de la televisión.** En la F1, cada sector se pinta de **morado** (el mejor de todos los pilotos), **verde** (el mejor personal del piloto) o **amarillo** (peor que su mejor). Los equipos hacen lo mismo con minisectores, pero mucho más finos, y con una escala de colores según cuánto se pierde o gana.
+
+</div>
 `,
-    practice: {
-      kind: "case",
-      caseId: "caso-1",
-      label: "Piloto alumno",
-      steps: [VISOR, "Recorre las gráficas de arriba abajo, sin intentar entenderlas todavía: deriva, slip ratio, carga y temperaturas.", "Apunta qué gráfica cambia más en las curvas y cuál en las frenadas."],
-    },
-    quiz: [
-      {
-        q: "¿Por qué los neumáticos de carreras tienen que estar calientes?",
-        options: ["Para durar más", "La goma fría es dura y agarra mucho menos", "Por el reglamento", "No importa"],
-        answer: 1,
-        why: "La goma caliente es más blanda: se pega y se deforma mejor contra el asfalto.",
+      video: {
+        query: "F1 mini sectors explained timing purple green yellow",
+        why: "Para entender cómo se cronometran los sectores y minisectores en la F1 y qué significan los colores.",
+        watch: ["Cuántos sectores y minisectores tiene un circuito de F1.", "Qué significan morado, verde y amarillo.", "Cómo usan los equipos los minisectores para ver dónde son rápidos sus rivales."],
       },
-      {
-        q: "Si doblas la carga sobre un neumático, su agarre...",
-        options: ["Se dobla", "Crece, pero menos del doble", "Baja", "No cambia"],
-        answer: 1,
-        why: "Es la sensibilidad a la carga.",
-      },
-      {
-        q: "¿Un neumático agarra sin deslizar nada?",
-        options: ["Sí, siempre", "No: para hacer fuerza siempre desliza un poco", "Solo en recta", "Solo frenando"],
-        answer: 1,
-        why: "Ángulo de deriva para girar, slip ratio para frenar o acelerar.",
-      },
-    ],
-  },
-  {
-    id: "w07-s2",
-    title: "Ángulo de deriva",
-    minutes: 45,
-    body: `
-## Qué es
-
-Cuando el coche gira, cada neumático apunta en una dirección pero avanza en otra un poco distinta. El ángulo entre las dos es el **ángulo de deriva** (*slip angle*), en grados.
-
-Imagina que empujas un carrito de la compra torcido: las ruedas apuntan hacia un lado pero el carrito sigue yendo recto un poco. La goma se retuerce en la huella y esa torsión es la que empuja el coche hacia el interior de la curva.
-
-## La curva del neumático
-
-Si dibujas la fuerza lateral frente al ángulo de deriva:
-
-1. **Zona lineal** (0 a unos 3°): la fuerza crece casi en línea recta con el ángulo.
-2. **Pico** (unos 4 a 8° en un neumático de carreras): la fuerza máxima.
-3. **Más allá**: la fuerza se mantiene o cae, el neumático se calienta y se desgasta. Desliza.
-
-## En el LC26
-
-En nuestra vuelta de referencia en RISE:
-
-- Las **delanteras** llegan a unos **7,5°** en las curvas más cerradas.
-- Las **traseras**, a unos **5°**.
-- En curvas rápidas como la T5 (unos 250 km/h), solo **1-1,5°**: allí la carga aerodinámica da mucho agarre y el neumático trabaja con poco ángulo.
-
-Fíjate: las delanteras derivan más que las traseras. Eso tiene que ver con el **balance** del coche, que es la semana que viene.
-
-## Para qué sirve al ingeniero
-
-- Si el piloto lleva **ángulos más grandes** que la referencia en una curva y la velocidad no es mayor, está **arrastrando** el coche: desgasta y calienta neumáticos sin ganar nada.
-- Si lleva **ángulos más pequeños** y va más lento, tiene **agarre sin usar** (como el «lento en curva» de la semana 3).
-- Si delante deriva mucho más que detrás, el coche **subvira**. Al revés, **sobrevira**.
-`,
-    practice: {
-      kind: "case",
-      caseId: "caso-1",
-      label: "Piloto alumno",
-      steps: [
-        VISOR,
-        "Busca los picos de **Deriva delanteras** y **Deriva traseras**. ¿En qué curvas están? (Pasa el ratón y mira el mapa.)",
-        "Compara la deriva en la T3 (curva lenta, ~1300 m) y en la T5 (rápida, ~2790 m). ¿Cuál es mayor? ¿Por qué?",
-      ],
-    },
-    quiz: [
-      {
-        q: "¿Qué es el ángulo de deriva?",
-        options: [
-          "El ángulo del volante",
-          "La diferencia entre hacia dónde apunta la rueda y hacia dónde avanza",
-          "La inclinación del coche",
-          "El ángulo del alerón",
+      practice: {
+        kind: "case",
+        caseId: "caso-2",
+        steps: [
+          "Abre el **Caso 2** (el que diagnosticaste el viernes).",
+          "Con el **Delta**, calcula tú mismo la pérdida en los minisectores 8, 9, 13 y 14 de la tabla: valor del delta al final menos al principio.",
+          "Mira qué pasa en el minisector 8 (1869-2136 m): ¿qué hace B en **Velocidad** y **Freno** que no hace A?",
+          "Mira la tabla **Tiempo perdido por curva** del caso. ¿Cuadran tus minisectores con las curvas del laboratorio?",
         ],
-        answer: 1,
-        why: "Es lo que retuerce la goma y genera la fuerza lateral.",
       },
-      {
-        q: "En la T5 (rápida) la deriva es menor que en la T3 (lenta). ¿Por qué?",
-        options: ["Porque el piloto gira menos", "Porque la carga aerodinámica da mucho agarre a alta velocidad", "Porque los neumáticos están fríos", "Es un error"],
-        answer: 1,
-        why: "Con mucha carga, el neumático hace mucha fuerza con poco ángulo.",
-      },
-      {
-        q: "Delante deriva mucho más que detrás. ¿Cómo va el coche?",
-        options: ["Sobrevira", "Subvira", "Neutro", "No se puede saber"],
-        answer: 1,
-        why: "Las delanteras trabajan más cerca del límite: el morro no gira lo que quiere el piloto.",
-      },
-    ],
-  },
-  {
-    id: "w07-s3",
-    title: "Slip ratio: frenar y traccionar",
-    minutes: 40,
-    body: `
-## Qué es
-
-El **slip ratio** compara la velocidad a la que gira la rueda con la velocidad a la que avanza el coche:
-
-- **0**: la rueda gira exactamente a la velocidad del coche (rodando libre).
-- **Negativo**: la rueda gira más despacio que el coche (**frenando**). −1 es rueda bloqueada.
-- **Positivo**: la rueda gira más rápido que el coche (**traccionando**). Valores grandes = patina.
-
-El visor lo muestra en %: −5 % significa que la rueda gira un 5 % más despacio que el coche.
-
-## La curva del neumático (otra vez)
-
-Igual que con la deriva: la fuerza de frenada o tracción crece con el slip ratio hasta un pico (en un neumático de carreras, alrededor del 5-15 %) y después cae. Por eso:
-
-- Una rueda **bloqueada** (−100 %) frena menos que una que desliza un 10 %. Además, no se puede girar con ella y se le hace un plano a la goma.
-- Una rueda que **patina** al acelerar empuja menos y calienta la goma.
-
-## En el LC26
-
-En la vuelta de referencia:
-
-- Frenando fuerte (por ejemplo, a la entrada de la T3, unos 1220 m), las delanteras llegan a un **−4 %** y las traseras a un **−2 %**. Frenada limpia, sin bloquear.
-- Acelerando, las traseras suelen estar entre **+2 y +4 %**.
-- Pero a la salida de la T14 (unos 4990 m, la última curva) la trasera izquierda llega a **+50 %** un instante: **patina**. Es la salida más lenta de la vuelta, con mucho par y poca carga.
-
-## Para qué sirve al ingeniero
-
-- **Picos de slip negativo** en una frenada: el piloto bloquea. Hay que frenar un poco menos fuerte o cambiar el reparto de frenada.
-- **Picos de slip positivo** a la salida: patina. El piloto tiene que dosificar el gas, o el coche necesita más tracción (reglaje).
-- Es el canal que explica la **tracción** de la semana 4.
-`,
-    practice: {
-      kind: "case",
-      caseId: "caso-1",
-      label: "Piloto alumno",
-      steps: [
-        VISOR,
-        "En **Slip ratio delanteras**, busca las frenadas: ¿cuánto llega a bajar?",
-        "En **Slip ratio traseras**, ve a la salida de la T14 (cerca de la meta). ¿Ves el patinazo?",
-        "Mira la media de las dos ruedas traseras: el pico de +50 % es solo de una rueda, así que en la media sale más bajo. Apunta por qué crees que patina la izquierda y no la derecha.",
+      checks: [
+        { q: "¿Cuánto pierde B en el minisector 9 (2136-2403 m)?", kind: "number", answer: 0.67, tol: 0.05, unit: "s", why: "Unos 0,67 s: la frenada y la curva de la T4." },
+        { q: "¿Y en el 14 (3471-3738 m)?", kind: "number", answer: 0.32, tol: 0.05, unit: "s", why: "Unos 0,32 s: la salida de la T6-7, donde B espera sin acelerar." },
+        { q: "En el minisector 8 (final de la recta), ¿qué hace B?", kind: "choice", options: ["Frena (hacia 2031 m) en una curva rápida que A hace a fondo", "Acelera antes", "Va más rápido", "Nada"], answer: 0, why: "B levanta y frena (pico del 68-93 %) de 310 a 279 km/h. Es el mismo fallo de paso por curva que en la T4: el tramo T4 del laboratorio incluye esa curva rápida." },
+        { q: "Si un minisector dura 0,15 s, ¿es un buen tamaño?", kind: "choice", options: ["Sí", "No: demasiado pequeño, el ruido parece importante"], answer: 1, why: "La regla práctica es 2-6 s por minisector." },
+      ],
+      quiz: [
+        { q: "La diferencia entre dos vueltas en un minisector es...", options: ["La altura del delta", "La subida del delta en ese trozo", "La velocidad media", "El tiempo de vuelta"], answer: 1, why: "Δt(d₂) − Δt(d₁)." },
+        { q: "¿Por qué no bastan los 3 sectores oficiales?", options: ["Porque son demasiado gruesos", "Porque están mal", "Porque no existen", "Sí bastan"], answer: 0, why: "Cada sector tiene varias curvas." },
+        { q: "En la televisión, un sector morado significa...", options: ["El peor", "El mejor de todos los pilotos", "El mejor personal", "Sin tiempo"], answer: 1, why: "Morado = mejor absoluto." },
+        { q: "Duración recomendada de un minisector:", options: ["0,1 s", "2-6 s", "30 s", "Una vuelta"], answer: 1, why: "Una fase importante por minisector." },
+      ],
+      cards: [
+        { front: "Minisector", back: "Trozo de la vuelta (15-50 por vuelta). Δt_ms = subida del delta en ese trozo." },
+        { front: "Tamaño de un minisector", back: "2-6 s, con una sola fase importante dentro." },
+        { front: "Caso 2 en minisectores", back: "Ms 8 (+0,13, levanta en curva rápida), 9 (+0,67, T4), 13 (+0,13), 14 (+0,32, salida T6-7)." },
+        { front: "Colores de la F1", back: "Morado: mejor absoluto. Verde: mejor personal. Amarillo: peor que su mejor." },
       ],
     },
-    quiz: [
-      {
-        q: "El slip ratio de una rueda es −100 %. ¿Qué pasa?",
-        options: ["Patina acelerando", "Está bloqueada", "Rueda libre", "Nada"],
-        answer: 1,
-        why: "La rueda no gira aunque el coche avanza.",
-      },
-      {
-        q: "¿Por qué una rueda bloqueada frena menos que una que desliza un 10 %?",
-        options: ["No es verdad", "Porque la fuerza del neumático cae después del pico", "Por el ABS", "Porque está fría"],
-        answer: 1,
-        why: "Pasado el pico, el neumático desliza y hace menos fuerza.",
-      },
-      {
-        q: "Pico de slip positivo grande en una trasera a la salida de una curva lenta. ¿Qué es?",
-        options: ["Bloqueo", "Patinazo por exceso de tracción", "Subviraje", "Error del sensor"],
-        answer: 1,
-        why: "El motor da más de lo que el neumático puede transmitir.",
-      },
-    ],
-  },
-  {
-    id: "w07-s4",
-    title: "Carga vertical y transferencia de pesos",
-    minutes: 45,
-    body: `
-## La carga no está quieta
+    // ---------------------------------------------------------------------------------------------------------
+    {
+      id: "w07-s2",
+      title: "La vuelta teórica óptima",
+      concept: `
+Si el piloto juntara su mejor minisector de cada zona en una sola vuelta, ¿cuánto marcaría? Es la **vuelta teórica óptima** (o *ideal lap*, *potential lap*). Es uno de los números más importantes de una sesión: dice cuánto tiempo hay "dentro" del piloto y del coche.
 
-En una vuelta normal, el LC26 lleva de media más carga detrás que delante (unos 9,5 kN frente a 7,4 kN). Pero la carga de cada rueda cambia todo el rato por dos motivos:
+## La definición
 
-1. **La aerodinámica**: a más velocidad, más carga en todas las ruedas.
-2. **La transferencia de pesos**: al frenar, acelerar o girar, la inercia empuja el coche y la carga se mueve de unas ruedas a otras.
+Con $V$ vueltas y $N$ minisectores:
 
-## Las tres transferencias
+$$t_{\\text{teórica}} = \\sum_{i=1}^{N} \\min_{v=1..V} t_{v,i}$$
 
-- **Frenando**: la carga va **hacia delante**. El morro se hunde.
-- **Acelerando**: la carga va **hacia atrás**. Por eso la tracción mejora al acelerar.
-- **Girando**: la carga va **hacia las ruedas de fuera** de la curva.
+Es decir: para cada minisector, el mejor tiempo de todas las vueltas, y se suman.
 
-La cantidad depende de la aceleración (en g), de lo alto que esté el centro de gravedad y de la distancia entre ruedas. Un monoplaza es bajo y ancho justo para que la transferencia sea pequeña.
+Siempre se cumple:
 
-## En el LC26 (vuelta de referencia)
+$$t_{\\text{teórica}} \\le t_{\\text{mejor vuelta}}$$
 
-- **Frenando** en la T3 (~1220 m, −3 g): el eje delantero lleva unos **9,9 kN** y el trasero **8,8 kN**: delante pesa más que detrás.
-- **Acelerando** a la salida (~1450 m, +1,3 g): delante **6,6 kN**, detrás **9,5 kN**. Ahora pesa mucho más detrás.
-- **Girando** a la derecha en la T2 (~900 m, 2,1 g): las ruedas de la izquierda (las de fuera) llevan **8,6 kN** y las de la derecha solo **3 kN**.
+La diferencia entre las dos es el **tiempo que el piloto tiene pero no ha juntado**. Si es grande, el piloto es rápido en sitios distintos en cada vuelta: falta consistencia. Si es pequeña, el piloto ya está cerca de su máximo con ese coche.
 
-## Por qué importa: la sensibilidad a la carga
+## Un ejemplo con nuestros datos (y su trampa)
 
-Recuerda la sesión 1: el agarre crece **menos** que la carga. En una curva, la rueda de fuera gana carga y la de dentro la pierde, pero **la de fuera gana menos agarre del que pierde la de dentro**. Resultado: cuanta más transferencia lateral, **menos agarre total** tiene ese eje.
+Junta la vuelta de referencia (A) con la del **Caso 4** (el piloto "demasiado valiente", que entra pasado en la T4 y la T14). En 20 minisectores:
 
-Esta es la clave del reglaje mecánico (barras estabilizadoras, muelles): **decide en qué eje ocurre más transferencia** y, por tanto, qué eje pierde más agarre. Es la herramienta para cambiar el balance que verás la semana que viene.
+| Minisector | Zona | A | Caso 4 − A |
+|---|---|---|---|
+| 9 | Frenada T4 | 6,602 s | **−0,172 s** |
+| 10 | Salida T4 | 5,088 s | +0,090 s |
+| 19 | Frenada T14 | 7,304 s | **−0,188 s** |
+| (resto) | | | ≈ 0 |
+
+El Caso 4 es más rápido en los minisectores 9 y 19, porque frena más tarde. La vuelta teórica, juntando lo mejor de cada una:
+
+$$t_{\\text{teórica}} = 94{,}655 - 0{,}172 - 0{,}188 \\approx 94{,}30\\ \\text{s}$$
+
+¡Casi 4 décimas más rápida que la referencia! Pero hay **dos trampas**:
+
+1. **La vuelta del Caso 4 no es válida**: se sale de pista. Un minisector de una vuelta inválida **no cuenta**.
+2. **Los minisectores no son independientes**: en el 9 el Caso 4 gana 0,17 s entrando pasado, pero en el 10 pierde 0,09 s porque sale peor. La teórica coge el 9 del Caso 4 y el 10 de A... pero **no se puede tener las dos cosas**: si entras pasado, sales peor.
+
+> La vuelta teórica es una **estimación optimista**. Es útil para saber cuánto hay, pero hay que mirar siempre de qué vueltas sale cada minisector.
+
+## Reglas de una buena vuelta teórica
+
+- Solo vueltas **válidas** y en **condiciones parecidas** (mismo combustible, neumáticos parecidos).
+- Fronteras de minisector **en las rectas**, no en mitad de una curva: así la velocidad de entrada al minisector siguiente es parecida en todas las vueltas.
+- Mirar **la continuidad**: si el mejor minisector de salida viene de una vuelta con una entrada lenta, puede que no se pueda combinar con la mejor entrada.
+
+## Para qué la usa el equipo
+
+- **Objetivo del piloto**: "tu teórica es 1:34.30, tu mejor 1:34.67: hay casi 4 décimas en la T4 y la T14".
+- **Comparar reglajes**: la mejor vuelta depende de si el piloto acertó todo; la teórica es más estable para comparar dos coches.
+- **Estrategia de clasificación**: si la teórica de un rival es mucho mejor que su mejor vuelta, puede mejorar en el siguiente intento.
+
+<div class="example">
+
+**La teórica en el laboratorio.** En los casos del piloto alumno, cada intento es una vuelta. Si en el intento 2 arreglas la T3 pero estropeas la T14, y en el intento 3 al revés, la teórica de tus intentos te dice que el caso está resuelto "a trozos": solo falta juntarlo con las órdenes correctas en las dos curvas a la vez.
+
+</div>
 `,
-    practice: {
-      kind: "case",
-      caseId: "caso-1",
-      label: "Piloto alumno",
-      steps: [
-        VISOR,
-        "Mira a la vez **Carga eje delantero** y **Carga eje trasero** en una frenada fuerte y en la aceleración siguiente. ¿Se cruzan?",
-        "Compara la carga en una recta a 300 km/h y en una curva lenta. ¿Cuánto aporta la aerodinámica?",
+      video: {
+        query: "F1 ideal lap theoretical best lap explained qualifying",
+        why: "Busca cómo se calcula la vuelta ideal en la F1 (las retransmisiones la enseñan a veces en clasificación).",
+        watch: ["Cómo se suma el mejor sector de cada vuelta.", "Cuánta diferencia suele haber entre la mejor vuelta y la ideal.", "Por qué la ideal es optimista."],
+      },
+      practice: {
+        kind: "case",
+        caseId: "caso-4",
+        steps: [
+          "Abre el **Caso 4** y pulsa **Empezar el caso**. No le des órdenes: solo vas a medir.",
+          "Mira en la tabla de intentos si la vuelta es **válida** y su tiempo.",
+          "Con el **Delta**, mide la diferencia de B frente a A en la frenada de la T4 (2136-2403 m), en la salida (2403-2670 m) y en la frenada de la T14 (4806-5072 m).",
+          "Calcula la vuelta teórica juntando lo mejor de A y B en esos tres trozos. ¿Sería real?",
+        ],
+      },
+      checks: [
+        { q: "¿Cuál es el tiempo de vuelta de B en el Caso 4?", kind: "number", answer: 94.42, tol: 0.05, unit: "s", why: "1:34.422: más rápido que la referencia (1:34.666)... pero inválido." },
+        { q: "¿Es válida la vuelta de B?", kind: "choice", options: ["Sí", "No"], answer: 1, why: "No: entra pasado y se sale de pista." },
+        { q: "¿Cuánto gana B frente a A en la frenada de la T14 (4806-5072 m)?", kind: "number", answer: 0.19, tol: 0.04, unit: "s", why: "Unos 0,19 s, frenando más tarde." },
+        { q: "¿Es real una vuelta teórica que coge la frenada de la T4 del Caso 4 y la salida de la T4 de A?", kind: "choice", options: ["Sí", "No: si entras pasado, sales peor; los minisectores no son independientes (y la vuelta es inválida)"], answer: 1, why: "Las dos trampas a la vez." },
+      ],
+      quiz: [
+        { q: "La vuelta teórica es...", options: ["La mejor vuelta", "La suma del mejor tiempo de cada minisector", "La media", "La peor"], answer: 1, why: "Σ min por minisector." },
+        { q: "Siempre se cumple que la teórica es...", options: ["Mayor que la mejor vuelta", "Menor o igual que la mejor vuelta", "Igual", "No se puede saber"], answer: 1, why: "Coge lo mejor de cada trozo." },
+        { q: "¿Puede entrar en la teórica un minisector de una vuelta inválida?", options: ["Sí", "No"], answer: 1, why: "No cuenta." },
+        { q: "¿Dónde conviene poner las fronteras de los minisectores?", options: ["En mitad de las curvas", "En las rectas", "En la meta solo", "Da igual"], answer: 1, why: "Para que la entrada al siguiente sea parecida." },
+      ],
+      cards: [
+        { front: "Vuelta teórica", back: "t = Σ min(t por minisector). Siempre ≤ la mejor vuelta. La diferencia = tiempo no juntado." },
+        { front: "Dos trampas de la teórica", back: "1. Solo vueltas válidas y comparables. 2. Los minisectores no son independientes (entrar pasado mejora uno y empeora el siguiente)." },
+        { front: "Caso 4 frente a A en minisectores", back: "Gana 0,17 s en la frenada de la T4 y 0,19 s en la de la T14, pierde 0,09 s en la salida de la T4. Vuelta inválida." },
       ],
     },
-    quiz: [
-      {
-        q: "Al frenar, ¿hacia dónde va la carga?",
-        options: ["Hacia atrás", "Hacia delante", "Hacia fuera", "No se mueve"],
-        answer: 1,
-        why: "La inercia empuja el coche hacia delante y el morro se hunde.",
-      },
-      {
-        q: "Más transferencia lateral en un eje significa...",
-        options: ["Más agarre en ese eje", "Menos agarre total en ese eje", "Nada", "Más velocidad punta"],
-        answer: 1,
-        why: "Por la sensibilidad a la carga: la rueda de fuera gana menos de lo que pierde la de dentro.",
-      },
-      {
-        q: "¿Por qué un monoplaza es tan bajo y ancho?",
-        options: ["Por estética", "Para que la transferencia de pesos sea pequeña", "Para ir más rápido en recta solo", "Por el motor"],
-        answer: 1,
-        why: "Centro de gravedad bajo y vías anchas reducen la transferencia.",
-      },
-    ],
-  },
-  {
-    id: "w07-s5",
-    title: "Temperatura y ventana de trabajo",
-    minutes: 40,
-    body: `
-## La ventana
+    // ---------------------------------------------------------------------------------------------------------
+    {
+      id: "w07-s3",
+      title: "Priorizar y dar órdenes claras",
+      concept: `
+Encontrar los problemas es la mitad del trabajo. La otra mitad es **decidir qué arreglar primero** y **decírselo al piloto** de forma que lo entienda y lo pueda hacer a 300 km/h. Hoy aprendes las dos cosas, que son también la base del trabajo de un **project manager** (semana 18).
 
-Cada neumático funciona bien en un rango de temperatura: su **ventana de trabajo**. Por debajo, la goma está dura y no agarra. Por encima, se ablanda demasiado, se degrada y también pierde agarre. En Fórmula 1 la ventana suele estar alrededor de **90-110 °C** según el compuesto.
+## Priorizar: tiempo, riesgo y esfuerzo
 
-## Qué calienta un neumático
+Con la tabla de minisectores delante, cada problema tiene tres atributos:
 
-- **El deslizamiento**: deriva y slip ratio. Cuanto más desliza, más se calienta.
-- **La carga**: un neumático muy cargado trabaja más.
-- **La frenada**: el calor del disco pasa en parte a la llanta y al neumático.
+1. **Tiempo**: cuánto cuesta (del delta).
+2. **Riesgo**: qué puede salir mal al corregirlo (salirse en una curva rápida, gastar neumáticos...).
+3. **Esfuerzo**: cuánto le cuesta al piloto (una frenada es fácil de cambiar; la confianza en una curva rápida, no).
 
-Y lo enfría el aire, sobre todo en las rectas.
+Una forma sencilla de ordenar es una **puntuación**:
 
-## En el LC26 (vuelta de referencia)
+$$\\text{prioridad} = \\frac{\\text{tiempo}}{\\text{riesgo} \\times \\text{esfuerzo}}$$
 
-- **Delanteras**: entre **77 y 92 °C**.
-- **Traseras**: entre **88 y 103 °C**. Más calientes: transmiten la potencia y patinan un poco al acelerar.
-- Las temperaturas **suben al final de la vuelta** (a partir de unos 4000 m), en la zona de curvas lentas y frenadas seguidas, y **bajan en las rectas largas**.
-- **Discos delanteros**: de unos **260 °C** en las rectas a casi **600 °C** después de las frenadas fuertes. Los traseros apenas pasan de 120 °C: casi toda la frenada la hacen los delanteros.
+con riesgo y esfuerzo en una escala del 1 al 3. No es ciencia exacta, pero obliga a pensar en los tres.
 
-## Lo que el ingeniero busca
+<div class="example">
 
-- **Delanteras frías y traseras calientes** (como aquí): el coche puede tender a subvirar, porque las delanteras están por debajo de su ventana.
-- **Una rueda mucho más caliente que la de su lado**: el circuito carga más un lado (curvas hacia un lado), o el reglaje no es simétrico.
-- **Temperatura subiendo vuelta a vuelta**: el piloto está deslizando demasiado. Lo verás en la semana 14 (degradación).
+**Priorizar el Caso 2.**
 
-## Resumen de la semana
+| Problema | Tiempo | Riesgo | Esfuerzo | Prioridad |
+|---|---|---|---|---|
+| T4: pasa lento (incluida la curva rápida de 2031 m) | 0,85 s | 2 (curva rápida) | 2 | 0,21 |
+| T6-7: acelera tarde | 0,45 s | 1 | 1 | 0,45 |
 
-| Canal | Qué te cuenta |
-|---|---|
-| Deriva | Cuánto trabaja el neumático girando; balance delante/detrás |
-| Slip ratio | Bloqueos (−) y patinazos (+) |
-| Carga | Aerodinámica y transferencia de pesos |
-| Temperatura | Si el neumático está en su ventana |
+Aunque la T4 cuesta más, la T6-7 es más fácil y segura: es buena candidata para la primera salida. Si el tiempo en pista lo permite, se hacen las dos a la vez.
+
+</div>
+
+## La regla de Pareto
+
+En casi todos los análisis, **unos pocos problemas explican casi todo el tiempo**. En el Caso 2, 4 de 20 minisectores tienen el 98 % de la pérdida. Es la **regla del 80/20** (Pareto): el 20 % de las causas producen el 80 % de los efectos. Un buen ingeniero no se pierde en los 16 minisectores con ±0,01 s.
+
+## Órdenes claras: cómo habla un ingeniero
+
+Un piloto a 300 km/h, con el corazón a 170 pulsaciones, no puede procesar un párrafo. Las órdenes buenas son:
+
+1. **Concretas**: una curva, una acción. "*En la 4, lleva más velocidad*", no "*tienes que mejorar en la zona media*".
+2. **Medibles**: con un dato si es posible. "*Tu compañero no frena en la 5*", "*puedes frenar 10 metros más tarde en la 3*".
+3. **Pocas**: dos o tres por parada, como mucho. El resto, en la siguiente.
+4. **En positivo**: "*frena más tarde*" mejor que "*no frenes tan pronto*".
+5. **Con su porqué** (si hay tiempo, en el box): el piloto confía más si entiende la razón.
+
+## Estructura de un mensaje en el box
+
+Cuando el piloto entra al box entre tandas, el ingeniero tiene un par de minutos. Estructura típica:
+
+1. **El resultado**: "*1:35.9, a 1,3 de la referencia*".
+2. **Lo bueno**: "*las frenadas están perfectas*". (Importa: el piloto necesita confianza.)
+3. **Las 2 cosas a cambiar**, ordenadas: "*Uno: en la 6-7 acelera antes, estás esperando unos 60 metros. Dos: en la 4, la curva rápida antes de la frenada se hace a fondo*".
+4. **El objetivo**: "*con eso deberías bajar de 1:35*".
+
+> En el laboratorio, cada salida a pista es una "parada en el box": decide qué órdenes mandar juntas y cuáles dejar para la siguiente.
+
+## Lo que no hay que hacer
+
+- Dar 8 órdenes a la vez: el piloto no hará ninguna bien.
+- Corregir algo que no cuesta tiempo (ruido).
+- Cambiar el coche y el pilotaje a la vez: si mejora o empeora, no sabrás por qué.
+- Criticar sin dar una acción.
 `,
-    practice: {
-      kind: "case",
-      caseId: "caso-1",
-      label: "Piloto alumno",
-      steps: [
-        VISOR,
-        "Mira **Temperatura delanteras** y **Temperatura traseras** en toda la vuelta: ¿dónde suben y dónde bajan?",
-        "Mira **Temperatura discos delanteros**: ¿qué frenada calienta más los discos?",
-        "Copia la tabla del resumen en tus apuntes.",
+      video: {
+        query: "F1 team radio engineer driver best messages explained",
+        why: "Escucha radios reales y fíjate en cómo están construidos los mensajes de los ingenieros.",
+        watch: ["Lo cortos que son.", "Si llevan un dato concreto (curva, metros, décimas).", "Cómo cambia el tono cuando el piloto está frustrado."],
+      },
+      practice: {
+        kind: "case",
+        caseId: "caso-2",
+        steps: [
+          "Abre el **Caso 2**. Con tus minisectores y la tabla del caso, haz en tus apuntes la tabla de prioridades (tiempo, riesgo, esfuerzo).",
+          "Escribe el mensaje que darías en el box con la estructura de la lección (resultado, lo bueno, dos cosas, objetivo).",
+          "Calcula cuántos pasos necesitarías en cada curva: en la T4, compara velocidades de A y B en la curva rápida (2050 m) y en el vértice (2340 m); en la T6-7, mide el retraso del gas.",
+          "**No mandes órdenes todavía**: el jueves resolverás el caso.",
+        ],
+      },
+      checks: [
+        { q: "En la curva rápida de 2050 m, ¿a qué velocidad pasa B? (A: 313 km/h a fondo)", kind: "number", answer: 280, tol: 4, unit: "km/h", why: "Unos 279-280 km/h: un 11 % más lento." },
+        { q: "¿En qué metro supera el gas de B el 50 % a la salida de la T6-7? (A: hacia 3450 m)", kind: "number", answer: 3480, tol: 8, unit: "m", why: "Hacia 3480 m: B espera a ~101 km/h unos 30-40 m más que A." },
+        { q: "Según la regla de Pareto, en el Caso 2...", kind: "choice", options: ["Hay que corregir los 20 minisectores", "4 de 20 minisectores tienen casi todo el tiempo", "No hay que corregir nada"], answer: 1, why: "El 98 % está en 4 minisectores." },
+        { q: "¿Cuál de estas órdenes es mejor?", kind: "choice", options: ["«Tienes que mejorar en la zona media»", "«En la 6-7 acelera antes, estás esperando unos 60 metros»", "«No vayas tan lento»", "«Todo mal»"], answer: 1, why: "Concreta, medible y en positivo." },
+      ],
+      quiz: [
+        { q: "La prioridad de un problema depende de...", options: ["Solo el tiempo", "Tiempo, riesgo y esfuerzo", "El orden de las curvas", "El piloto"], answer: 1, why: "Prioridad ≈ tiempo / (riesgo × esfuerzo)." },
+        { q: "¿Cuántas órdenes se dan en una parada?", options: ["Todas", "2-3 como mucho", "Ninguna", "10"], answer: 1, why: "El piloto no procesa más." },
+        { q: "¿Por qué se dice primero lo bueno?", options: ["Por educación", "Porque el piloto necesita confianza", "No se dice", "Por el reglamento"], answer: 1, why: "Un piloto con confianza rinde más." },
+        { q: "¿Por qué no cambiar coche y pilotaje a la vez?", options: ["Es ilegal", "Porque no sabrás qué causó la mejora o el empeoramiento", "Porque es caro", "Sí se debe"], answer: 1, why: "Un cambio cada vez." },
+      ],
+      cards: [
+        { front: "Prioridad de un problema", back: "≈ tiempo / (riesgo × esfuerzo)." },
+        { front: "Regla de Pareto en telemetría", back: "Pocos problemas (≈20 %) explican casi todo el tiempo (≈80 %)." },
+        { front: "5 reglas de una orden clara", back: "Concreta, medible, pocas, en positivo, con su porqué." },
+        { front: "Estructura del mensaje en el box", back: "Resultado → lo bueno → 2 cosas a cambiar → objetivo." },
       ],
     },
-    quiz: [
-      {
-        q: "Un neumático está por debajo de su ventana. ¿Qué pasa?",
-        options: ["Agarra más", "Está duro y agarra menos", "Dura menos", "Nada"],
-        answer: 1,
-        why: "La goma fría no se pega ni se deforma bien.",
-      },
-      {
-        q: "¿Por qué los discos delanteros se calientan mucho más que los traseros?",
-        options: ["Son de otro material", "Hacen casi toda la frenada, porque la carga va hacia delante", "Les da menos aire", "Es un error"],
-        answer: 1,
-        why: "Al frenar la carga pasa delante, y el reparto de frenada carga los delanteros.",
-      },
-      {
-        q: "¿Dónde se enfrían los neumáticos?",
-        options: ["En las curvas lentas", "En las rectas largas", "En las frenadas", "Nunca"],
-        answer: 1,
-        why: "En recta deslizan poco y les da mucho aire.",
-      },
-    ],
-  },
-];
+    // ---------------------------------------------------------------------------------------------------------
+    {
+      id: "w07-s4",
+      title: "Práctica: Caso 2",
+      concept: `
+Hoy resuelves el **Caso 2** completo, con todo el método de la semana: minisectores, prioridades y órdenes.
 
-export default lessons;
+## Tu diagnóstico (repaso)
+
+| Zona | Fase | Qué hace B | Pérdida |
+|---|---|---|---|
+| T4 (de 1344 a 2425 m) | Paso por curva | Levanta y frena en la curva rápida de 2031 m (280 frente a 313 km/h) y pasa por la T4 a 77 km/h (A: 84,5) | ~0,85 s |
+| T6-7 (de 2790 a 3480 m) | Salida | Espera a ~101 km/h tras el vértice; el gas sube unos 30-40 m tarde | ~0,45 s |
+
+## Estimar los pasos
+
+**T4 (paso por curva)**: la relación de velocidades es $280/313 = 0{,}89$ en la curva rápida y $77/84{,}5 = 0{,}91$ en el vértice. Déficit ~10 %. Con pasos del 3,5 %:
+
+$$\\text{pasos} \\approx 0{,}10/0{,}035 \\approx 3$$
+
+**T6-7 (salida)**: el gas fuerte llega unos 30-40 m tarde. Con pasos de 20 m, entre 2 y 3. Recuerda lo que aprendiste en el Caso 5: el retraso medido con el gas al 50 % suele **quedarse corto**.
+
+## Una decisión de ingeniero
+
+Tienes dos opciones:
+
+1. **Las dos órdenes en la misma salida**: son zonas distintas e independientes, así que es razonable.
+2. **Primero la T6-7** (fácil y segura) y luego la T4: más salidas, pero más control.
+
+En un fin de semana real, con poco tiempo de pista, la opción 1 es la habitual si confías en tu diagnóstico. Elige y justifica en tu informe.
+
+## Qué comprobar tras cada salida
+
+- La tabla de **tiempo perdido por curva**: ¿ha bajado cada zona a ~0?
+- Los **minisectores**: ¿ha aparecido pérdida en algún sitio nuevo?
+- La **validez** de la vuelta.
+- En la T4: ¿desaparece el freno de 2031 m?
+`,
+      video: {
+        query: "F1 practice session engineer debrief data explained",
+        why: "Busca cómo es un debrief entre tandas de entrenamientos libres: qué se decide y en qué orden.",
+        watch: ["Cuánto dura una parada en el box y qué se habla.", "Cómo se reparten el trabajo ingeniero de pista y de rendimiento.", "Cómo se decide el plan de la siguiente tanda."],
+      },
+      practice: {
+        kind: "case",
+        caseId: "caso-2",
+        steps: [
+          "Abre el **Caso 2**. Elige la estrategia (todo junto o por partes) y manda las órdenes.",
+          "Tras cada salida, revisa la tabla de tiempo perdido, el delta y la validez.",
+          "Ajusta hasta que el caso salga **resuelto**.",
+          "Escribe tu informe con el mensaje del box, las órdenes, el número de salidas y por qué elegiste esa estrategia.",
+        ],
+      },
+      checks: [
+        { q: "¿Cuántos pasos de «Lleva más velocidad en la curva» has necesitado en la T4?", kind: "number", answer: 3, tol: 0, unit: "pasos", why: "Tres (~10,5 %)." },
+        { q: "¿Cuántos pasos de «Acelera antes» has necesitado en la T6-7?", kind: "number", answer: 3, tol: 0, unit: "pasos", why: "Tres (~60 m). El retraso medido con el gas al 50 % se quedaba corto, como en el Caso 5." },
+        { q: "Tras corregir la T4, ¿frena B en la curva rápida de 2031 m?", kind: "choice", options: ["Sí", "No"], answer: 1, why: "Al corregir el objetivo de velocidad, el freno desaparece." },
+      ],
+      quiz: [
+        { q: "¿Cuándo se mandan dos órdenes en la misma salida?", options: ["Nunca", "Cuando son zonas independientes y confías en el diagnóstico", "Siempre", "Solo en carrera"], answer: 1, why: "Ahorra tiempo de pista." },
+        { q: "Si tras una orden aparece pérdida en un minisector nuevo...", options: ["Lo ignoras", "Revisas qué ha cambiado: puede que la orden haya afectado a otra zona", "Das más órdenes", "Reinicias"], answer: 1, why: "Siempre se comprueba todo." },
+      ],
+      cards: [
+        { front: "Caso 2", back: "T4: paso por curva 10 % lento (también en la curva rápida de 2031 m) → 3 pasos. T6-7: acelera tarde → 3 pasos." },
+      ],
+    },
+    // ---------------------------------------------------------------------------------------------------------
+    {
+      id: "w07-s5",
+      title: "Práctica: Caso 7",
+      concept: `
+El **Caso 7** es el más largo hasta ahora: el piloto pierde **2,6 segundos**, todos en la misma zona, la de las curvas enlazadas (T8 a T13). Y hay **dos errores mezclados en el mismo sitio**. Es un buen examen de todo lo de la semana.
+
+## La zona lenta de RISE
+
+El tramo T8-13 va de 3480 a 4840 m: casi 1,4 km de curvas encadenadas a 140-220 km/h, con toques de freno suaves. Las velocidades mínimas de la referencia:
+
+| Subzona | Vértice | Velocidad mínima |
+|---|---|---|
+| T8-9 | ~3822 m | 147 km/h |
+| T10-11 | ~4301 m | 172 km/h |
+| T12-13 | ~4522 m | 174 km/h |
+
+En los minisectores, el Caso 7 pierde en todos los de esta zona: unos 0,7-0,8 s en cada subzona.
+
+## Dos errores en la misma zona
+
+Cuando hay dos errores mezclados, el delta no te los separa: sube en toda la zona. Tienes que mirar las **fases**:
+
+- **Vértices**: ¿pasa más lento? Compara velocidades mínimas.
+- **Salidas**: ¿el gas sube más tarde que la referencia **después** del vértice?
+
+Si ves las dos cosas, son dos errores: paso por curva y salida.
+
+## Cuál corregir primero
+
+Aquí hay una sutileza: los dos errores **interactúan**. Si el piloto pasa más lento por el vértice, el punto donde "debería" acelerar también cambia. Una estrategia sensata:
+
+1. Corrige primero el **paso por curva** (el que cambia toda la forma de la velocidad).
+2. Mira cómo queda la salida con la nueva velocidad.
+3. Corrige la **salida**.
+
+O, si confías en tus medidas, las dos a la vez. Lo que importa es que **compruebes** después de cada salida qué parte del tiempo queda y en qué fase.
+
+## Repaso de la semana
+
+- **Minisectores**: el delta troceado. $\\Delta t_{ms} = \\Delta t(d_2) - \\Delta t(d_1)$.
+- **Vuelta teórica**: $\\sum \\min t_{v,i}$. Optimista: cuidado con vueltas inválidas y con minisectores que no son independientes.
+- **Prioridad** ≈ tiempo / (riesgo × esfuerzo). Pareto: pocos problemas, casi todo el tiempo.
+- **Órdenes**: concretas, medibles, pocas, en positivo, con su porqué.
+`,
+      video: {
+        query: "F1 sector 1 Suzuka esses onboard explained",
+        why: "Las «eses» de Suzuka son el ejemplo más famoso de curvas enlazadas. Fíjate en cómo cada curva prepara la siguiente.",
+        watch: ["Cómo el piloto casi no frena en toda la secuencia.", "Cómo la velocidad de cada curva depende de la anterior.", "Cuánto tiempo se puede perder con un pequeño error al principio."],
+      },
+      practice: {
+        kind: "case",
+        caseId: "caso-7",
+        steps: [
+          "Abre el **Caso 7** y pulsa **Empezar el caso**.",
+          "Con el **Delta** y los minisectores, confirma que todo el tiempo está en la zona T8-13.",
+          "En cada subzona (T8-9, T10-11, T12-13), compara velocidad mínima y punto de gas de A y B.",
+          "Decide las dos órdenes para la zona **T8-13** y su intensidad. Manda al piloto, comprueba y ajusta hasta resolverlo.",
+          "Escribe tu informe y haz el **test de la semana**.",
+        ],
+      },
+      checks: [
+        { q: "¿Cuánto pierde en total el piloto del Caso 7?", kind: "number", answer: 2.63, tol: 0.1, unit: "s", why: "1:37.292 frente a 1:34.666: 2,63 s." },
+        { q: "¿Qué velocidad mínima lleva B en la T8-9? (A: 147 km/h)", kind: "number", answer: 129, tol: 3, unit: "km/h", why: "Unos 129 km/h: un 12 % más lento." },
+        { q: "¿Qué dos órdenes necesita la zona T8-13?", kind: "choice", options: ["Frena más tarde y acelera antes", "Lleva más velocidad en la curva y acelera antes", "Entra más despacio y acelera más tarde", "Solo acelera antes"], answer: 1, why: "Pasa lento por los vértices y acelera tarde a la salida." },
+        { q: "Una vez resuelto, ¿cuántos pasos de cada orden has necesitado?", kind: "number", answer: 3, tol: 0, unit: "pasos", why: "Tres de cada: el paso por curva (−10,5 %) y la salida (60 m)." },
+      ],
+      quiz: [
+        { q: "Si hay dos errores en la misma zona, el delta...", options: ["Los separa", "Sube en toda la zona: hay que separarlos por fases", "No sube", "Baja"], answer: 1, why: "Mira vértices y salidas por separado." },
+        { q: "¿Por qué corregir primero el paso por curva cuando hay también un error de salida?", options: ["Por costumbre", "Porque cambia toda la forma de la velocidad y con ella la salida", "Porque es más fácil", "No importa"], answer: 1, why: "Los dos errores interactúan." },
+        { q: "La vuelta teórica es...", options: ["Pesimista", "Optimista", "Exacta", "Inútil"], answer: 1, why: "Junta lo mejor de cada trozo, aunque no siempre se pueda combinar." },
+      ],
+      cards: [
+        { front: "Caso 7", back: "Zona T8-13: pasa ~10-12 % lento y acelera tarde. Lleva más velocidad (3) y acelera antes (3). Pierde 2,63 s." },
+        { front: "Vértices de la zona T8-13 de RISE", back: "T8-9 147 km/h · T10-11 172 km/h · T12-13 174 km/h." },
+      ],
+    },
+  ],
+  test: [
+    { q: "La pérdida en un minisector es...", options: ["La altura del delta", "La subida del delta en ese trozo", "La velocidad media", "El tiempo de vuelta"], answer: 1, why: "Δt(d₂) − Δt(d₁)." },
+    { q: "Duración recomendada de un minisector:", options: ["0,1 s", "2-6 s", "30 s", "1 vuelta"], answer: 1, why: "Una fase por minisector." },
+    { q: "La vuelta teórica es siempre...", options: ["Mayor que la mejor vuelta", "Menor o igual que la mejor vuelta", "Igual", "La media"], answer: 1, why: "Junta lo mejor." },
+    { q: "¿Puede entrar un minisector de una vuelta inválida en la teórica?", options: ["Sí", "No"], answer: 1, why: "No cuenta." },
+    { q: "¿Por qué la teórica es optimista?", options: ["Porque los minisectores no son independientes", "Porque está mal calculada", "Porque usa la media", "No lo es"], answer: 0, why: "Entrar pasado mejora un trozo y empeora el siguiente." },
+    { q: "Prioridad de un problema ≈", options: ["tiempo / (riesgo × esfuerzo)", "tiempo × riesgo", "esfuerzo", "1"], answer: 0, why: "Tres atributos." },
+    { q: "La regla de Pareto dice que...", options: ["Todo pesa igual", "Pocos problemas explican casi todo el tiempo", "Hay que arreglarlo todo", "Nada"], answer: 1, why: "80/20." },
+    { q: "¿Cuántas órdenes se dan en una parada?", options: ["Todas", "2-3", "10", "Ninguna"], answer: 1, why: "El piloto no procesa más." },
+    { q: "Una buena orden es...", options: ["Larga y detallada", "Concreta, medible y en positivo", "Una crítica", "Vaga"], answer: 1, why: "Como «frena 10 m más tarde en la 3»." },
+    { q: "En el Caso 7, el tiempo está en...", options: ["Toda la vuelta", "La zona de curvas enlazadas T8-13", "La T3", "La recta"], answer: 1, why: "2,6 s en la misma zona." },
+  ],
+};
+
+export default content;

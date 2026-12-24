@@ -1,105 +1,58 @@
-import type { Lesson, WeekOutline } from "./types";
+import type { Lesson, QuizQuestion, WeekContent, WeekOutline } from "./types";
 
 /** Primer día del curso (lunes). Cada semana: 5 sesiones, de lunes a viernes */
 export const COURSE_START = "2027-01-18";
 
 export const SYLLABUS: WeekOutline[] = [
-  {
-    n: 1,
-    title: "Fundamentos de la telemetría",
-    goal: "Saber qué mide un coche, cómo se lee una gráfica de telemetría y por qué se mira contra la distancia.",
-    sessions: ["Qué es la telemetría y para qué sirve", "Los canales básicos", "Distancia, no tiempo", "Leer una vuelta entera", "Repaso: tu primera lectura de datos"],
-  },
-  {
-    n: 2,
-    title: "La frenada",
-    goal: "Entender dónde, cuánto y cómo frena un piloto rápido, y verlo en los datos.",
-    sessions: ["Por qué la frenada es donde más se gana", "Punto de frenada y presión máxima", "Soltar el freno: el trail braking", "Practica: Caso 1", "Repaso de la frenada"],
-  },
-  {
-    n: 3,
-    title: "El paso por curva",
-    goal: "Leer la velocidad mínima, el vértice y la aceleración lateral, y saber cuándo un piloto va lento en curva.",
-    sessions: ["El vértice y la velocidad mínima", "La aceleración lateral (g)", "La línea: entrada, vértice, salida", "Practica: Caso 8", "Repaso del paso por curva"],
-  },
-  {
-    n: 4,
-    title: "Tracción y salida de curva",
-    goal: "Ver cuándo y cómo acelera el piloto, y por qué una mala salida cuesta toda la recta.",
-    sessions: ["Volver al acelerador", "Tracción: lo que el neumático puede dar", "Una salida mala se paga en la recta", "Practica: Caso 5", "Repaso de la salida"],
-  },
-  {
-    n: 5,
-    title: "Analizar una vuelta: el delta",
-    goal: "Usar el delta de tiempo para encontrar dónde se pierde y decidir qué arreglar primero.",
-    sessions: ["El delta de tiempo", "Minisectores y prioridades", "De los datos a una orden clara", "Practica: Caso 2", "Practica: Caso 6"],
-  },
-  {
-    n: 6,
-    title: "Errores combinados y vueltas válidas",
-    goal: "Distinguir errores que se tapan entre sí y entender por qué una vuelta rápida puede no valer.",
-    sessions: ["Límites de pista y vueltas válidas", "Entrar pasado: rápido no siempre es mejor", "Dos errores en la misma curva", "Practica: Caso 4", "Practica: Caso 9"],
-  },
-  {
-    n: 7,
-    title: "Neumáticos",
-    goal: "Entender la deriva, el deslizamiento, la carga y la temperatura de los neumáticos en los datos.",
-    sessions: ["Cómo agarra un neumático", "Ángulo de deriva", "Slip ratio: frenar y traccionar", "Carga vertical y transferencia de pesos", "Temperatura y ventana de trabajo"],
-  },
-  {
-    n: 8,
-    title: "El balance del coche",
-    goal: "Reconocer subviraje y sobreviraje en la telemetría y relacionarlos con el reglaje.",
-    sessions: ["Subviraje y sobreviraje", "Verlos en los datos", "Balance en entrada, vértice y salida", "Lo que el reglaje mecánico cambia", "Repaso del balance"],
-  },
-  {
-    n: 9,
-    title: "Aerodinámica I: el aire y el alerón",
-    goal: "Entender presión, velocidad y sustentación, y ver cómo trabaja un alerón en el túnel de viento.",
-    sessions: ["Presión y velocidad: Bernoulli", "Cómo genera carga un alerón", "Ángulo de ataque y entrada en pérdida", "Practica: túnel de viento", "Repaso de aerodinámica básica"],
-  },
-  {
-    n: 10,
-    title: "Aerodinámica II: suelo, flaps y eficiencia",
-    goal: "Entender el efecto suelo, los flaps y el compromiso entre carga y resistencia.",
-    sessions: ["El efecto suelo", "Flaps y alerones de varios elementos", "Resistencia y eficiencia", "Practica: barrido de ángulos", "Repaso"],
-  },
-  {
-    n: 11,
-    title: "Aerodinámica III: el coche entero",
-    goal: "Relacionar la carga, la resistencia y el balance aerodinámico con el tiempo por vuelta.",
-    sessions: ["Carga y velocidad al cuadrado", "Balance aerodinámico", "Paquetes de carga", "Practica: ingeniero aero", "Repaso"],
-  },
-  {
-    n: 12,
-    title: "El reglaje según el circuito",
-    goal: "Elegir un reglaje aerodinámico con datos y justificarlo.",
-    sessions: ["Altura y rake", "Circuitos rápidos y lentos", "Leer el efecto del reglaje en la vuelta", "Reto aero: la vuelta más rápida", "Repaso"],
-  },
-  {
-    n: 13,
-    title: "El ingeniero de pista",
-    goal: "Juntar todo: diagnosticar, priorizar y comunicar como un ingeniero.",
-    sessions: ["Un método de trabajo", "Comunicación con el piloto", "Practica: Caso 7", "Practica: Caso 3", "Debrief de una sesión"],
-  },
-  {
-    n: 14,
-    title: "Consistencia y estrategia",
-    goal: "Mirar más allá de una vuelta: ritmo, consistencia, combustible y decisiones de carrera.",
-    sessions: ["Vuelta rápida y ritmo", "Consistencia entre vueltas", "Combustible y peso", "Degradación de neumáticos", "Decidir con datos"],
-  },
-  {
-    n: 15,
-    title: "Examen final",
-    goal: "Demostrar lo aprendido en un caso completo y un reto aero.",
-    sessions: ["Repaso general I", "Repaso general II", "Examen: Caso 10", "Examen: reto aero", "Cierre y lo que sigue"],
-  },
+  { n: 1, title: "Fundamentos de la telemetría", goal: "Saber qué mide un coche, cómo se graba y cómo se lee una vuelta.",
+    sessions: ["Qué es la telemetría y cómo trabaja un ingeniero", "Canales, unidades y los ejes del coche", "Frecuencia de muestreo y Nyquist", "Distancia frente a tiempo", "Tu primera lectura de una vuelta"] },
+  { n: 2, title: "Leer las trazas", goal: "Leer velocidad, acelerador, freno, marcha y rpm, y la anatomía de una curva.",
+    sessions: ["Velocidad y aceleración", "Acelerador y freno progresivo", "Marchas y rpm", "Anatomía de una curva", "El delta de tiempo"] },
+  { n: 3, title: "La física del agarre", goal: "Entender el rozamiento, el círculo de fricción y calcular velocidades y frenadas.",
+    sessions: ["Rozamiento y coeficiente de agarre", "El círculo de fricción", "El diagrama g-g", "Velocidad máxima en curva", "Distancia de frenada"] },
+  { n: 4, title: "La frenada", goal: "Encontrar y corregir los errores de frenada entrenando al piloto alumno.",
+    sessions: ["Punto de frenada y pico de presión", "Trail braking: soltar el freno girando", "Diagnosticar una frenada", "Practica: Caso 1", "Test de la frenada"] },
+  { n: 5, title: "El paso por curva", goal: "Leer la velocidad mínima y la aceleración lateral, y corregir a un piloto lento en curva.",
+    sessions: ["Vértice y velocidad mínima", "Aceleración lateral y agarre usado", "La línea ideal", "Practica: Caso 8", "Test del paso por curva"] },
+  { n: 6, title: "Tracción y salida", goal: "Ver cuándo vuelve al gas el piloto y por qué una mala salida cuesta toda la recta.",
+    sessions: ["Volver al acelerador", "El límite de tracción", "La salida se paga en la recta", "Practica: Caso 5", "Test de la salida"] },
+  { n: 7, title: "Analizar una vuelta", goal: "Usar delta, minisectores y la vuelta teórica para decidir qué arreglar primero.",
+    sessions: ["Minisectores", "La vuelta teórica óptima", "Priorizar y dar órdenes claras", "Practica: Caso 2", "Practica: Caso 7"] },
+  { n: 8, title: "Errores combinados y vueltas válidas", goal: "Distinguir errores que se tapan entre sí y entender por qué una vuelta rápida puede no valer.",
+    sessions: ["Límites de pista y vueltas válidas", "Entrar pasado", "Dos errores en la misma curva", "Practica: Caso 4", "Practica: Caso 9"] },
+  { n: 9, title: "Neumáticos I: cómo agarran", goal: "Entender deriva, slip ratio, la curva del neumático, la carga y la temperatura.",
+    sessions: ["La huella de contacto", "Ángulo de deriva", "Slip ratio", "La curva del neumático (Pacejka)", "Carga y transferencia de pesos"] },
+  { n: 10, title: "Neumáticos II: temperatura, desgaste y compuestos", goal: "Leer la temperatura y el desgaste en tandas largas y comparar compuestos.",
+    sessions: ["La ventana de temperatura", "Desgaste y degradación", "Compuestos: blando, medio y duro", "Practica: tandas largas", "Test de neumáticos"] },
+  { n: 11, title: "El balance del coche", goal: "Reconocer subviraje y sobreviraje en los datos, por fases de curva.",
+    sessions: ["Subviraje y sobreviraje", "Volante, guiñada y aceleración lateral", "Balance por fases", "¿Piloto o coche?", "Test del balance"] },
+  { n: 12, title: "Mecánica: el reglaje del coche", goal: "Entender barras, muelles, frenos y diferencial, y cambiarlos con datos.",
+    sessions: ["Suspensión: muelles y barras", "Reparto de frenada", "El diferencial", "Practica: ingeniero de mecánica", "Reto de mecánica"] },
+  { n: 13, title: "Motor, marchas y energía", goal: "Leer el motor y las marchas, y entender la energía híbrida de un coche de 2026.",
+    sessions: ["Par, potencia y curva del motor", "Relaciones de cambio", "Potencia y resistencia: la velocidad punta", "Energía híbrida: cargar y desplegar", "Test de motor y energía"] },
+  { n: 14, title: "Aerodinámica I: el alerón", goal: "Entender presión, sustentación y entrada en pérdida en el túnel de viento.",
+    sessions: ["Presión y velocidad: Bernoulli", "Cómo genera carga un alerón", "Ángulo de ataque y pérdida", "Practica: barrido en el túnel", "Test de aerodinámica básica"] },
+  { n: 15, title: "Aerodinámica II: suelo, flaps y eficiencia", goal: "Entender el efecto suelo, los flaps y el compromiso entre carga y resistencia.",
+    sessions: ["El efecto suelo", "Flaps", "Resistencia y eficiencia", "Practica: tres configuraciones", "Test"] },
+  { n: 16, title: "Aerodinámica III: el coche en pista", goal: "Relacionar carga, resistencia y balance aero con el tiempo por vuelta y elegir reglaje.",
+    sessions: ["Carga y v²", "Balance aerodinámico", "Altura y rake", "Practica: ingeniero aero", "Reto aero: la vuelta más rápida"] },
+  { n: 17, title: "Estrategia de carrera", goal: "Ritmo, combustible, degradación y paradas: decidir una carrera con datos.",
+    sessions: ["Ritmo de carrera y consistencia", "Combustible y peso", "Cuándo parar", "Undercut y overcut", "Practica: simulador de estrategia"] },
+  { n: 18, title: "Un equipo por dentro", goal: "Ver cómo se organiza un equipo y dónde encajan el ingeniero de telemetría, el de aerodinámica y el project manager.",
+    sessions: ["Organigrama de un equipo de carreras", "El ingeniero de telemetría y el de rendimiento", "El aerodinamicista: del CFD a la pista", "El project manager: plazos, piezas y presupuesto", "Un fin de semana de carreras, hora a hora"] },
+  { n: 19, title: "Ingeniero de pista y examen final", goal: "Juntarlo todo: diagnosticar, priorizar, comunicar y decidir.",
+    sessions: ["Método de trabajo y comunicación", "Practica: Caso 7", "Practica: Caso 3", "Examen: Caso 10", "Examen: reglaje y estrategia"] },
 ];
 
 /** Lecciones escritas, por semana (las que faltan salen como «por escribir») */
-const modules = import.meta.glob<{ default: Lesson[] }>("./weeks/w*.ts", { eager: true });
+const modules = import.meta.glob<{ default: WeekContent }>("./weeks/w*.ts", { eager: true });
 export const LESSONS: Record<string, Lesson> = {};
-for (const m of Object.values(modules)) for (const l of m.default) LESSONS[l.id] = l;
+/** Test de cada semana, por número de semana */
+export const WEEK_TESTS: Record<number, QuizQuestion[]> = {};
+for (const [path, m] of Object.entries(modules)) {
+  for (const l of m.default.lessons) LESSONS[l.id] = l;
+  WEEK_TESTS[Number(path.match(/w(\d+)\.ts$/)![1])] = m.default.test;
+}
 
 export const sessionId = (week: number, s: number) => `w${String(week).padStart(2, "0")}-s${s}`;
 

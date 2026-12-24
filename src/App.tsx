@@ -7,14 +7,14 @@ import SessionView from "./SessionView";
 import Tunnel from "./tunnel/Tunnel";
 import AeroEngineer from "./aero/AeroEngineer";
 import StudentDriver from "./student/StudentDriver";
-import Course from "./course/Course";
+import Course, { type Tab } from "./course/Course";
 import type { Session } from "./supabase";
 
 export default function App() {
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState<Session | null>(null);
-  const [tab, setTab] = useState<"course" | "telemetry" | "student" | "tunnel" | "aero">("course");
+  const [tab, setTab] = useState<"course" | Tab>("course");
   const [caseId, setCaseId] = useState<string | undefined>(undefined);
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export default function App() {
           </span>
         )}
       </header>
-      {!auth ? <Login /> : tab === "tunnel" ? <Tunnel /> : tab === "aero" ? <AeroEngineer /> : tab === "student" ? <StudentDriver key={caseId ?? "list"} initialCaseId={caseId} /> : tab === "course" ? <Course onGo={(t, c) => { setCaseId(c); setOpen(null); setTab(t); }} /> : open ? <SessionView session={open} onBack={() => setOpen(null)} /> : <Sessions onOpen={setOpen} />}
+      {!auth ? <Login /> : tab === "mech" || tab === "strategy" ? <main className="card wide"><p className="empty">Esta herramienta aún se está montando.</p></main> : tab === "tunnel" ? <Tunnel /> : tab === "aero" ? <AeroEngineer /> : tab === "student" ? <StudentDriver key={caseId ?? "list"} initialCaseId={caseId} /> : tab === "course" ? <Course onGo={(t, c) => { setCaseId(c); setOpen(null); setTab(t); }} /> : open ? <SessionView session={open} onBack={() => setOpen(null)} /> : <Sessions onOpen={setOpen} />}
     </>
   );
 }

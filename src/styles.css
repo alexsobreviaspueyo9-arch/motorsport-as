@@ -129,3 +129,28 @@ code { font-family: ui-monospace, monospace; font-size: 0.92em; }
 .groups { display: flex; gap: 8px; margin: 12px 0; }
 .groups button { background: transparent; border: 1px solid #2a2d35; color: #9a9ca5; padding: 6px 12px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 13px; }
 .groups button.on { border-color: #c8f31d; color: #e8e9ec; }
+/* Curso v2 */
+.lesson-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; background: #16181d; padding: 8px 0; border-bottom: 1px solid #2a2d35; margin-bottom: 8px; flex-wrap: wrap; }
+.lesson-bar nav { display: flex; gap: 10px; flex: 1; flex-wrap: wrap; }
+.lesson-bar nav .link small { color: #6d7079; }
+.lesson-bar nav .link.now { color: #c8f31d; }
+.timer { font-variant-numeric: tabular-nums; background: transparent; border: 1px solid #2a2d35; color: #e8e9ec; }
+.timer.on { border-color: #c8f31d; }
+h2.part { margin-top: 32px; padding-top: 12px; border-top: 1px solid #2a2d35; }
+h2.part small { color: #6d7079; font-weight: 400; font-size: 13px; margin-left: 6px; }
+.prose figure { margin: 18px 0; text-align: center; }
+.prose figure svg { max-width: 100%; height: auto; background: #111317; border-radius: 8px; }
+.prose figcaption { color: #9a9ca5; font-size: 13px; margin-top: 6px; }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.prose .example { background: #111317; border: 1px solid #2a2d35; border-radius: 8px; padding: 4px 16px; margin: 16px 0; }
+.video a.button { display: inline-block; background: #c8f31d; color: #111; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; margin: 6px 0; }
+.video li { display: list-item; border: 0; padding: 2px 0; }
+.video ul { list-style: disc; padding-left: 22px; }
+.checks { margin-top: 18px; }
+.checks input { width: 110px; background: #111317; border: 1px solid #2a2d35; color: #e8e9ec; padding: 6px 8px; border-radius: 6px; font: inherit; }
+.checks .row { display: flex; gap: 8px; align-items: center; }
+.deck { max-width: 560px; }
+.flashcard { background: #111317; border: 1px solid #2a2d35; border-radius: 10px; padding: 18px; min-height: 120px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; }
+.flashcard.back { border-color: #c8f31d; cursor: default; }
+.flashcard .face { font-size: 17px; line-height: 1.5; }
+.grades { display: flex; gap: 8px; margin-top: 10px; }
