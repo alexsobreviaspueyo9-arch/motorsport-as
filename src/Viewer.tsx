@@ -11,15 +11,92 @@ const RAMP = ["#0f4a96", "#1757ac", "#1b64be", "#2370cd", "#257de0", "#338ced", 
 const AXIS = { stroke: "#9a9ca5", grid: { stroke: "#2a2d35", width: 1 }, ticks: { stroke: "#2a2d35", width: 1 } };
 const SYNC = "motorsportas-viewer";
 
-const CHARTS: { key: string; label: string; unit: string; height: number; range?: [number, number]; scale?: number; stepped?: boolean }[] = [
-  { key: "speed", label: "Velocidad", unit: "km/h", height: 180 },
-  { key: "throttle", label: "Acelerador", unit: "%", height: 110, range: [0, 100], scale: 100 },
-  { key: "brake", label: "Freno", unit: "%", height: 110, range: [0, 100], scale: 100 },
-  { key: "gear", label: "Marcha", unit: "", height: 100, stepped: true },
-  { key: "steer", label: "Volante", unit: "% (+ = derecha)", height: 120, scale: 100 },
-  { key: "ax", label: "Aceleración longitudinal", unit: "g (− = frenando)", height: 120 },
-  { key: "ay", label: "Aceleración lateral", unit: "g (+ = derecha)", height: 120 },
+type ChartDef = { key: string; label: string; unit: string; height: number; range?: [number, number]; scale?: number; stepped?: boolean };
+
+/** Grupos de gráficas. Las que empiezan por "_" se calculan a partir de los canales de cada rueda. */
+const GROUPS: { id: string; label: string; charts: ChartDef[] }[] = [
+  {
+    id: "piloto",
+    label: "Pilotaje",
+    charts: [
+      { key: "speed", label: "Velocidad", unit: "km/h", height: 180 },
+      { key: "throttle", label: "Acelerador", unit: "%", height: 110, range: [0, 100], scale: 100 },
+      { key: "brake", label: "Freno", unit: "%", height: 110, range: [0, 100], scale: 100 },
+      { key: "gear", label: "Marcha", unit: "", height: 100, stepped: true },
+      { key: "steer", label: "Volante", unit: "% (+ = derecha)", height: 120, scale: 100 },
+      { key: "ax", label: "Aceleración longitudinal", unit: "g (− = frenando)", height: 120 },
+      { key: "ay", label: "Aceleración lateral", unit: "g (+ = derecha)", height: 120 },
+    ],
+  },
+  {
+    id: "neumaticos",
+    label: "Neumáticos",
+    charts: [
+      { key: "speed", label: "Velocidad", unit: "km/h", height: 140 },
+      { key: "_slipAngleF", label: "Deriva delanteras (media)", unit: "°", height: 120 },
+      { key: "_slipAngleR", label: "Deriva traseras (media)", unit: "°", height: 120 },
+      { key: "_slipRatioF", label: "Slip ratio delanteras (media)", unit: "% (− = frenando)", height: 120, scale: 100 },
+      { key: "_slipRatioR", label: "Slip ratio traseras (media)", unit: "% (+ = traccionando)", height: 120, scale: 100 },
+      { key: "_loadF", label: "Carga eje delantero", unit: "kN", height: 120, scale: 0.001 },
+      { key: "_loadR", label: "Carga eje trasero", unit: "kN", height: 120, scale: 0.001 },
+      { key: "_tyreTempF", label: "Temperatura delanteras (media)", unit: "°C", height: 120 },
+      { key: "_tyreTempR", label: "Temperatura traseras (media)", unit: "°C", height: 120 },
+      { key: "_brakeTempF", label: "Temperatura discos delanteros", unit: "°C", height: 120 },
+    ],
+  },
+  {
+    id: "balance",
+    label: "Balance y aero",
+    charts: [
+      { key: "speed", label: "Velocidad", unit: "km/h", height: 140 },
+      { key: "understeer", label: "Subviraje", unit: "% (0-100)", height: 110, range: [0, 100] },
+      { key: "oversteer", label: "Sobreviraje", unit: "% (0-100)", height: 110, range: [0, 100] },
+      { key: "_slipBalance", label: "Deriva delante − detrás", unit: "° (+ = subvira)", height: 120 },
+      { key: "yawRate", label: "Velocidad de giro (guiñada)", unit: "°/s (+ = derecha)", height: 120 },
+      { key: "steer", label: "Volante", unit: "% (+ = derecha)", height: 110, scale: 100 },
+      { key: "downforce", label: "Carga aerodinámica", unit: "kN", height: 120, scale: 0.001 },
+      { key: "drag", label: "Resistencia aerodinámica", unit: "kN", height: 120, scale: 0.001 },
+    ],
+  },
 ];
+
+const avg = (...xs: number[][]) => xs[0].map((_, i) => xs.reduce((s, x) => s + x[i], 0) / xs.length);
+const sum = (...xs: number[][]) => xs[0].map((_, i) => xs.reduce((s, x) => s + x[i], 0));
+const absAvg = (...xs: number[][]) => xs[0].map((_, i) => xs.reduce((s, x) => s + Math.abs(x[i]), 0) / xs.length);
+
+/** Añade los canales calculados (los que empiezan por "_") a una copia de la vuelta, si tiene los de cada rueda */
+function withDerived(lap: LapMessage): LapMessage {
+  const c = lap.channels as Record<string, number[] | undefined>;
+  const w = (base: string) => ["FL", "FR", "RL", "RR"].map((k) => c[base + k]);
+  const out: Record<string, number[]> = { ...(lap.channels as Record<string, number[]>) };
+  const sa = w("slipAngle"), sr = w("slipRatio"), ld = w("tyreLoad"), tt = w("tyreTemp"), bt = w("brakeTemp");
+  if (sa.every(Boolean)) {
+    const [fl, fr, rl, rr] = sa as number[][];
+    out._slipAngleF = absAvg(fl, fr);
+    out._slipAngleR = absAvg(rl, rr);
+    out._slipBalance = out._slipAngleF.map((v, i) => v - out._slipAngleR[i]);
+  }
+  if (sr.every(Boolean)) {
+    const [fl, fr, rl, rr] = sr as number[][];
+    out._slipRatioF = avg(fl, fr);
+    out._slipRatioR = avg(rl, rr);
+  }
+  if (ld.every(Boolean)) {
+    const [fl, fr, rl, rr] = ld as number[][];
+    out._loadF = sum(fl, fr);
+    out._loadR = sum(rl, rr);
+  }
+  if (tt.every(Boolean)) {
+    const [fl, fr, rl, rr] = tt as number[][];
+    out._tyreTempF = avg(fl, fr);
+    out._tyreTempR = avg(rl, rr);
+  }
+  if (bt.every(Boolean)) {
+    const [fl, fr] = bt as number[][];
+    out._brakeTempF = avg(fl, fr);
+  }
+  return { ...lap, channels: out } as LapMessage;
+}
 
 export interface ViewerLap {
   label: string;
@@ -27,9 +104,14 @@ export interface ViewerLap {
 }
 
 export default function Viewer({ a, b }: { a: ViewerLap; b: ViewerLap | null }) {
+  const [group, setGroup] = useState(GROUPS[0].id);
+  const laps = useMemo(() => (b ? [a.lap, b.lap] : [a.lap]).map(withDerived), [a, b]);
   // Solo los canales que traen todas las vueltas (las antiguas pueden no tener alguno)
-  const charts = useMemo(() => CHARTS.filter((c) => [a, b].every((l) => !l || Array.isArray(l.lap.channels[c.key]))), [a, b]);
-  const data = useMemo(() => align(b ? [a.lap, b.lap] : [a.lap], charts.map((c) => c.key)), [a, b, charts]);
+  const charts = useMemo(
+    () => GROUPS.find((g) => g.id === group)!.charts.filter((c) => laps.every((l) => Array.isArray((l.channels as Record<string, unknown>)[c.key]))),
+    [laps, group]
+  );
+  const data = useMemo(() => align(laps, charts.map((c) => c.key)), [laps, charts]);
   // Series memoizadas: si se recrean en cada render, las gráficas se reconstruyen al mover el ratón
   const chartSeries = useMemo(
     () =>
@@ -81,6 +163,14 @@ export default function Viewer({ a, b }: { a: ViewerLap; b: ViewerLap | null }) 
           )}
         </div>
       )}
+
+      <div className="tabs groups">
+        {GROUPS.map((g) => (
+          <button key={g.id} className={g.id === group ? "on" : ""} onClick={() => setGroup(g.id)}>
+            {g.label}
+          </button>
+        ))}
+      </div>
 
       <div className="viewer-grid">
         <div className="charts">
