@@ -82,3 +82,15 @@ button.tab.on { color: #e8e8ea; border-bottom-color: #c8f31d; }
 pre { background: #111318; border: 1px solid #2a2d35; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
 code { font-family: ui-monospace, monospace; font-size: 0.92em; }
 .readout small + strong + small { margin-top: 2px; }
+.msg.solved { background: #1c2a12; border: 1px solid #c8f31d; color: #e8e8ea; border-radius: 8px; padding: 10px 12px; }
+.order { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 8px 0; border-bottom: 1px solid #2a2d35; }
+.order select { width: 100%; padding: 6px; background: #111318; color: #e8e8ea; border: 1px solid #343843; border-radius: 6px; }
+.order button.link { justify-self: start; font-size: 12px; }
+.corner-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.corner-bar { display: grid; grid-template-columns: 130px 1fr 80px; gap: 10px; align-items: center; font-size: 13px; }
+.corner-bar strong { font-family: ui-monospace, monospace; text-align: right; }
+.corner-bar .track { position: relative; height: 14px; background: #111318; border-radius: 4px; }
+.corner-bar .mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #343843; }
+.corner-bar .bar { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
+.corner-bar .bar.lose { background: #e76624; }
+.corner-bar .bar.gain { background: #338ced; }

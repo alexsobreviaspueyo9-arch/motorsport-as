@@ -49,3 +49,7 @@ Necesita el laboratorio local de `librecorsa-telemetry` en otra terminal:
 npm run fetch-dev-content   # solo la primera vez (descarga RISE)
 npm run as:lab              # http://localhost:3100
 ```
+
+## Piloto alumno
+
+Pestaña **Piloto alumno**: 10 casos. Cada uno es la IA del LC26 con fallos escondidos en algunas curvas. Empieza el caso (vuelta de referencia y primera vuelta del piloto), mira en «Tiempo perdido por curva» y en el visor dónde y por qué pierde, y dale órdenes por curva («frena más tarde, bastante»). Se resuelve cuando iguala a la referencia con una vuelta válida. Usa el mismo laboratorio (`npm run as:lab`).
