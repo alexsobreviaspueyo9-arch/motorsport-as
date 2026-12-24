@@ -71,7 +71,7 @@ async function lab<T>(path: string, body?: unknown): Promise<T> {
   return j as T;
 }
 
-export default function StudentDriver() {
+export default function StudentDriver({ initialCaseId }: { initialCaseId?: string }) {
   const [cases, setCases] = useState<Case[] | null>(null);
   const [labDown, setLabDown] = useState(false);
   const [open, setOpen] = useState<Case | null>(null);
@@ -79,9 +79,13 @@ export default function StudentDriver() {
   const load = useCallback(() => {
     setLabDown(false);
     lab<{ cases: Case[] }>("/api/student/cases")
-      .then((j) => setCases(j.cases))
+      .then((j) => {
+        setCases(j.cases);
+        const start = j.cases.find((c) => c.id === initialCaseId);
+        if (start) setOpen(start);
+      })
       .catch(() => setLabDown(true));
-  }, []);
+  }, [initialCaseId]);
   useEffect(load, [load]);
 
   if (open) return <CaseView c={open} onBack={() => setOpen(null)} />;

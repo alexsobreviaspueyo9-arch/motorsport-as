@@ -7,13 +7,15 @@ import SessionView from "./SessionView";
 import Tunnel from "./tunnel/Tunnel";
 import AeroEngineer from "./aero/AeroEngineer";
 import StudentDriver from "./student/StudentDriver";
+import Course from "./course/Course";
 import type { Session } from "./supabase";
 
 export default function App() {
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState<Session | null>(null);
-  const [tab, setTab] = useState<"telemetry" | "student" | "tunnel" | "aero">("telemetry");
+  const [tab, setTab] = useState<"course" | "telemetry" | "student" | "tunnel" | "aero">("course");
+  const [caseId, setCaseId] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     if (configError) return;
@@ -35,8 +37,9 @@ export default function App() {
           <strong>Motorsport AS</strong>
           {auth && (
             <>
+              <button className={`tab ${tab === "course" ? "on" : ""}`} onClick={() => setTab("course")}>Curso</button>
               <button className={`tab ${tab === "telemetry" ? "on" : ""}`} onClick={() => setTab("telemetry")}>Telemetría</button>
-              <button className={`tab ${tab === "student" ? "on" : ""}`} onClick={() => setTab("student")}>Piloto alumno</button>
+              <button className={`tab ${tab === "student" ? "on" : ""}`} onClick={() => { setCaseId(undefined); setTab("student"); }}>Piloto alumno</button>
               <button className={`tab ${tab === "tunnel" ? "on" : ""}`} onClick={() => setTab("tunnel")}>Túnel de viento</button>
               <button className={`tab ${tab === "aero" ? "on" : ""}`} onClick={() => setTab("aero")}>Ingeniero aero</button>
             </>
@@ -51,7 +54,7 @@ export default function App() {
           </span>
         )}
       </header>
-      {!auth ? <Login /> : tab === "tunnel" ? <Tunnel /> : tab === "aero" ? <AeroEngineer /> : tab === "student" ? <StudentDriver /> : open ? <SessionView session={open} onBack={() => setOpen(null)} /> : <Sessions onOpen={setOpen} />}
+      {!auth ? <Login /> : tab === "tunnel" ? <Tunnel /> : tab === "aero" ? <AeroEngineer /> : tab === "student" ? <StudentDriver key={caseId ?? "list"} initialCaseId={caseId} /> : tab === "course" ? <Course onGo={(t, c) => { setCaseId(c); setOpen(null); setTab(t); }} /> : open ? <SessionView session={open} onBack={() => setOpen(null)} /> : <Sessions onOpen={setOpen} />}
     </>
   );
 }

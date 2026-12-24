@@ -17,6 +17,8 @@ const CHARTS: { key: string; label: string; unit: string; height: number; range?
   { key: "brake", label: "Freno", unit: "%", height: 110, range: [0, 100], scale: 100 },
   { key: "gear", label: "Marcha", unit: "", height: 100, stepped: true },
   { key: "steer", label: "Volante", unit: "% (+ = derecha)", height: 120, scale: 100 },
+  { key: "ax", label: "Aceleración longitudinal", unit: "g (− = frenando)", height: 120 },
+  { key: "ay", label: "Aceleración lateral", unit: "g (+ = derecha)", height: 120 },
 ];
 
 export interface ViewerLap {
@@ -25,18 +27,20 @@ export interface ViewerLap {
 }
 
 export default function Viewer({ a, b }: { a: ViewerLap; b: ViewerLap | null }) {
-  const data = useMemo(() => align(b ? [a.lap, b.lap] : [a.lap], CHARTS.map((c) => c.key)), [a, b]);
+  // Solo los canales que traen todas las vueltas (las antiguas pueden no tener alguno)
+  const charts = useMemo(() => CHARTS.filter((c) => [a, b].every((l) => !l || Array.isArray(l.lap.channels[c.key]))), [a, b]);
+  const data = useMemo(() => align(b ? [a.lap, b.lap] : [a.lap], charts.map((c) => c.key)), [a, b, charts]);
   // Series memoizadas: si se recrean en cada render, las gráficas se reconstruyen al mover el ratón
   const chartSeries = useMemo(
     () =>
-      CHARTS.map((c) =>
+      charts.map((c) =>
         data.laps.map((l, k) => ({
           values: c.scale ? l[c.key].map((v) => v * c.scale!) : l[c.key],
           color: k === 0 ? COLOR_A : COLOR_B,
           label: k === 0 ? "A" : "B",
         }))
       ),
-    [data]
+    [data, charts]
   );
   const deltaSeries = useMemo(() => (data.delta ? [{ values: data.delta, color: COLOR_B, label: "Delta" }] : null), [data]);
   const losses = useMemo(() => (data.delta ? biggestLosses(data.dist, data.delta) : []), [data]);
@@ -91,7 +95,7 @@ export default function Viewer({ a, b }: { a: ViewerLap; b: ViewerLap | null }) 
               onCursor={setCursorIdx}
             />
           )}
-          {CHARTS.map((c, ci) => (
+          {charts.map((c, ci) => (
             <Chart
               key={c.key}
               title={c.label}
