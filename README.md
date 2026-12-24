@@ -38,3 +38,14 @@ Re ≈ 2.400) en un Web Worker (`src/tunnel/`). Perfil NACA 4 dígitos editable,
 invertido y efecto suelo con suelo móvil. Vistas: presión (Cp media), velocidad con partículas, líneas de corriente coloreadas por velocidad (flujo medio) y 3D giratoria (three.js, el flujo 2D repetido a lo largo de la envergadura); CL, CD,
 eficiencia y un barrido de ángulos (−4° a 20°) para ver la entrada en pérdida. Es 2D y de Reynolds bajo: tendencias
 reales, valores no.
+
+## Ingeniero aero (LC26)
+
+Pestaña **Ingeniero aero**: cambias el paquete aerodinámico, los alerones y la altura del LC26, ves la carga, la resistencia y el balance al momento, y con «Probar en pista» la IA da 2 vueltas en RISE con ese reglaje. Cada prueba se guarda en la sesión «Ingeniero aero · LC26» y se compara en el visor.
+
+Necesita el laboratorio local de `librecorsa-telemetry` en otra terminal:
+
+```
+npm run fetch-dev-content   # solo la primera vez (descarga RISE)
+npm run as:lab              # http://localhost:3100
+```
