@@ -53,3 +53,15 @@ npm run as:lab              # http://localhost:3100
 ## Piloto alumno
 
 Pestaña **Piloto alumno**: 10 casos. Cada uno es la IA del LC26 con fallos escondidos en algunas curvas. Empieza el caso (vuelta de referencia y primera vuelta del piloto), mira en «Tiempo perdido por curva» y en el visor dónde y por qué pierde, y dale órdenes por curva («frena más tarde, bastante»). Se resuelve cuando iguala a la referencia con una vuelta válida. Usa el mismo laboratorio (`npm run as:lab`).
+
+## Ingeniero de mecánica (LC26)
+
+Pestaña **Mecánica**: barras estabilizadoras, muelles, reparto de frenada, toma de aire de freno y diferencial (entrada y salida). «Probar en pista» da una vuelta de la IA en RISE; cada prueba entra en la hoja de reglajes (tiempo, subviraje medio, pico de sobreviraje, velocidades mínimas, temperatura de discos) y se guarda en la sesión «Ingeniero de mecánica · LC26». Necesita el laboratorio (`npm run as:lab`).
+
+## Estrategia (LC26)
+
+Pestaña **Estrategia**: tandas largas (un compuesto, 1-30 vueltas) y carreras (hasta 4 tandas, 30 vueltas en total, tiempo de parada ajustable) con desgaste y combustible. Muestra tiempo por vuelta, desgaste, temperaturas y combustible, y la primera frente a la última vuelta en el visor. Cada simulación se guarda en la sesión «Estrategia · LC26». Una carrera de 25 vueltas tarda unos 2 minutos.
+
+## Curso
+
+Pestaña **Curso**: 19 semanas × 5 sesiones de una hora (concepto con fórmulas y figuras, vídeo, práctica, preguntas sobre los datos, mini test y tarjetas de repaso) más un test de 10 preguntas por semana. Contenido en `src/course/weeks/wNN.ts`; figuras generadas con datos reales en `src/course/figs.ts` y `figs2.ts`. El progreso va en Supabase (`supabase/004_course_v2.sql`).
