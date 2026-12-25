@@ -165,7 +165,7 @@ code { font-family: ui-monospace, "Cascadia Mono", monospace; font-size: 0.9em; 
 .course-hero > * { position: relative; }
 .course-hero h1 { font-size: 66px; line-height: 0.92; max-width: 9ch; margin-bottom: 12px; }
 .course-hero .lead { color: var(--gris); max-width: 46ch; margin: 0 0 24px; }
-.course-hero .f1car { position: absolute; right: 6px; top: 80px; width: min(58%, 740px); height: auto; }
+.course-hero .f1car { position: absolute; right: 40px; top: 150px; width: min(50%, 620px); height: auto; filter: drop-shadow(0 10px 8px rgba(0,0,0,.18)); }
 .course-hero .stats { margin-top: 22px; font-size: 14px; color: var(--gris); display: flex; gap: 18px; flex-wrap: wrap; }
 .course-hero .stats b { color: var(--tinta); font-variant-numeric: tabular-nums; }
 .slant { transform: skewX(-10deg); }

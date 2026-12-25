@@ -1,5 +1,5 @@
 import { VIDEOS } from "./videos";
-import { F1_CAR_SVG } from "./car";
+import carImg from "./lotus.png";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../supabase";
 import { LESSONS, SYLLABUS, WEEK_TESTS, sessionDate, sessionId } from "./syllabus";
@@ -139,7 +139,7 @@ export default function Course({ onGo }: { onGo: GoTo }) {
   return (
     <main className="course-home">
       <section className="course-hero">
-        <div dangerouslySetInnerHTML={{ __html: F1_CAR_SVG }} />
+        <img className="f1car" src={carImg} alt="Lotus de John Player Special, de perfil" />
         <h1>Ingeniero de telemetría</h1>
         <p className="lead">
           {SYLLABUS.length} semanas de lunes a viernes. Cada sesión es una hora: concepto, vídeo, práctica con el piloto alumno o el
