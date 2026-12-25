@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { tr } from "../lang";
 import { DEFAULT_WING, type WingParams } from "./geometry";
 import { GRID } from "./config";
 import type { FromWorker, ToWorker } from "./worker";
@@ -89,7 +90,7 @@ export default function Tunnel() {
         solidRef.current = m.solid;
         shapesRef.current = { shapes: m.shapes, x0: m.x0, y0: m.y0, ground: wingRef.current.ground };
       }
-      else if (m.type === "unstable") setWarn("La simulación se ha vuelto inestable y se ha reiniciado. Prueba un ángulo menor o más altura.");
+      else if (m.type === "unstable") setWarn(tr("La simulación se ha vuelto inestable y se ha reiniciado. Prueba un ángulo menor o más altura.", "The simulation went unstable and was reset. Try a smaller angle or more ride height."));
       else if (m.type === "sweepPoint") {
         setRuns((r) => {
           const copy = r.slice();
@@ -187,18 +188,18 @@ export default function Tunnel() {
   const naca = `NACA ${wing.camber}${wing.camberPos}${String(wing.thickness).padStart(2, "0")}`;
 
   function startSweep() {
-    const label = `${naca}${wing.flapChord > 0 ? ` + flap ${wing.flapAngle}°` : ""}${wing.ground ? ` · suelo ${wing.rideHeight}c` : ""}`;
+    const label = `${naca}${wing.flapChord > 0 ? ` + flap ${wing.flapAngle}°` : ""}${wing.ground ? ` · ${tr("suelo", "ground")} ${wing.rideHeight}c` : ""}`;
     setRuns((r) => [...r.slice(-2), { label, color: "", points: [] }].map((x, i) => ({ ...x, color: RUN_COLORS[i] })));
     setSweeping(true);
     workerRef.current?.postMessage({ type: "sweep", from: -4, to: 20, step: 2 } satisfies ToWorker);
   }
 
-  const label = wing.inverted ? "Carga (CL hacia el suelo)" : "Sustentación CL";
+  const label = wing.inverted ? tr("Carga (CL hacia el suelo)", "Downforce (CL towards the ground)") : tr("Sustentación CL", "Lift CL");
   const fmt = (v: number, dp = 3) => (Number.isFinite(v) ? v.toFixed(dp) : "—");
 
   return (
     <main className="card wide tunnel">
-      <h1>Túnel de viento 2D</h1>
+      <h1>{tr("Túnel de viento 2D", "2D wind tunnel")}</h1>
       <div className="tunnel-grid">
         <div>
           <canvas
@@ -207,27 +208,27 @@ export default function Tunnel() {
             height={600}
             className="tunnel-canvas"
             style={{ display: view === "3d" ? "none" : "block" }}
-            aria-label="Flujo alrededor del alerón"
+            aria-label={tr("Flujo alrededor del alerón", "Flow around the wing")}
           />
           {view === "3d" && <Tunnel3D input={scene3d} />}
           <div className="ramp">
             {view === "lines" || view === "3d" ? (
               <>
-                <span>Velocidad 0</span>
+                <span>{tr("Velocidad 0", "Speed 0")}</span>
                 <div style={{ background: `linear-gradient(to right, ${TURBO_CSS})` }} />
-                <span>{(VMAX / GRID.u0).toFixed(1)}× la del aire libre</span>
+                <span>{(VMAX / GRID.u0).toFixed(1)}× {tr("la del aire libre", "free stream")}</span>
               </>
             ) : view === "pressure" ? (
               <>
-                <span>Baja presión (succión)</span>
+                <span>{tr("Baja presión (succión)", "Low pressure (suction)")}</span>
                 <div style={{ background: `linear-gradient(to right, ${[...DIV_LOW, DIV_MID, ...DIV_HIGH].join(",")})` }} />
-                <span>Alta presión</span>
+                <span>{tr("Alta presión", "High pressure")}</span>
               </>
             ) : (
               <>
-                <span>Lento</span>
+                <span>{tr("Lento", "Slow")}</span>
                 <div style={{ background: `linear-gradient(to right, ${SEQ.join(",")})` }} />
-                <span>Rápido</span>
+                <span>{tr("Rápido", "Fast")}</span>
               </>
             )}
           </div>
@@ -237,77 +238,78 @@ export default function Tunnel() {
               <strong>{fmt(coef.cl)}</strong>
             </div>
             <div>
-              <small>Resistencia CD</small>
+              <small>{tr("Resistencia CD", "Drag CD")}</small>
               <strong>{fmt(coef.cd)}</strong>
             </div>
             <div>
-              <small>Eficiencia CL/CD</small>
+              <small>{tr("Eficiencia CL/CD", "Efficiency CL/CD")}</small>
               <strong>{fmt(coef.cl / coef.cd, 2)}</strong>
             </div>
             <div>
-              <small>Estado</small>
-              <strong className="state">{paused ? "En pausa" : sweeping ? "Barrido…" : coef.settled ? "Estable" : "Estabilizando…"}</strong>
+              <small>{tr("Estado", "State")}</small>
+              <strong className="state">{paused ? tr("En pausa", "Paused") : sweeping ? tr("Barrido…", "Sweeping…") : coef.settled ? tr("Estable", "Stable") : tr("Estabilizando…", "Settling…")}</strong>
             </div>
           </div>
           {warn && <p className="msg error">{warn}</p>}
           <p className="muted small">
-            El aire entra por la izquierda. Tras cada cambio el flujo tarda unos segundos en estabilizarse: espera a «Estable» antes de leer los números.
-            Es una simulación 2D a número de Reynolds bajo (≈2.400; un alerón real va por ~1.000.000): las tendencias son reales, los valores
-            exactos no. Por eso, por ejemplo, la carga cae cuando el alerón se acerca mucho al suelo antes de lo que pasaría en un coche real.
+            {tr(
+              "El aire entra por la izquierda. Tras cada cambio el flujo tarda unos segundos en estabilizarse: espera a «Estable» antes de leer los números. Es una simulación 2D a número de Reynolds bajo (≈2.400; un alerón real va por ~1.000.000): las tendencias son reales, los valores exactos no. Por eso, por ejemplo, la carga cae cuando el alerón se acerca mucho al suelo antes de lo que pasaría en un coche real.",
+              "Air comes in from the left. After each change the flow takes a few seconds to settle: wait for “Stable” before reading the numbers. It is a 2D lattice-Boltzmann simulation at a low Reynolds number (≈2,400; a real wing runs at ~1,000,000): the trends are real, the exact values are not. That is why, for example, downforce drops earlier than on a real car when the wing gets very close to the ground."
+            )}
           </p>
         </div>
 
         <div className="controls">
           <div className="seg">
-            <button className={view === "pressure" ? "on" : ""} onClick={() => setView("pressure")}>Presión</button>
-            <button className={view === "speed" ? "on" : ""} onClick={() => setView("speed")}>Velocidad</button>
+            <button className={view === "pressure" ? "on" : ""} onClick={() => setView("pressure")}>{tr("Presión", "Pressure")}</button>
+            <button className={view === "speed" ? "on" : ""} onClick={() => setView("speed")}>{tr("Velocidad", "Velocity")}</button>
           </div>
           <div className="seg">
-            <button className={view === "lines" ? "on" : ""} onClick={() => setView("lines")}>Líneas de corriente</button>
+            <button className={view === "lines" ? "on" : ""} onClick={() => setView("lines")}>{tr("Líneas de corriente", "Streamlines")}</button>
             <button className={view === "3d" ? "on" : ""} onClick={() => setView("3d")}>3D</button>
           </div>
           {(view === "pressure" || view === "speed") && (
             <label className="check">
-              <input type="checkbox" checked={particles} onChange={(e) => setParticles(e.target.checked)} /> Partículas
+              <input type="checkbox" checked={particles} onChange={(e) => setParticles(e.target.checked)} /> {tr("Partículas", "Particles")}
             </label>
           )}
-          {view === "3d" && <p className="muted small">Arrastra para girar, rueda para acercar. El flujo es el de la simulación 2D, repetido a lo largo de la envergadura.</p>}
+          {view === "3d" && <p className="muted small">{tr("Arrastra para girar, rueda para acercar. El flujo es el de la simulación 2D, repetido a lo largo de la envergadura.", "Drag to rotate, scroll to zoom. The flow is the 2D simulation repeated along the span.")}</p>}
 
-          <h3>Perfil · {naca}</h3>
-          <Slider label="Ángulo de ataque" unit="°" min={-6} max={24} step={1} value={wing.aoa} onChange={(v) => set("aoa", v)} />
-          <Slider label="Curvatura" unit="%" min={0} max={9} step={1} value={wing.camber} onChange={(v) => set("camber", v)} />
-          <Slider label="Posición de la curvatura" unit="/10" min={2} max={6} step={1} value={wing.camberPos} onChange={(v) => set("camberPos", v)} />
-          <Slider label="Grosor" unit="%" min={6} max={24} step={1} value={wing.thickness} onChange={(v) => set("thickness", v)} />
+          <h3>{tr("Perfil", "Airfoil")} · {naca}</h3>
+          <Slider label={tr("Ángulo de ataque", "Angle of attack")} unit="°" min={-6} max={24} step={1} value={wing.aoa} onChange={(v) => set("aoa", v)} />
+          <Slider label={tr("Curvatura", "Camber")} unit="%" min={0} max={9} step={1} value={wing.camber} onChange={(v) => set("camber", v)} />
+          <Slider label={tr("Posición de la curvatura", "Camber position")} unit="/10" min={2} max={6} step={1} value={wing.camberPos} onChange={(v) => set("camberPos", v)} />
+          <Slider label={tr("Grosor", "Thickness")} unit="%" min={6} max={24} step={1} value={wing.thickness} onChange={(v) => set("thickness", v)} />
           <label className="check">
-            <input type="checkbox" checked={wing.inverted} onChange={(e) => set("inverted", e.target.checked)} /> Invertido (como en un F1)
+            <input type="checkbox" checked={wing.inverted} onChange={(e) => set("inverted", e.target.checked)} /> {tr("Invertido (como en un F1)", "Inverted (as on an F1 car)")}
           </label>
 
           <h3>Flap</h3>
           <label className="check">
-            <input type="checkbox" checked={wing.flapChord > 0} onChange={(e) => set("flapChord", e.target.checked ? 0.38 : 0)} /> Añadir flap
+            <input type="checkbox" checked={wing.flapChord > 0} onChange={(e) => set("flapChord", e.target.checked ? 0.38 : 0)} /> {tr("Añadir flap", "Add flap")}
           </label>
           {wing.flapChord > 0 && (
-            <Slider label="Ángulo del flap" unit="°" min={0} max={45} step={1} value={wing.flapAngle} onChange={(v) => set("flapAngle", v)} />
+            <Slider label={tr("Ángulo del flap", "Flap angle")} unit="°" min={0} max={45} step={1} value={wing.flapAngle} onChange={(v) => set("flapAngle", v)} />
           )}
 
-          <h3>Efecto suelo</h3>
+          <h3>{tr("Efecto suelo", "Ground effect")}</h3>
           <label className="check">
-            <input type="checkbox" checked={wing.ground} onChange={(e) => set("ground", e.target.checked)} /> Suelo móvil debajo
+            <input type="checkbox" checked={wing.ground} onChange={(e) => set("ground", e.target.checked)} /> {tr("Suelo móvil debajo", "Moving ground below")}
           </label>
           {wing.ground && (
-            <Slider label="Altura al suelo" unit=" cuerdas" min={0.05} max={1} step={0.05} value={wing.rideHeight} onChange={(v) => set("rideHeight", v)} />
+            <Slider label={tr("Altura al suelo", "Ground clearance")} unit={tr(" cuerdas", " chords")} min={0.05} max={1} step={0.05} value={wing.rideHeight} onChange={(v) => set("rideHeight", v)} />
           )}
 
           <div className="actions">
-            <button onClick={() => setPaused((p) => !p)}>{paused ? "Seguir" : "Pausa"}</button>
+            <button onClick={() => setPaused((p) => !p)}>{paused ? tr("Seguir", "Resume") : tr("Pausa", "Pause")}</button>
             <button className="secondary" onClick={() => workerRef.current?.postMessage({ type: "reset" } satisfies ToWorker)}>
-              Reiniciar flujo
+              {tr("Reiniciar flujo", "Reset flow")}
             </button>
           </div>
           <button className="secondary wide-btn" disabled={sweeping} onClick={startSweep}>
-            {sweeping ? "Barrido en curso…" : "Barrido de ángulos (−4° a 20°)"}
+            {sweeping ? tr("Barrido en curso…", "Sweep running…") : tr("Barrido de ángulos (−4° a 20°)", "Angle sweep (−4° to 20°)")}
           </button>
-          <button className="link" onClick={() => setWing(DEFAULT_WING)}>Volver al alerón por defecto</button>
+          <button className="link" onClick={() => setWing(DEFAULT_WING)}>{tr("Volver al alerón por defecto", "Back to the default wing")}</button>
         </div>
       </div>
 
@@ -321,10 +323,10 @@ export default function Tunnel() {
             ))}
           </div>
           <div className="sweep-charts">
-            <SweepChart runs={runs} y="cl" title={wing.inverted ? "Carga CL frente a ángulo" : "CL frente a ángulo"} />
-            <SweepChart runs={runs} y="cd" title="Resistencia CD frente a ángulo" />
+            <SweepChart runs={runs} y="cl" title={wing.inverted ? tr("Carga CL frente a ángulo", "Downforce CL vs angle") : tr("CL frente a ángulo", "CL vs angle")} />
+            <SweepChart runs={runs} y="cd" title={tr("Resistencia CD frente a ángulo", "Drag CD vs angle")} />
           </div>
-          <p className="muted small">Cada punto tarda unos segundos (el barrido completo, 1-3 minutos). Fíjate dónde la carga deja de subir: es la entrada en pérdida.</p>
+          <p className="muted small">{tr("Cada punto tarda unos segundos (el barrido completo, 1-3 minutos). Fíjate dónde la carga deja de subir: es la entrada en pérdida.", "Each point takes a few seconds (the full sweep, 1-3 minutes). Look for where downforce stops rising: that is the stall.")}</p>
         </section>
       )}
     </main>

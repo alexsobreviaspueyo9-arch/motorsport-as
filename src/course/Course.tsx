@@ -2,6 +2,8 @@ import { VIDEOS } from "./videos";
 import carImg from "./lotus.png";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../supabase";
+import { DEMO, LANG, num, tr } from "../lang";
+import { VIDEO_WHY_EN } from "./videos-en";
 import { LESSONS, SYLLABUS, WEEK_TESTS, sessionDate, sessionId } from "./syllabus";
 import { renderMd } from "./render";
 import { loadCards, review, saveCard, today, type CardState } from "./cards";
@@ -21,16 +23,17 @@ interface Progress {
   notes: string | null;
 }
 
-const fmtDate = (d: Date) => d.toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" });
+const fmtDate = (d: Date) => d.toLocaleDateString(LANG === "en" ? "en-GB" : "es-ES", { weekday: "short", day: "numeric", month: "short" });
+const DEMO_PROGRESS = "demo-course-progress";
 const testId = (week: number) => `w${String(week).padStart(2, "0")}-test`;
 
 /** Las partes de una sesión y sus minutos orientativos */
 const PARTS = [
-  { id: "concepto", label: "Concepto", min: 15 },
-  { id: "video", label: "Vídeo", min: 10 },
-  { id: "practica", label: "Práctica", min: 25 },
-  { id: "test", label: "Mini test", min: 5 },
-  { id: "repaso", label: "Repaso", min: 5 },
+  { id: "concepto", label: tr("Concepto", "Concept"), min: 15 },
+  { id: "video", label: tr("Vídeo", "Video"), min: 10 },
+  { id: "practica", label: tr("Práctica", "Practice"), min: 25 },
+  { id: "test", label: tr("Mini test", "Quiz"), min: 5 },
+  { id: "repaso", label: tr("Repaso", "Review"), min: 5 },
 ];
 
 type View = { kind: "session"; id: string } | { kind: "test"; week: number } | { kind: "review" } | null;
@@ -48,6 +51,10 @@ export default function Course({ onGo }: { onGo: GoTo }) {
   };
 
   const load = useCallback(async () => {
+    if (DEMO) {
+      setProgress(JSON.parse(localStorage.getItem(DEMO_PROGRESS) ?? "{}"));
+      return;
+    }
     const { data, error } = await supabase.from("course_progress").select("*");
     if (error) {
       setTableMissing(true);
@@ -64,7 +71,12 @@ export default function Course({ onGo }: { onGo: GoTo }) {
   const save = useCallback(
     async (id: string, patch: Partial<Progress>) => {
       const row = { ...progress[id], ...patch, session_id: id, updated_at: new Date().toISOString() };
-      setProgress((p) => ({ ...p, [id]: { ...(p[id] ?? { session_id: id, done_at: null, quiz_score: null, quiz_total: null, notes: null }), ...patch } }));
+      setProgress((p) => {
+        const next = { ...p, [id]: { ...(p[id] ?? { session_id: id, done_at: null, quiz_score: null, quiz_total: null, notes: null }), ...patch } };
+        if (DEMO) localStorage.setItem(DEMO_PROGRESS, JSON.stringify(next));
+        return next;
+      });
+      if (DEMO) return;
       const { error } = await supabase.from("course_progress").upsert(row, { onConflict: "user_id,session_id" });
       if (error) setTableMissing(true);
     },
@@ -105,9 +117,9 @@ export default function Course({ onGo }: { onGo: GoTo }) {
         onBack={() => setView(null)}
         onNext={
           isLast && WEEK_TESTS[w]?.length
-            ? { label: "Test de la semana →", go: () => setView({ kind: "test", week: w }) }
+            ? { label: tr("Test de la semana →", "Weekly test →"), go: () => setView({ kind: "test", week: w }) }
             : idx + 1 < all.length
-              ? { label: "Siguiente sesión →", go: () => setView({ kind: "session", id: all[idx + 1] }) }
+              ? { label: tr("Siguiente sesión →", "Next session →"), go: () => setView({ kind: "session", id: all[idx + 1] }) }
               : null
         }
         onGo={onGo}
@@ -139,30 +151,32 @@ export default function Course({ onGo }: { onGo: GoTo }) {
   return (
     <main className="course-home">
       <section className="course-hero">
-        <img className="f1car" src={carImg} alt="Lotus de John Player Special, de perfil" />
-        <h1>Ingeniero de telemetría</h1>
+        <img className="f1car" src={carImg} alt={tr("Lotus de John Player Special, de perfil", "John Player Special Lotus, side view")} />
+        <h1>{tr("Ingeniero de telemetría", "Telemetry engineer")}</h1>
         <p className="lead">
-          {SYLLABUS.length} semanas de lunes a viernes. Cada sesión es una hora: concepto, vídeo, práctica con el piloto alumno o el
-          laboratorio, mini test y repaso. Cada semana acaba con un test de 10 preguntas (se aprueba con 7).
+          {tr(
+            `${SYLLABUS.length} semanas de lunes a viernes. Cada sesión es una hora: concepto, vídeo, práctica con el piloto alumno o el laboratorio, mini test y repaso. Cada semana acaba con un test de 10 preguntas (se aprueba con 7).`,
+            `${SYLLABUS.length} weeks, Monday to Friday. Each session is one hour: concept, video, practice with the student driver or the lab, a quiz and spaced review. Every week ends with a 10-question test (pass mark 7).`
+          )}
         </p>
         <div className="hero-actions">
           {next && (
             <button className="slant" onClick={() => setView({ kind: "session", id: next })}>
-              <span>{doneCount ? "Seguir" : "Empezar"}: {titleOf(next)}</span>
+              <span>{doneCount ? tr("Seguir", "Continue") : tr("Empezar", "Start")}: {titleOf(next)}</span>
             </button>
           )}
           {due.length > 0 && (
             <button className="slant secondary" onClick={() => setView({ kind: "review" })}>
-              <span>Repaso de hoy ({due.length})</span>
+              <span>{tr("Repaso de hoy", "Today's review")} ({due.length})</span>
             </button>
           )}
         </div>
         <div className="stats">
-          <span><b>{doneCount} de {all.length}</b> sesiones hechas</span>
-          {avg !== null && <span>Media de los tests: <b>{avg.toFixed(1).replace(".", ",")}</b></span>}
-          {nextWeek && <span>Semana <b>{nextWeek}</b> de {SYLLABUS.length}</span>}
+          <span><b>{doneCount} {tr("de", "of")} {all.length}</b> {tr("sesiones hechas", "sessions done")}</span>
+          {avg !== null && <span>{tr("Media de los tests", "Test average")}: <b>{num(avg.toFixed(1))}</b></span>}
+          {nextWeek && <span>{tr("Semana", "Week")} <b>{nextWeek}</b> {tr("de", "of")} {SYLLABUS.length}</span>}
         </div>
-        <div className="course-progress" aria-label={`${doneCount} de ${all.length} sesiones hechas`}>
+        <div className="course-progress" aria-label={`${doneCount} / ${all.length}`}>
           {SYLLABUS.map((w) => (
             <i key={w.n} className={w.sessions.every((_, i) => progress[sessionId(w.n, i + 1)]?.done_at) ? "d" : ""} />
           ))}
@@ -174,7 +188,7 @@ export default function Course({ onGo }: { onGo: GoTo }) {
           en Supabase → SQL Editor → Run. Mientras tanto puedes leer las lecciones, pero no se guardará lo que hagas.
         </p>
       )}
-      <p className="muted small course-note">Las fechas son orientativas: ve a tu ritmo.</p>
+      <p className="muted small course-note">{tr("Las fechas son orientativas: ve a tu ritmo.", "Dates are a guide: go at your own pace.")}</p>
 
       <div className="weeks">
         {SYLLABUS.map((w) => {
@@ -186,7 +200,7 @@ export default function Course({ onGo }: { onGo: GoTo }) {
               <h2>
                 <span className="n">{String(w.n).padStart(2, "0")}</span>
                 {w.title}
-                <small>{done} de 5</small>
+                <small>{done} {tr("de", "of")} 5</small>
               </h2>
               <p className="goal">{w.goal}</p>
               <ol className="sessions">
@@ -197,7 +211,7 @@ export default function Course({ onGo }: { onGo: GoTo }) {
                   return (
                     <li key={id} className={`clickable ${p?.done_at ? "done" : ""} ${id === next ? "next" : ""}`} onClick={() => setView({ kind: "session", id })}>
                       <span className="tick">{p?.done_at ? "✓" : i + 1}</span>
-                      <span className="t">{title}{!written && <small className="muted"> (por escribir)</small>}</span>
+                      <span className="t">{title}{!written && <small className="muted"> {tr("(por escribir)", "(to be written)")}</small>}</span>
                       <small className="muted">{fmtDate(sessionDate(w.n, i + 1))}</small>
                       {p?.quiz_total ? <small className="muted">{p.quiz_score}/{p.quiz_total}</small> : <small />}
                     </li>
@@ -206,8 +220,8 @@ export default function Course({ onGo }: { onGo: GoTo }) {
                 {WEEK_TESTS[w.n]?.length ? (
                   <li className={`clickable ${t?.done_at ? "done" : ""}`} onClick={() => setView({ kind: "test", week: w.n })}>
                     <span className="tick">{t?.done_at ? "✓" : "T"}</span>
-                    <span className="t">Test de la semana</span>
-                    <small className="muted">10 preguntas</small>
+                    <span className="t">{tr("Test de la semana", "Weekly test")}</span>
+                    <small className="muted">{tr("10 preguntas", "10 questions")}</small>
                     {t?.quiz_total ? <small className="muted">{t.quiz_score}/{t.quiz_total}</small> : <small />}
                   </li>
                 ) : null}
@@ -230,23 +244,23 @@ function titleOf(id: string) {
 
 function labelOf(id: string) {
   const [w, s] = id.replace("w", "").split("-s").map(Number);
-  return `semana ${w}, sesión ${s}`;
+  return tr(`semana ${w}, sesión ${s}`, `week ${w}, session ${s}`);
 }
 
 const cardId = (lessonId: string, i: number) => `${lessonId}-c${i}`;
 
 /** Todas las tarjetas escritas, por id */
-const ALL_CARDS: Record<string, Card> = Object.fromEntries(
-  Object.values(LESSONS).flatMap((l) => l.cards.map((c, i) => [cardId(l.id, i), c] as const))
-);
+let allCards: Record<string, Card> | null = null;
+const ALL_CARDS = () =>
+  (allCards ??= Object.fromEntries(Object.values(LESSONS).flatMap((l) => l.cards.map((c, i) => [cardId(l.id, i), c] as const))));
 
 function dueCards(states: Record<string, CardState>): { id: string; card: Card }[] {
   const t = today();
   return Object.values(states)
-    .filter((s) => s.due <= t && ALL_CARDS[s.card_id])
+    .filter((s) => s.due <= t && ALL_CARDS()[s.card_id])
     .sort((a, b) => a.due.localeCompare(b.due))
     .slice(0, 20)
-    .map((s) => ({ id: s.card_id, card: ALL_CARDS[s.card_id] }));
+    .map((s) => ({ id: s.card_id, card: ALL_CARDS()[s.card_id] }));
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -291,7 +305,7 @@ function SessionPage(props: {
   return (
     <main className="card wide course lesson">
       <div className="lesson-bar">
-        <button className="link" onClick={props.onBack}>← Curso</button>
+        <button className="link" onClick={props.onBack}>← {tr("Curso", "Course")}</button>
         <nav>
           {PARTS.map((p, i) => (
             <button key={p.id} className={`link ${i === partNow && timer.secs > 0 ? "now" : ""}`} onClick={() => refs.current[p.id]?.scrollIntoView({ behavior: "smooth" })}>
@@ -299,29 +313,29 @@ function SessionPage(props: {
             </button>
           ))}
         </nav>
-        <button className={`timer ${timer.running ? "on" : ""}`} onClick={timer.toggle} title="Empezar o parar el reloj de la sesión">
+        <button className={`timer ${timer.running ? "on" : ""}`} onClick={timer.toggle} title={tr("Empezar o parar el reloj de la sesión", "Start or stop the session clock")}>
           {timer.running ? "⏸" : "▶"} {mmss(timer.secs)} / 60:00
         </button>
       </div>
-      <p className="kicker">Semana {props.week}, {props.weekTitle}. Sesión {props.index}, {fmtDate(sessionDate(props.week, props.index))}</p>
+      <p className="kicker">{tr("Semana", "Week")} {props.week}, {props.weekTitle}. {tr("Sesión", "Session")} {props.index}, {fmtDate(sessionDate(props.week, props.index))}</p>
       <h1>{props.title}</h1>
       {!lesson ? (
-        <p className="empty">Esta lección aún no está escrita.</p>
+        <p className="empty">{tr("Esta lección aún no está escrita.", "This lesson is not written yet.")}</p>
       ) : (
         <>
           <section ref={(e) => { refs.current.concepto = e; }}>
-            <h2 className="part">1 · Concepto <small>15 min</small></h2>
+            <h2 className="part">1 · {tr("Concepto", "Concept")} <small>15 min</small></h2>
             <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
           </section>
           <section ref={(e) => { refs.current.video = e; }} className="video">
-            <h2 className="part">2 · Vídeo <small>10 min</small></h2>
+            <h2 className="part">2 · {tr("Vídeo", "Video")} <small>10 min</small></h2>
             {VIDEOS[lesson.id] ? (
               <>
-                <p>{VIDEOS[lesson.id].why}</p>
+                <p>{LANG === "en" ? VIDEO_WHY_EN[lesson.id] ?? "" : VIDEOS[lesson.id].why}</p>
                 {VIDEOS[lesson.id].embed === false ? (
                   <a className="yt yt-link" href={`https://www.youtube.com/watch?v=${VIDEOS[lesson.id].id}`} target="_blank" rel="noreferrer">
                     <img src={`https://i.ytimg.com/vi/${VIDEOS[lesson.id].id}/hqdefault.jpg`} alt="" loading="lazy" />
-                    <span>▶ Ver en YouTube (la F1 no deja verlo aquí dentro)</span>
+                    <span>{tr("▶ Ver en YouTube (la F1 no deja verlo aquí dentro)", "▶ Watch on YouTube (F1 does not allow embedding)")}</span>
                   </a>
                 ) : (
                   <div className="yt">
@@ -336,41 +350,43 @@ function SessionPage(props: {
                 )}
                 <p className="muted small">
                   «{VIDEOS[lesson.id].title}» · {VIDEOS[lesson.id].channel} · {VIDEOS[lesson.id].length} ·{" "}
-                  <a href={`https://www.youtube.com/watch?v=${VIDEOS[lesson.id].id}`} target="_blank" rel="noreferrer">abrir en YouTube</a>
+                  <a href={`https://www.youtube.com/watch?v=${VIDEOS[lesson.id].id}`} target="_blank" rel="noreferrer">{tr("abrir en YouTube", "open on YouTube")}</a>
                 </p>
               </>
             ) : null}
-            <p className="muted small">Mientras lo ves, fíjate en:</p>
+            <p className="muted small">{tr("Mientras lo ves, fíjate en:", "While you watch, look for:")}</p>
             <ul>{lesson.video.watch.map((w, i) => <li key={i} dangerouslySetInnerHTML={{ __html: renderMd(w, true) }} />)}</ul>
           </section>
           <section ref={(e) => { refs.current.practica = e; }}>
-            <h2 className="part">3 · Práctica <small>25 min</small></h2>
+            <h2 className="part">3 · {tr("Práctica", "Practice")} <small>25 min</small></h2>
             <PracticeBox practice={lesson.practice} onGo={props.onGo} />
             <Checks checks={lesson.checks} onDone={(score) => props.onSave({ checks_score: score, checks_total: lesson.checks.length })} />
           </section>
           <section ref={(e) => { refs.current.test = e; }}>
-            <h2 className="part">4 · Mini test <small>5 min</small></h2>
+            <h2 className="part">4 · {tr("Mini test", "Quiz")} <small>5 min</small></h2>
             <Quiz questions={lesson.quiz} onDone={(score) => props.onSave({ quiz_score: score, quiz_total: lesson.quiz.length })} />
           </section>
           <section ref={(e) => { refs.current.repaso = e; }}>
-            <h2 className="part">5 · Repaso <small>5 min</small></h2>
+            <h2 className="part">5 · {tr("Repaso", "Review")} <small>5 min</small></h2>
             <p className="muted small">
-              Piensa la respuesta, dale la vuelta y di qué tal te ha ido: cada tarjeta vuelve dentro de unos días, antes si te costó. El botón
-              «Repaso de hoy» del curso te enseña las que tocan cada día.
+              {tr(
+                "Piensa la respuesta, dale la vuelta y di qué tal te ha ido: cada tarjeta vuelve dentro de unos días, antes si te costó. El botón «Repaso de hoy» del curso te enseña las que tocan cada día.",
+                "Think of the answer, flip the card and rate how it went: each card comes back in a few days, sooner if it was hard. The course's “Today's review” button shows the cards due each day."
+              )}
             </p>
             <CardDeck items={lesson.cards.map((c, i) => ({ id: cardId(lesson.id, i), card: c }))} states={props.cardStates} onRate={props.onRate} />
           </section>
         </>
       )}
       <section className="notes">
-        <h2>Tus apuntes</h2>
-        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => props.onSave({ notes })} rows={4} placeholder="Lo que quieras recordar de esta sesión" />
+        <h2>{tr("Tus apuntes", "Your notes")}</h2>
+        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => props.onSave({ notes })} rows={4} placeholder={tr("Lo que quieras recordar de esta sesión", "Anything you want to remember from this session")} />
       </section>
       <div className="row" style={{ marginTop: 16 }}>
         {progress?.done_at ? (
-          <button className="secondary" onClick={() => props.onSave({ done_at: null })}>Marcar como no hecha</button>
+          <button className="secondary" onClick={() => props.onSave({ done_at: null })}>{tr("Marcar como no hecha", "Mark as not done")}</button>
         ) : (
-          <button onClick={finish}>Marcar como hecha</button>
+          <button onClick={finish}>{tr("Marcar como hecha", "Mark as done")}</button>
         )}
         {props.onNext && <button className="secondary" onClick={props.onNext.go}>{props.onNext.label}</button>}
       </div>
@@ -379,12 +395,12 @@ function SessionPage(props: {
 }
 
 const PRACTICE_TAB: Record<Exclude<Practice["kind"], "none">, string> = {
-  case: "Piloto alumno",
-  aero: "Ingeniero aero",
-  tunnel: "Túnel de viento",
-  telemetry: "Telemetría",
-  mech: "Ingeniero de mecánica",
-  strategy: "Estrategia",
+  case: tr("Piloto alumno", "Student driver"),
+  aero: tr("Ingeniero aero", "Aero engineer"),
+  tunnel: tr("Túnel de viento", "Wind tunnel"),
+  telemetry: tr("Telemetría", "Telemetry"),
+  mech: tr("Ingeniero de mecánica", "Mechanical engineer"),
+  strategy: tr("Estrategia", "Strategy"),
 };
 
 function PracticeBox({ practice, onGo }: { practice: Practice; onGo: GoTo }) {
@@ -393,10 +409,17 @@ function PracticeBox({ practice, onGo }: { practice: Practice; onGo: GoTo }) {
       <ol>
         {practice.steps.map((s, i) => <li key={i} dangerouslySetInnerHTML={{ __html: renderMd(s, true) }} />)}
       </ol>
-      {practice.kind !== "none" && (
+      {practice.kind !== "none" && DEMO && practice.kind !== "tunnel" && (
+        <p className="msg">
+          This practice runs on the local lab: a headless driving simulator on the owner's PC, which the course drives through{" "}
+          {PRACTICE_TAB[practice.kind]}. It is not part of the public demo; the code is on{" "}
+          <a href="https://github.com/alexsobreviaspueyo9-arch/motorsport-as" target="_blank" rel="noreferrer">GitHub</a>.
+        </p>
+      )}
+      {practice.kind !== "none" && !(DEMO && practice.kind !== "tunnel") && (
         <>
           <button onClick={() => (practice.kind === "case" ? onGo("student", practice.caseId) : onGo(practice.kind as Tab))}>
-            Abrir {PRACTICE_TAB[practice.kind]}{practice.kind === "case" && practice.caseId ? ` · ${practice.caseId.replace("caso-", "Caso ")}` : ""}
+            {tr("Abrir", "Open")} {PRACTICE_TAB[practice.kind]}{practice.kind === "case" && practice.caseId ? ` · ${practice.caseId.replace("caso-", tr("Caso ", "Case "))}` : ""}
           </button>
           {practice.kind !== "tunnel" && <p className="muted small">Necesita el laboratorio abierto (<code>npm run as:lab</code> en librecorsa-telemetry).</p>}
         </>
@@ -418,8 +441,8 @@ function Checks({ checks, onDone }: { checks: Check[]; onDone: (score: number) =
   const set = (i: number, patch: Partial<(typeof state)[number]>) => setState((s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   return (
     <div className="checks">
-      <h3>Preguntas sobre los datos</h3>
-      <p className="muted small">Se contestan mirando las gráficas de la práctica. Los números valen con un margen.</p>
+      <h3>{tr("Preguntas sobre los datos", "Questions on the data")}</h3>
+      <p className="muted small">{tr("Se contestan mirando las gráficas de la práctica. Los números valen con un margen.", "Answer them by reading the practice charts. Numbers are accepted within a margin.")}</p>
       {checks.map((c, i) => {
         const st = state[i];
         const check = () => c.kind === "number" && st.value !== "" && set(i, { result: Math.abs(Number(st.value.replace(",", ".")) - c.answer) <= c.tol });
@@ -436,7 +459,7 @@ function Checks({ checks, onDone }: { checks: Check[]; onDone: (score: number) =
                   onKeyDown={(e) => e.key === "Enter" && check()}
                 />
                 <span className="muted">{c.unit}</span>
-                <button disabled={st.value === "" || st.result !== null} onClick={check}>Comprobar</button>
+                <button disabled={st.value === "" || st.result !== null} onClick={check}>{tr("Comprobar", "Check")}</button>
                 {c.hint && st.result === null && !st.hint && <button className="link" onClick={() => set(i, { hint: true })}>Pista</button>}
               </div>
             ) : (
@@ -456,14 +479,14 @@ function Checks({ checks, onDone }: { checks: Check[]; onDone: (score: number) =
             {st.hint && st.result === null && c.hint && <p className="muted small" dangerouslySetInnerHTML={{ __html: renderMd(c.hint, true) }} />}
             {st.result !== null && (
               <p className="why">
-                {st.result ? "Correcto. " : c.kind === "number" ? `No: es ${String(c.answer).replace(".", ",")} ${c.unit} (vale ±${String(c.tol).replace(".", ",")}). ` : "No. "}
+                {st.result ? tr("Correcto. ", "Correct. ") : c.kind === "number" ? tr(`No: es ${num(c.answer)} ${c.unit} (vale ±${num(c.tol)}). `, `No: it is ${num(c.answer)} ${c.unit} (±${num(c.tol)} accepted). `) : "No. "}
                 <span dangerouslySetInnerHTML={{ __html: renderMd(c.why, true) }} />
               </p>
             )}
           </div>
         );
       })}
-      {answered === checks.length && <p><strong>{score} de {checks.length}</strong> correctas.</p>}
+      {answered === checks.length && <p><strong>{score} {tr("de", "of")} {checks.length}</strong> {tr("correctas", "correct")}.</p>}
     </div>
   );
 }
@@ -491,13 +514,13 @@ function Quiz({ questions, onDone, passMark }: { questions: QuizQuestion[]; onDo
               </button>
             );
           })}
-          {answers[i] !== null && <p className="why">{answers[i] === q.answer ? "Correcto. " : "No. "}<span dangerouslySetInnerHTML={{ __html: renderMd(q.why, true) }} /></p>}
+          {answers[i] !== null && <p className="why">{answers[i] === q.answer ? tr("Correcto. ", "Correct. ") : "No. "}<span dangerouslySetInnerHTML={{ __html: renderMd(q.why, true) }} /></p>}
         </div>
       ))}
       {answered === questions.length && (
         <p>
-          <strong>{score} de {questions.length}</strong> correctas.
-          {passMark !== undefined && (score >= passMark ? " Aprobado." : ` Hacen falta ${passMark} para aprobar: repasa la semana y vuelve a intentarlo.`)}
+          <strong>{score} {tr("de", "of")} {questions.length}</strong> {tr("correctas", "correct")}.
+          {passMark !== undefined && (score >= passMark ? tr(" Aprobado.", " Passed.") : tr(` Hacen falta ${passMark} para aprobar: repasa la semana y vuelve a intentarlo.`, ` You need ${passMark} to pass: review the week and try again.`))}
         </p>
       )}
     </div>
@@ -507,8 +530,8 @@ function Quiz({ questions, onDone, passMark }: { questions: QuizQuestion[]; onDo
 function CardDeck({ items, states, onRate }: { items: { id: string; card: Card }[]; states: Record<string, CardState>; onRate: (id: string, g: 0 | 3 | 4 | 5) => void }) {
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  if (!items.length) return <p className="muted">No hay tarjetas pendientes.</p>;
-  if (i >= items.length) return <p className="msg solved">Repaso hecho. Volverán cuando toque.</p>;
+  if (!items.length) return <p className="muted">{tr("No hay tarjetas pendientes.", "No cards due.")}</p>;
+  if (i >= items.length) return <p className="msg solved">{tr("Repaso hecho. Volverán cuando toque.", "Review done. They will come back when due.")}</p>;
   const { id, card } = items[i];
   const st = states[id];
   const rate = (g: 0 | 3 | 4 | 5) => {
@@ -519,16 +542,16 @@ function CardDeck({ items, states, onRate }: { items: { id: string; card: Card }
   return (
     <div className="deck">
       <div className={`flashcard ${flipped ? "back" : ""}`} onClick={() => setFlipped(true)}>
-        <small className="muted">{i + 1} / {items.length}{st ? ` · repasada ${st.reps} ${st.reps === 1 ? "vez" : "veces"}` : ""}</small>
+        <small className="muted">{i + 1} / {items.length}{st ? tr(` · repasada ${st.reps} ${st.reps === 1 ? "vez" : "veces"}`, ` · reviewed ${st.reps} ${st.reps === 1 ? "time" : "times"}`) : ""}</small>
         <div className="face" dangerouslySetInnerHTML={{ __html: renderMd(flipped ? card.back : card.front, true) }} />
-        {!flipped && <small className="muted">Haz clic para ver la respuesta</small>}
+        {!flipped && <small className="muted">{tr("Haz clic para ver la respuesta", "Click to see the answer")}</small>}
       </div>
       {flipped && (
         <div className="row grades">
-          <button className="secondary" onClick={() => rate(0)}>Otra vez</button>
-          <button className="secondary" onClick={() => rate(3)}>Difícil</button>
-          <button onClick={() => rate(4)}>Bien</button>
-          <button className="secondary" onClick={() => rate(5)}>Fácil</button>
+          <button className="secondary" onClick={() => rate(0)}>{tr("Otra vez", "Again")}</button>
+          <button className="secondary" onClick={() => rate(3)}>{tr("Difícil", "Hard")}</button>
+          <button onClick={() => rate(4)}>{tr("Bien", "Good")}</button>
+          <button className="secondary" onClick={() => rate(5)}>{tr("Fácil", "Easy")}</button>
         </div>
       )}
     </div>
@@ -540,9 +563,9 @@ function ReviewPage({ due, onRate, onBack }: { due: { id: string; card: Card }[]
   const [items] = useState(due);
   return (
     <main className="card wide course lesson">
-      <button className="link" onClick={onBack}>← Curso</button>
-      <h1>Repaso de hoy</h1>
-      <p className="muted">Las tarjetas que tocan hoy, de todas las sesiones que ya has hecho.</p>
+      <button className="link" onClick={onBack}>← {tr("Curso", "Course")}</button>
+      <h1>{tr("Repaso de hoy", "Today's review")}</h1>
+      <p className="muted">{tr("Las tarjetas que tocan hoy, de todas las sesiones que ya has hecho.", "The cards due today, from every session you have done.")}</p>
       <CardDeck items={items} states={{}} onRate={onRate} />
     </main>
   );
@@ -561,12 +584,15 @@ function WeekTest(props: {
   const pass = Math.ceil(props.questions.length * 0.7);
   return (
     <main className="card wide course lesson">
-      <button className="link" onClick={props.onBack}>← Curso</button>
-      <p className="muted small">Semana {props.week} · {props.title}</p>
-      <h1>Test de la semana</h1>
+      <button className="link" onClick={props.onBack}>← {tr("Curso", "Course")}</button>
+      <p className="muted small">{tr("Semana", "Week")} {props.week} · {props.title}</p>
+      <h1>{tr("Test de la semana", "Weekly test")}</h1>
       <p className="muted">
-        {props.questions.length} preguntas de toda la semana. Se aprueba con {pass}. Sin apuntes: es para ver qué se te ha quedado.
-        {props.progress?.quiz_total ? ` Tu último intento: ${props.progress.quiz_score}/${props.progress.quiz_total}.` : ""}
+        {tr(
+          `${props.questions.length} preguntas de toda la semana. Se aprueba con ${pass}. Sin apuntes: es para ver qué se te ha quedado.`,
+          `${props.questions.length} questions on the whole week. Pass mark ${pass}. No notes: it shows what has stuck.`
+        )}
+        {props.progress?.quiz_total ? tr(` Tu último intento: ${props.progress.quiz_score}/${props.progress.quiz_total}.`, ` Your last attempt: ${props.progress.quiz_score}/${props.progress.quiz_total}.`) : ""}
       </p>
       <Quiz
         key={attempt}
@@ -575,8 +601,8 @@ function WeekTest(props: {
         onDone={(score) => props.onSave({ quiz_score: score, quiz_total: props.questions.length, ...(score >= pass ? { done_at: new Date().toISOString() } : {}) })}
       />
       <div className="row" style={{ marginTop: 16 }}>
-        <button className="secondary" onClick={() => setAttempt((a) => a + 1)}>Repetir el test</button>
-        {props.onNext && <button onClick={props.onNext}>Empezar la semana siguiente →</button>}
+        <button className="secondary" onClick={() => setAttempt((a) => a + 1)}>{tr("Repetir el test", "Retake the test")}</button>
+        {props.onNext && <button onClick={props.onNext}>{tr("Empezar la semana siguiente →", "Start next week →")}</button>}
       </div>
     </main>
   );

@@ -8,6 +8,8 @@ Curso y laboratorio de ingeniería de telemetría de motorsport, hecho por mí p
 - **Ingeniero aero, mecánica y estrategia:** cambias reglaje, chasis o compuestos y el laboratorio manda la IA a pista (simulación headless determinista).
 - **Túnel de viento 2D/3D** en el navegador (Lattice Boltzmann D2Q9 en un Web Worker).
 
+**Demo in English (no account):** https://alexsobreviaspueyo9-arch.github.io/motorsport-as/?demo
+
 Web: https://alexsobreviaspueyo9-arch.github.io/motorsport-as/ (Vite + React + Supabase con RLS). Las vueltas y el laboratorio vienen de mi fork del simulador LibreCorsa, que corre en local (contrato en su `TELEMETRY_SCHEMA.md`).
 
 ## Online

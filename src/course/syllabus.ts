@@ -1,4 +1,5 @@
 import type { Lesson, QuizQuestion, WeekContent, WeekOutline } from "./types";
+import { LANG } from "../lang";
 
 /** Primer día del curso (lunes). Cada semana: 5 sesiones, de lunes a viernes */
 export const COURSE_START = "2027-01-18";
@@ -44,14 +45,30 @@ export const SYLLABUS: WeekOutline[] = [
     sessions: ["Método de trabajo y comunicación", "Práctica: Caso 3", "Repaso general", "Examen: Caso 10", "Examen: reglaje y estrategia"] },
 ];
 
-/** Lecciones escritas, por semana (las que faltan salen como «por escribir») */
-const modules = import.meta.glob<{ default: WeekContent }>("./weeks/w*.ts", { eager: true });
+/** Lecciones escritas, por semana (las que faltan salen como «por escribir»). Se cargan con loadCourse() antes de pintar
+ * la web: en español, o en inglés en la demo pública. */
+const ES = import.meta.glob<{ default: WeekContent }>("./weeks/w*.ts");
+const EN = import.meta.glob<{ default: WeekContent }>("./en/weeks/w*.ts");
 export const LESSONS: Record<string, Lesson> = {};
 /** Test de cada semana, por número de semana */
 export const WEEK_TESTS: Record<number, QuizQuestion[]> = {};
-for (const [path, m] of Object.entries(modules)) {
-  for (const l of m.default.lessons) LESSONS[l.id] = l;
-  WEEK_TESTS[Number(path.match(/w(\d+)\.ts$/)![1])] = m.default.test;
+
+export async function loadCourse() {
+  const mods = LANG === "en" ? EN : ES;
+  await Promise.all(
+    Object.entries(mods).map(async ([path, load]) => {
+      const m = await load();
+      for (const l of m.default.lessons) LESSONS[l.id] = l;
+      WEEK_TESTS[Number(path.match(/w(\d+)\.ts$/)![1])] = m.default.test;
+    })
+  );
+  if (LANG === "en") {
+    const { WEEKS_EN } = await import("./en/outline");
+    for (const w of SYLLABUS) {
+      Object.assign(w, WEEKS_EN[w.n - 1]);
+      w.sessions = w.sessions.map((t, i) => LESSONS[sessionId(w.n, i + 1)]?.title ?? t);
+    }
+  }
 }
 
 export const sessionId = (week: number, s: number) => `w${String(week).padStart(2, "0")}-s${s}`;

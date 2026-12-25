@@ -271,3 +271,8 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 16px; background: v
 .cases .n { font: italic 800 34px/1 var(--display); color: var(--azul); }
 .cases strong { font: 700 20px/1.15 var(--display); }
 .cases small { color: var(--gris); font-size: 13px; line-height: 1.45; }
+
+/* Demo pública */
+.demo-badge { display: inline-block; background: var(--naranja); color: #fff; font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; padding: 2px 10px; margin-right: 12px; transform: skewX(-10deg); }
+.demo-note { max-width: 1192px; margin: 16px auto 0; padding: 12px 16px; background: var(--papel); border-left: 4px solid var(--naranja); color: var(--gris); font-size: 15px; line-height: 1.5; }
+header a.link { color: #fff; }

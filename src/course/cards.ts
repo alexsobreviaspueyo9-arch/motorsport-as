@@ -1,4 +1,5 @@
 import { supabase } from "../supabase";
+import { DEMO } from "../lang";
 
 /** Estado SM-2 de una tarjeta */
 export interface CardState {
@@ -37,6 +38,7 @@ const LOCAL = "course-cards";
 
 /** Lee el estado de las tarjetas: de Supabase si existe la tabla, si no del navegador */
 export async function loadCards(): Promise<{ states: Record<string, CardState>; remote: boolean }> {
+  if (DEMO) return { states: JSON.parse(localStorage.getItem(LOCAL) ?? "{}"), remote: false };
   const { data, error } = await supabase.from("course_cards").select("card_id, ease, interval_days, reps, due");
   if (!error && data) return { states: Object.fromEntries(data.map((c) => [c.card_id, c as CardState])), remote: true };
   return { states: JSON.parse(localStorage.getItem(LOCAL) ?? "{}"), remote: false };

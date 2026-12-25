@@ -1,0 +1,22 @@
+/** English week titles and goals for the demo (session titles come from the English lessons) */
+export const WEEKS_EN: { title: string; goal: string }[] = [
+  { title: "Telemetry fundamentals", goal: "Know what a car measures, how it is logged and how to read a lap." },
+  { title: "Reading the traces", goal: "Read speed, throttle, brake, gear and rpm, and the anatomy of a corner." },
+  { title: "The physics of grip", goal: "Understand friction and the friction circle, and work out cornering speeds and braking distances." },
+  { title: "Braking", goal: "Find and fix braking mistakes by coaching the student driver." },
+  { title: "Cornering", goal: "Read minimum speed and lateral acceleration, and fix a driver who is slow mid-corner." },
+  { title: "Traction and exit", goal: "See when the driver gets back on the throttle and why a poor exit costs the whole straight." },
+  { title: "Analysing a lap", goal: "Use the delta, mini-sectors and the theoretical lap to decide what to fix first." },
+  { title: "Combined mistakes and valid laps", goal: "Tell apart mistakes that hide each other and understand why a fast lap may not count." },
+  { title: "Tires I: how they grip", goal: "Understand slip angle, slip ratio, the tire curve, load and temperature." },
+  { title: "Tires II: temperature, wear and compounds", goal: "Read temperature and wear over long runs and compare compounds." },
+  { title: "Car balance", goal: "Recognise understeer and oversteer in the data, corner phase by corner phase." },
+  { title: "Mechanics: the car setup", goal: "Understand anti-roll bars, springs, brakes and the differential, and change them with data." },
+  { title: "Engine, gears and energy", goal: "Read the engine and the gears, and understand the hybrid energy of a 2026 car." },
+  { title: "Aerodynamics I: the wing", goal: "Understand pressure, lift and stall in the wind tunnel." },
+  { title: "Aerodynamics II: ground, flaps and efficiency", goal: "Understand ground effect, flaps and the trade-off between downforce and drag." },
+  { title: "Aerodynamics III: the car on track", goal: "Link downforce, drag and aero balance to lap time and choose a setup." },
+  { title: "Race strategy", goal: "Pace, fuel, degradation and pit stops: deciding a race with data." },
+  { title: "Inside a team", goal: "See how a team is organised and where the telemetry engineer, the aerodynamicist and the project manager fit." },
+  { title: "Race engineer and final exam", goal: "Put it all together: diagnose, prioritise, communicate and decide." },
+];

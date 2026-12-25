@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { supabase } from "./supabase";
+import { DEMO_URL } from "./lang";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -53,6 +54,9 @@ export default function Login() {
         </button>
       </p>
       {msg && <p className="msg">{msg}</p>}
+      <p className="muted small" lang="en">
+        Visiting? <a href={DEMO_URL}>See the demo in English</a>, no account needed.
+      </p>
     </main>
   );
 }
