@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Session as AuthSession } from "@supabase/supabase-js";
 import { configError, supabase } from "./supabase";
-import Login from "./Login";
+import Login, { NewPassword } from "./Login";
 import Sessions from "./Sessions";
 import SessionView from "./SessionView";
 import Tunnel from "./tunnel/Tunnel";
@@ -18,6 +18,7 @@ export default function App() {
   const [open, setOpen] = useState<Session | null>(null);
   const [tab, setTab] = useState<"course" | Tab>("course");
   const [caseId, setCaseId] = useState<string | undefined>(undefined);
+  const [recovery, setRecovery] = useState(false);
 
   useEffect(() => {
     if (configError) return;
@@ -25,7 +26,11 @@ export default function App() {
       setAuth(data.session);
       setReady(true);
     });
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setAuth(s));
+    const { data } = supabase.auth.onAuthStateChange((e, s) => {
+      setAuth(s);
+      // The "¿Olvidaste la contraseña?" email lands here signed in: ask for the new password first
+      if (e === "PASSWORD_RECOVERY") setRecovery(true);
+    });
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -58,7 +63,7 @@ export default function App() {
           </span>
         )}
       </header>
-      {!auth ? <Login /> : tab === "mech" ? <MechEngineer /> : tab === "strategy" ? <Strategy /> : tab === "tunnel" ? <Tunnel /> : tab === "aero" ? <AeroEngineer /> : tab === "student" ? <StudentDriver key={caseId ?? "list"} initialCaseId={caseId} /> : tab === "course" ? <Course onGo={(t, c) => { setCaseId(c); setOpen(null); setTab(t); }} /> : open ? <SessionView session={open} onBack={() => setOpen(null)} /> : <Sessions onOpen={setOpen} />}
+      {auth && recovery ? <NewPassword onDone={() => setRecovery(false)} /> : !auth ? <Login /> : tab === "mech" ? <MechEngineer /> : tab === "strategy" ? <Strategy /> : tab === "tunnel" ? <Tunnel /> : tab === "aero" ? <AeroEngineer /> : tab === "student" ? <StudentDriver key={caseId ?? "list"} initialCaseId={caseId} /> : tab === "course" ? <Course onGo={(t, c) => { setCaseId(c); setOpen(null); setTab(t); }} /> : open ? <SessionView session={open} onBack={() => setOpen(null)} /> : <Sessions onOpen={setOpen} />}
     </>
   );
 }
