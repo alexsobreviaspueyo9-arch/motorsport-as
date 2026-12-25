@@ -1,0 +1,41 @@
+# Publica la web en https://alexsobreviaspueyo9-arch.github.io/motorsport-as/ en cada push a main
+name: Publicar web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          PAGES_BASE: /motorsport-as/
+          # Claves públicas por diseño (van en el JS de la web); los datos los protege RLS
+          VITE_SUPABASE_URL: https://halbfmamxtlfgmmpolmq.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_FB3O11QA4sTHM0yL1CrC2w_pcKGD4xz
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

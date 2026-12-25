@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import LabDown from "../LabDown";
 import { supabase } from "../supabase";
 import { checkLap, formatLapTime, toRow, type LapMessage } from "../lap";
 import { align } from "../analysis";
@@ -97,15 +98,7 @@ export default function StudentDriver({ initialCaseId }: { initialCaseId?: strin
         Cada caso es un piloto con fallos escondidos en algunas curvas. Tu trabajo como ingeniero: comparar su vuelta con la de referencia, encontrar
         dónde y por qué pierde tiempo, y darle órdenes hasta que iguale a la referencia.
       </p>
-      {labDown && (
-        <div className="msg error">
-          <p>
-            No encuentro el laboratorio en {LAB_URL}. Ábrelo en otra terminal, dentro de <code>librecorsa-telemetry</code>:
-          </p>
-          <pre>npm run as:lab</pre>
-          <button className="secondary" onClick={load}>Reintentar</button>
-        </div>
-      )}
+      {labDown && <LabDown url={LAB_URL} retry={load} />}
       {cases === null && !labDown && <p>Cargando…</p>}
       <ul className="cases">
         {cases?.map((c) => {

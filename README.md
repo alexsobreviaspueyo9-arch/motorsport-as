@@ -1,9 +1,22 @@
 # Motorsport AS
 
-Web privada del curso de telemetría. Vite + React + Supabase, en local (http://localhost:5173).
-Las vueltas vienen del simulador `librecorsa-telemetry` (contrato en su `TELEMETRY_SCHEMA.md`).
+Curso y laboratorio de ingeniería de telemetría de motorsport, hecho por mí para aprender por mi cuenta: 19 semanas de lecciones de una hora (telemetría, dinámica del vehículo, neumáticos, aerodinámica, mecánica y estrategia), cada concepto practicado sobre datos reales de un simulador.
 
-## Arrancar
+- **Curso:** lecciones con fórmulas y figuras, vídeo escogido, mini test, tarjetas de repaso (SM-2) y un test semanal.
+- **Visor de telemetría:** delta entre vueltas, canales frente a distancia y mapa del circuito (uPlot).
+- **Piloto alumno:** una IA con fallos ocultos por curva; como ingeniero los encuentras en la telemetría y le das órdenes hasta que iguala la referencia.
+- **Ingeniero aero, mecánica y estrategia:** cambias reglaje, chasis o compuestos y el laboratorio manda la IA a pista (simulación headless determinista).
+- **Túnel de viento 2D/3D** en el navegador (Lattice Boltzmann D2Q9 en un Web Worker).
+
+Web: https://alexsobreviaspueyo9-arch.github.io/motorsport-as/ (Vite + React + Supabase con RLS). Las vueltas y el laboratorio vienen de mi fork del simulador LibreCorsa, que corre en local (contrato en su `TELEMETRY_SCHEMA.md`).
+
+## Online
+
+- Cada push a `main` publica la web en GitHub Pages (`.github/workflows/pages.yml`).
+- `supabase-keepalive.yml` hace una consulta diaria para que el plan gratuito de Supabase no pause el proyecto.
+- Las pestañas del laboratorio llaman a `http://localhost:3100` en tu PC. El botón **Arrancar laboratorio** abre `motorsportas://lab`, que lo arranca si registraste el enlace con `scripts/as/windows/instalar-arranque.ps1` (en `librecorsa-telemetry`).
+
+## Arrancar en local
 
 1. `npm install`
 2. Copia `.env.example` a `.env` y pon la URL y la clave anon de Supabase.

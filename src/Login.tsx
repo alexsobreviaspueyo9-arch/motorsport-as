@@ -14,7 +14,7 @@ export default function Login() {
     const { error, data } =
       mode === "in"
         ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
+        : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + import.meta.env.BASE_URL } });
     setBusy(false);
     if (error) setMsg(error.message);
     else if (mode === "up" && !data.session) setMsg("Cuenta creada. Confirma el email que te ha llegado y vuelve a entrar.");

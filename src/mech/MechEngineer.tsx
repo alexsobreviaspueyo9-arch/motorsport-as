@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import LabDown from "../LabDown";
 import { supabase } from "../supabase";
 import { checkLap, formatLapTime, toRow, type LapMessage } from "../lap";
 import Viewer, { type ViewerLap } from "../Viewer";
@@ -198,13 +199,7 @@ export default function MechEngineer() {
         igual, así que cualquier diferencia viene del reglaje. Prueba un cambio cada vez.
       </p>
 
-      {lab === "down" && (
-        <div className="msg error">
-          <p>No encuentro el laboratorio en {LAB_URL}. Ábrelo en otra terminal, dentro de <code>librecorsa-telemetry</code>:</p>
-          <pre>npm run as:lab</pre>
-          <button className="secondary" onClick={checkLab}>Reintentar</button>
-        </div>
-      )}
+      {lab === "down" && <LabDown url={LAB_URL} retry={checkLab} />}
       {lab === "ok" && tracks.length === 0 && (
         <p className="msg error">El laboratorio no tiene el circuito descargado: ejecuta antes <code>npm run fetch-dev-content</code> en <code>librecorsa-telemetry</code>.</p>
       )}

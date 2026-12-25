@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import LabDown from "../LabDown";
 import { supabase } from "../supabase";
 import { checkLap, formatLapTime, toRow, type LapMessage } from "../lap";
 import Viewer from "../Viewer";
@@ -145,13 +146,7 @@ export default function Strategy() {
         La IA conduce siempre igual: las diferencias vienen del compuesto, del desgaste, del peso y de las paradas.
       </p>
 
-      {lab === "down" && (
-        <div className="msg error">
-          <p>No encuentro el laboratorio en {LAB_URL}. Ábrelo en otra terminal, dentro de <code>librecorsa-telemetry</code>:</p>
-          <pre>npm run as:lab</pre>
-          <button className="secondary" onClick={checkLab}>Reintentar</button>
-        </div>
-      )}
+      {lab === "down" && <LabDown url={LAB_URL} retry={checkLab} />}
 
       <div className="seg" style={{ marginBottom: 16 }}>
         <button className={mode === "stint" ? "on" : ""} onClick={() => setMode("stint")}>Tanda larga</button>
