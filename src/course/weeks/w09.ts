@@ -14,10 +14,10 @@ function pacejkaSvg(): string {
   return `<figure><svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="12">
 <line x1="50" y1="200" x2="620" y2="200" stroke="#2a2d35"/><line x1="50" y1="20" x2="50" y2="200" stroke="#2a2d35"/>
 <rect x="50" y="20" width="${(px - 50 - 40).toFixed(0)}" height="180" fill="#338ced" fill-opacity="0.06"/>
-<rect x="${(px - 40).toFixed(0)}" y="20" width="80" height="180" fill="#c8f31d" fill-opacity="0.08"/>
+<rect x="${(px - 40).toFixed(0)}" y="20" width="80" height="180" fill="#ffc21a" fill-opacity="0.08"/>
 <polyline points="${pts.join(" ")}" fill="none" stroke="#338ced" stroke-width="2.4"/>
-<line x1="${px.toFixed(0)}" y1="${(200 - peak * 160).toFixed(0)}" x2="${px.toFixed(0)}" y2="200" stroke="#c8f31d" stroke-dasharray="3 3"/>
-<text x="${(px + 6).toFixed(0)}" y="${(200 - peak * 160 - 6).toFixed(0)}" fill="#c8f31d">pico ≈ ${peakA.toFixed(0)}°</text>
+<line x1="${px.toFixed(0)}" y1="${(200 - peak * 160).toFixed(0)}" x2="${px.toFixed(0)}" y2="200" stroke="#ffc21a" stroke-dasharray="3 3"/>
+<text x="${(px + 6).toFixed(0)}" y="${(200 - peak * 160 - 6).toFixed(0)}" fill="#ffc21a">pico ≈ ${peakA.toFixed(0)}°</text>
 <text x="60" y="40" fill="#338ced" font-size="11">zona lineal: más ángulo, más fuerza</text>
 <text x="${(px + 50).toFixed(0)}" y="70" fill="#e76624" font-size="11">pasado el pico: desliza, la fuerza cae</text>
 <text x="56" y="218" fill="#6d7079" font-size="11">0°</text><text x="${(50 + 10 / 20 * 560).toFixed(0)}" y="218" fill="#6d7079" font-size="11">10°</text><text x="600" y="218" fill="#6d7079" font-size="11">20°</text>
@@ -33,10 +33,10 @@ const FIG_DERIVA = `<figure><svg viewBox="0 0 640 230" xmlns="http://www.w3.org/
 <g transform="rotate(-12 320 120)"><rect x="270" y="60" width="100" height="120" rx="14" fill="#1c1f26" stroke="#3a3e48" stroke-width="2"/>
 <line x1="320" y1="120" x2="320" y2="20" stroke="#338ced" stroke-width="2.5" marker-end="url(#d1)"/></g>
 <line x1="320" y1="120" x2="320" y2="18" stroke="#e76624" stroke-width="2.5" marker-end="url(#d2)" transform="rotate(-4 320 120)"/>
-<path d="M327,40 A80,80 0 0 0 304,42" fill="none" stroke="#c8f31d" stroke-width="2"/>
+<path d="M327,40 A80,80 0 0 0 304,42" fill="none" stroke="#ffc21a" stroke-width="2"/>
 <text x="350" y="40" fill="#338ced">hacia donde apunta la rueda</text>
 <text x="130" y="28" fill="#e76624">hacia donde va de verdad</text>
-<text x="330" y="70" fill="#c8f31d">α</text>
+<text x="330" y="70" fill="#ffc21a">α</text>
 <text x="20" y="215" fill="#9a9ca5">La goma se retuerce en la huella: la rueda avanza con un pequeño ángulo respecto a donde apunta.</text>
 </svg><figcaption>El ángulo de deriva α: la diferencia entre hacia dónde apunta la rueda y hacia dónde se mueve.</figcaption></figure>`;
 

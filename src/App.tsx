@@ -36,7 +36,7 @@ export default function App() {
     <>
       <header>
         <nav>
-          <strong>Motorsport AS</strong>
+          <strong className="brand">MOTORSPORT<span>/</span>AS</strong>
           {auth && (
             <>
               <button className={`tab ${tab === "course" ? "on" : ""}`} onClick={() => setTab("course")}>Curso</button>

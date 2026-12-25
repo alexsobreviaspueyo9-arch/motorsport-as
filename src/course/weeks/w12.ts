@@ -22,7 +22,7 @@ const FIG_LLTD = `<figure><svg viewBox="0 0 640 200" xmlns="http://www.w3.org/20
 <circle cx="90" cy="140" r="18" fill="#1b1d22" stroke="#9a9ca5"/><circle cx="230" cy="140" r="18" fill="#1b1d22" stroke="#9a9ca5"/>
 <line x1="70" y1="160" x2="250" y2="160" stroke="#6d7079"/>
 <path d="M160,95 L290,95" stroke="#e76624" stroke-width="2.5" marker-end="url(#m12)"/><text x="295" y="99" fill="#e76624">fuerza centrífuga m·a_y</text>
-<path d="M230,180 L230,195" stroke="#c8f31d" stroke-width="3"/><text x="240" y="192" fill="#c8f31d" font-size="11">+ΔF (exterior)</text>
+<path d="M230,180 L230,195" stroke="#ffc21a" stroke-width="3"/><text x="240" y="192" fill="#ffc21a" font-size="11">+ΔF (exterior)</text>
 <path d="M90,180 L90,195" stroke="#338ced" stroke-width="3"/><text x="10" y="192" fill="#338ced" font-size="11">−ΔF (interior)</text>
 <circle cx="160" cy="95" r="4" fill="#e8e9ec"/><text x="150" y="60" fill="#9a9ca5" font-size="11">centro de gravedad (altura h)</text>
 <defs><marker id="m12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker></defs>

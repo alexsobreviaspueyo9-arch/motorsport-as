@@ -21,9 +21,9 @@ const FIG_ARBOL = `<figure><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2
 <text x="110" y="120">B frena antes,</text><text x="110" y="136">misma mínima</text>
 <text x="320" y="120">B frena después,</text><text x="320" y="136">mínima más alta</text>
 <text x="530" y="120">Mismo punto,</text><text x="530" y="136">pico más bajo</text></g>
-<g text-anchor="middle"><text x="110" y="234" fill="#c8f31d">Frena de más</text><text x="110" y="254" fill="#9a9ca5" font-size="11">«Frena más tarde»</text>
+<g text-anchor="middle"><text x="110" y="234" fill="#ffc21a">Frena de más</text><text x="110" y="254" fill="#9a9ca5" font-size="11">«Frena más tarde»</text>
 <text x="320" y="234" fill="#e76624">Entra pasado</text><text x="320" y="254" fill="#9a9ca5" font-size="11">«Entra más despacio»</text><text x="320" y="270" fill="#9a9ca5" font-size="11">(¿vuelta válida?)</text>
-<text x="530" y="234" fill="#c8f31d">Frena flojo</text><text x="530" y="254" fill="#9a9ca5" font-size="11">deceleración menor</text><text x="530" y="270" fill="#9a9ca5" font-size="11">«Frena más tarde»</text></g>
+<text x="530" y="234" fill="#ffc21a">Frena flojo</text><text x="530" y="254" fill="#9a9ca5" font-size="11">deceleración menor</text><text x="530" y="270" fill="#9a9ca5" font-size="11">«Frena más tarde»</text></g>
 <g stroke="#9a9ca5"><line x1="320" y1="50" x2="110" y2="100"/><line x1="320" y1="50" x2="320" y2="100"/><line x1="320" y1="50" x2="530" y2="100"/>
 <line x1="110" y1="144" x2="110" y2="210"/><line x1="320" y1="144" x2="320" y2="210"/><line x1="530" y1="144" x2="530" y2="210"/></g>
 </svg><figcaption>Árbol de diagnóstico de una frenada. Siempre se empieza por el delta y se termina en una orden concreta.</figcaption></figure>`;

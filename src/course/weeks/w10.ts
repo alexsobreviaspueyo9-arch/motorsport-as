@@ -21,14 +21,14 @@ function lineChart(series: { data: number[]; color: string; label: string }[], l
 
 const FIG_DESGASTE = `<figure>${lineChart([
   { data: SOFT_RW, color: "#e76624", label: "blando" },
-  { data: MED_RW, color: "#c8f31d", label: "medio" },
+  { data: MED_RW, color: "#ffc21a", label: "medio" },
   { data: HARD_RW, color: "#e8e9ec", label: "duro" },
 ], 0, 100, "Desgaste del neumático trasero izquierdo (%)", [0, 25, 50, 75, 100], (v) => v.toFixed(0))}<figcaption>Desgaste del neumático trasero a lo largo de la tanda. Crece casi en línea recta: unos 3,3 % por vuelta el blando, 2,2 % el medio y 1,5 % el duro.</figcaption></figure>`;
 
 const toS = (a: number[]) => a.map((v) => v / 1000);
 const FIG_TIEMPOS_S = `<figure>${lineChart([
   { data: toS(SOFT), color: "#e76624", label: "blando" },
-  { data: toS(MED), color: "#c8f31d", label: "medio" },
+  { data: toS(MED), color: "#ffc21a", label: "medio" },
   { data: toS(HARD), color: "#e8e9ec", label: "duro" },
 ], 93.6, 95.2, "Tiempo de vuelta (s)", [93.8, 94.2, 94.6, 95.0], (v) => v.toFixed(1))}<figcaption>Tandas de 30 vueltas de los tres compuestos (datos reales del laboratorio). El blando es el más rápido... hasta la vuelta 21, en la que se acaba: trompo y vueltas de 99 a 114 s (fuera de la gráfica, arriba).</figcaption></figure>`;
 

@@ -18,7 +18,7 @@ const FIG_CICLO = `<figure><svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2
 
 /** Figura: ejes del coche */
 const FIG_EJES = `<figure><svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="13">
-<defs><marker id="a2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#338ced"/></marker><marker id="a2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker><marker id="a2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8f31d"/></marker></defs>
+<defs><marker id="a2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#338ced"/></marker><marker id="a2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker><marker id="a2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffc21a"/></marker></defs>
 <!-- coche visto desde arriba -->
 <rect x="250" y="70" width="140" height="120" rx="30" fill="#1c1f26" stroke="#3a3e48"/>
 <rect x="232" y="78" width="22" height="38" rx="4" fill="#3a3e48"/><rect x="386" y="78" width="22" height="38" rx="4" fill="#3a3e48"/>
@@ -29,8 +29,8 @@ const FIG_EJES = `<figure><svg viewBox="0 0 640 260" xmlns="http://www.w3.org/20
 <text x="330" y="26" fill="#338ced">x: longitudinal (ax &gt; 0 acelerando)</text>
 <g color="#e76624" stroke="#e76624" stroke-width="2.5"><line x1="320" y1="130" x2="520" y2="130" marker-end="url(#a2o)"/></g>
 <text x="420" y="120" fill="#e76624">y: lateral (ay &gt; 0 = derecha)</text>
-<path d="M286,226 A40,14 0 1 0 354,226" fill="none" stroke="#c8f31d" stroke-width="2" marker-end="url(#a2g)"/>
-<text x="372" y="236" fill="#c8f31d">guiñada (yaw): girar sobre sí mismo</text>
+<path d="M286,226 A40,14 0 1 0 354,226" fill="none" stroke="#ffc21a" stroke-width="2" marker-end="url(#a2g)"/>
+<text x="372" y="236" fill="#ffc21a">guiñada (yaw): girar sobre sí mismo</text>
 </svg><figcaption>Los ejes del coche y el nombre de cada rueda. Así se nombran en toda la telemetría.</figcaption></figure>`;
 
 /** Figura: muestreo de una señal */

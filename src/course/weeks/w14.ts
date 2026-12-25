@@ -9,7 +9,7 @@ const FIG_PERFIL = `<figure><svg viewBox="0 0 640 220" xmlns="http://www.w3.org/
 <text x="330" y="60" fill="#e76624" font-size="11">cara de presión (arriba): aire más lento, más presión</text>
 <text x="330" y="160" fill="#338ced" font-size="11">cara de succión (abajo): aire más rápido, menos presión</text>
 <line x1="310" y1="105" x2="310" y2="195" stroke="#e76624" stroke-width="3" marker-end="url(#a14o)"/><text x="318" y="192" fill="#e76624">carga (hacia el suelo)</text>
-<line x1="315" y1="100" x2="395" y2="100" stroke="#c8f31d" stroke-width="2" marker-end="url(#a14o)"/><text x="400" y="104" fill="#c8f31d" font-size="11">resistencia</text>
+<line x1="315" y1="100" x2="395" y2="100" stroke="#ffc21a" stroke-width="2" marker-end="url(#a14o)"/><text x="400" y="104" fill="#ffc21a" font-size="11">resistencia</text>
 <text x="160" y="205" fill="#9a9ca5" font-size="11">α = ángulo de ataque entre la cuerda y el aire</text>
 </svg><figcaption>Un alerón de coche es un ala de avión dada la vuelta: la cara curva mira al suelo, así que la sustentación empuja hacia abajo (carga).</figcaption></figure>`;
 

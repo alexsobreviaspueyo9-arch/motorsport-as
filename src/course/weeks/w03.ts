@@ -14,12 +14,12 @@ const FIG_ROZ = `<figure><svg viewBox="0 0 640 200" xmlns="http://www.w3.org/200
 </svg><figcaption>El rozamiento: la fuerza máxima que puede hacer un neumático es su coeficiente de agarre μ por la carga que lo aprieta contra el suelo.</figcaption></figure>`;
 
 const FIG_CIRCULO = `<figure><svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="12">
-<defs><marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8f31d"/></marker></defs>
+<defs><marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffc21a"/></marker></defs>
 <circle cx="200" cy="130" r="100" fill="#1c1f26" stroke="#338ced" stroke-width="2"/>
 <line x1="90" y1="130" x2="310" y2="130" stroke="#2a2d35"/><line x1="200" y1="20" x2="200" y2="240" stroke="#2a2d35"/>
-<line x1="200" y1="130" x2="200" y2="32" stroke="#c8f31d" stroke-width="2.5" marker-end="url(#c1)"/>
-<line x1="200" y1="130" x2="270" y2="60" stroke="#c8f31d" stroke-width="2.5" marker-end="url(#c1)"/>
-<line x1="200" y1="130" x2="298" y2="130" stroke="#c8f31d" stroke-width="2.5" marker-end="url(#c1)"/>
+<line x1="200" y1="130" x2="200" y2="32" stroke="#ffc21a" stroke-width="2.5" marker-end="url(#c1)"/>
+<line x1="200" y1="130" x2="270" y2="60" stroke="#ffc21a" stroke-width="2.5" marker-end="url(#c1)"/>
+<line x1="200" y1="130" x2="298" y2="130" stroke="#ffc21a" stroke-width="2.5" marker-end="url(#c1)"/>
 <text x="206" y="18" fill="#e76624">frenar</text><text x="206" y="252" fill="#9a9ca5">acelerar</text><text x="316" y="134" fill="#9a9ca5">girar</text>
 <text x="380" y="60" fill="#e8e9ec">1. Recta: todo el agarre para frenar</text>
 <text x="380" y="100" fill="#e8e9ec">2. Entrada: un poco de cada (trail braking)</text>

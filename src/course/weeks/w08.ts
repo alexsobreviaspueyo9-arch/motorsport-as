@@ -9,7 +9,7 @@ const FIG_PASADO = `<figure><svg viewBox="0 0 640 250" xmlns="http://www.w3.org/
 <text x="302" y="204" fill="#e76624">2. se va largo: no puede acelerar</text>
 <text x="430" y="160" fill="#e76624">3. sale más lento</text>
 <text x="470" y="44" fill="#338ced">A</text><text x="590" y="74" fill="#e76624">B</text>
-<line x1="150" y1="225" x2="290" y2="225" stroke="#c8f31d" stroke-width="3"/><text x="170" y="242" fill="#c8f31d" font-size="11">aquí B gana</text>
+<line x1="150" y1="225" x2="290" y2="225" stroke="#ffc21a" stroke-width="3"/><text x="170" y="242" fill="#ffc21a" font-size="11">aquí B gana</text>
 <line x1="300" y1="225" x2="600" y2="225" stroke="#e76624" stroke-width="3"/><text x="400" y="242" fill="#e76624" font-size="11">aquí B pierde (y a veces se sale)</text>
 </svg><figcaption>La firma de «entrar pasado»: gana en la frenada, pierde en la salida. El delta baja y luego sube, y la vuelta puede no valer.</figcaption></figure>`;
 

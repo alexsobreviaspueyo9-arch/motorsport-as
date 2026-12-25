@@ -4,7 +4,7 @@ import { FIG_T3, FIG_DELTA_C1, FIG_GEARS } from "../figs";
 const FIG_PENDIENTE = `<figure><svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="12">
 <line x1="40" y1="190" x2="620" y2="190" stroke="#2a2d35"/><line x1="40" y1="20" x2="40" y2="190" stroke="#2a2d35"/>
 <path d="M40,170 C120,165 160,60 260,45 L330,42 C360,42 380,150 420,165 L450,168 C500,160 560,70 620,55" fill="none" stroke="#338ced" stroke-width="2.2"/>
-<line x1="95" y1="150" x2="175" y2="80" stroke="#c8f31d" stroke-width="1.5" stroke-dasharray="4 3"/><text x="70" y="70" fill="#c8f31d">sube mucho: acelera fuerte</text>
+<line x1="95" y1="150" x2="175" y2="80" stroke="#ffc21a" stroke-width="1.5" stroke-dasharray="4 3"/><text x="70" y="70" fill="#ffc21a">sube mucho: acelera fuerte</text>
 <line x1="270" y1="44" x2="330" y2="42" stroke="#9a9ca5" stroke-width="1.5" stroke-dasharray="4 3"/><text x="250" y="30" fill="#9a9ca5">plana: velocidad constante</text>
 <line x1="360" y1="70" x2="405" y2="150" stroke="#e76624" stroke-width="1.5" stroke-dasharray="4 3"/><text x="410" y="110" fill="#e76624">baja muy rápido: frenada</text>
 <text x="44" y="208" fill="#6d7079" font-size="11">distancia →</text><text x="8" y="30" fill="#6d7079" font-size="11">v</text>

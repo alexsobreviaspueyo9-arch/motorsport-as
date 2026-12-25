@@ -5,7 +5,7 @@ const FIG_US_OS = `<figure><svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2
 <defs><marker id="b11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a9ca5"/></marker></defs>
 <text x="105" y="20" fill="#e8e9ec" text-anchor="middle">Neutro</text>
 <path d="M40,230 Q40,90 170,60" fill="none" stroke="#9a9ca5" stroke-width="2" stroke-dasharray="5 4"/>
-<path d="M40,230 Q40,90 170,60" fill="none" stroke="#c8f31d" stroke-width="2.5"/>
+<path d="M40,230 Q40,90 170,60" fill="none" stroke="#ffc21a" stroke-width="2.5"/>
 <text x="105" y="245" fill="#9a9ca5" font-size="11" text-anchor="middle">sigue la línea</text>
 <text x="320" y="20" fill="#e8e9ec" text-anchor="middle">Subviraje</text>
 <path d="M255,230 Q255,90 385,60" fill="none" stroke="#9a9ca5" stroke-width="2" stroke-dasharray="5 4"/>

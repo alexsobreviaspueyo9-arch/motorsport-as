@@ -40,7 +40,7 @@ interface SavedRow {
 }
 
 const NAME: Record<Compound, string> = { soft: "Blando", medium: "Medio", hard: "Duro" };
-const COLOR: Record<Compound, string> = { soft: "#e76624", medium: "#c8f31d", hard: "#e8e9ec" };
+const COLOR: Record<Compound, string> = { soft: "#e76624", medium: "#ffc21a", hard: "#e8e9ec" };
 
 const fmtTotal = (ms: number) => {
   const s = ms / 1000;

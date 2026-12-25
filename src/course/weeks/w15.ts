@@ -6,7 +6,7 @@ const FIG_SUELO = `<figure><svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2
 <text x="40" y="180" fill="#9a9ca5" font-size="11">pista (se mueve a la velocidad del coche)</text>
 <path d="M50,140 L120,140 Q180,128 250,128 L330,128 Q420,132 520,110" fill="none" stroke="#338ced" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="140" y="145" fill="#338ced" font-size="11">garganta (Venturi): aire muy rápido, presión muy baja</text>
-<text x="430" y="125" fill="#c8f31d" font-size="11">difusor: el aire se frena</text>
+<text x="430" y="125" fill="#ffc21a" font-size="11">difusor: el aire se frena</text>
 <text x="70" y="60" fill="#e8e9ec" font-size="11">fondo plano con túneles de Venturi</text>
 </svg><figcaption>El efecto suelo: el hueco entre el fondo y la pista se estrecha (garganta) y luego se abre (difusor). El aire se acelera en la garganta y la presión cae: toda la superficie del fondo empuja el coche hacia el suelo.</figcaption></figure>`;
 

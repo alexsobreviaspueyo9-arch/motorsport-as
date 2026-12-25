@@ -5,7 +5,7 @@ const MS = [0.003, 0, 0, 0, 0.001, 0.031, 0, 0.134, 0.665, 0.006, -0.002, -0.007
 const FIG_MINIS = `<figure><svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="11">
 ${MS.map((v, i) => {
   const x = 20 + i * 30, h = Math.max(2, Math.abs(v) / 0.7 * 100), up = v >= 0;
-  const col = v > 0.05 ? "#e76624" : v < -0.005 ? "#c8f31d" : "#3a3e48";
+  const col = v > 0.05 ? "#e76624" : v < -0.005 ? "#ffc21a" : "#3a3e48";
   return `<rect x="${x}" y="${up ? 120 - h : 120}" width="26" height="${h}" rx="3" fill="${col}"/><text x="${x + 13}" y="138" fill="#6d7079" text-anchor="middle">${i + 1}</text>` +
     (Math.abs(v) > 0.05 ? `<text x="${x + 13}" y="${116 - h}" fill="#e8e9ec" text-anchor="middle">+${v.toFixed(2)}</text>` : "");
 }).join("")}

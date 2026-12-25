@@ -1,4 +1,5 @@
 import { VIDEOS } from "./videos";
+import { F1_CAR_SVG } from "./car";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../supabase";
 import { LESSONS, SYLLABUS, WEEK_TESTS, sessionDate, sessionId } from "./syllabus";
@@ -131,65 +132,100 @@ export default function Course({ onGo }: { onGo: GoTo }) {
   }
   if (view?.kind === "review") return <ReviewPage due={due} onRate={rate} onBack={() => setView(null)} />;
 
+  const quizzes = Object.values(progress).filter((p) => p.quiz_total);
+  const avg = quizzes.length ? quizzes.reduce((a, p) => a + (10 * (p.quiz_score ?? 0)) / (p.quiz_total || 1), 0) / quizzes.length : null;
+  const nextWeek = next ? Number(next.replace("w", "").split("-s")[0]) : null;
+
   return (
-    <main className="card wide course">
-      <h1>Curso de ingeniería de pista</h1>
-      <p className="muted">
-        {SYLLABUS.length} semanas, 5 sesiones por semana de lunes a viernes, de una hora cada una: concepto, vídeo, práctica con el piloto
-        alumno o el laboratorio, mini test y repaso con tarjetas. Cada semana acaba con un test de 10 preguntas (se aprueba con 7). Las fechas
-        son orientativas: ve a tu ritmo.
-      </p>
+    <main className="course-home">
+      <section className="course-hero">
+        <div dangerouslySetInnerHTML={{ __html: F1_CAR_SVG }} />
+        <h1>Ingeniero de telemetría</h1>
+        <p className="lead">
+          {SYLLABUS.length} semanas de lunes a viernes. Cada sesión es una hora: concepto, vídeo, práctica con el piloto alumno o el
+          laboratorio, mini test y repaso. Cada semana acaba con un test de 10 preguntas (se aprueba con 7).
+        </p>
+        <div className="hero-actions">
+          {next && (
+            <button className="slant" onClick={() => setView({ kind: "session", id: next })}>
+              <span>{doneCount ? "Seguir" : "Empezar"}: {titleOf(next)}</span>
+            </button>
+          )}
+          {due.length > 0 && (
+            <button className="slant secondary" onClick={() => setView({ kind: "review" })}>
+              <span>Repaso de hoy ({due.length})</span>
+            </button>
+          )}
+        </div>
+        <div className="stats">
+          <span><b>{doneCount} de {all.length}</b> sesiones hechas</span>
+          {avg !== null && <span>Media de los tests: <b>{avg.toFixed(1).replace(".", ",")}</b></span>}
+          {nextWeek && <span>Semana <b>{nextWeek}</b> de {SYLLABUS.length}</span>}
+        </div>
+        <div className="course-progress" aria-label={`${doneCount} de ${all.length} sesiones hechas`}>
+          {SYLLABUS.map((w) => (
+            <i key={w.n} className={w.sessions.every((_, i) => progress[sessionId(w.n, i + 1)]?.done_at) ? "d" : ""} />
+          ))}
+        </div>
+      </section>
       {tableMissing && (
-        <p className="msg error">
+        <p className="msg error course-note">
           Falta la tabla del progreso en Supabase. Pega <code>supabase/003_course_progress.sql</code> y después <code>004_course_v2.sql</code>{" "}
           en Supabase → SQL Editor → Run. Mientras tanto puedes leer las lecciones, pero no se guardará lo que hagas.
         </p>
       )}
-      <div className="course-progress">
-        <div className="bar"><div style={{ width: `${(doneCount / all.length) * 100}%` }} /></div>
-        <span>{doneCount} de {all.length} sesiones hechas</span>
-        {next && <button onClick={() => setView({ kind: "session", id: next })}>{doneCount ? "Seguir" : "Empezar"}: {labelOf(next)}</button>}
-        {due.length > 0 && <button className="secondary" onClick={() => setView({ kind: "review" })}>Repaso de hoy ({due.length})</button>}
-      </div>
+      <p className="muted small course-note">Las fechas son orientativas: ve a tu ritmo.</p>
 
-      {SYLLABUS.map((w) => {
-        const ids = w.sessions.map((_, i) => sessionId(w.n, i + 1));
-        const done = ids.filter((id) => progress[id]?.done_at).length;
-        const t = progress[testId(w.n)];
-        return (
-          <section key={w.n} className="week">
-            <h2>
-              Semana {w.n} · {w.title} <small className="muted">{done}/5</small>
-            </h2>
-            <p className="muted small">{w.goal}</p>
-            <ol className="sessions">
-              {w.sessions.map((title, i) => {
-                const id = ids[i];
-                const p = progress[id];
-                const written = !!LESSONS[id];
-                return (
-                  <li key={id} className={`clickable ${p?.done_at ? "done" : ""}`} onClick={() => setView({ kind: "session", id })}>
-                    <span className="tick">{p?.done_at ? "✓" : i + 1}</span>
-                    <span className="t">{title}{!written && <small className="muted"> · por escribir</small>}</span>
-                    <small className="muted">{fmtDate(sessionDate(w.n, i + 1))}</small>
-                    {p?.quiz_total ? <small className="muted">test {p.quiz_score}/{p.quiz_total}</small> : <small />}
+      <div className="weeks">
+        {SYLLABUS.map((w) => {
+          const ids = w.sessions.map((_, i) => sessionId(w.n, i + 1));
+          const done = ids.filter((id) => progress[id]?.done_at).length;
+          const t = progress[testId(w.n)];
+          return (
+            <section key={w.n} className={`week ${w.n === nextWeek ? "now" : ""}`}>
+              <h2>
+                <span className="n">{String(w.n).padStart(2, "0")}</span>
+                {w.title}
+                <small>{done} de 5</small>
+              </h2>
+              <p className="goal">{w.goal}</p>
+              <ol className="sessions">
+                {w.sessions.map((title, i) => {
+                  const id = ids[i];
+                  const p = progress[id];
+                  const written = !!LESSONS[id];
+                  return (
+                    <li key={id} className={`clickable ${p?.done_at ? "done" : ""} ${id === next ? "next" : ""}`} onClick={() => setView({ kind: "session", id })}>
+                      <span className="tick">{p?.done_at ? "✓" : i + 1}</span>
+                      <span className="t">{title}{!written && <small className="muted"> (por escribir)</small>}</span>
+                      <small className="muted">{fmtDate(sessionDate(w.n, i + 1))}</small>
+                      {p?.quiz_total ? <small className="muted">{p.quiz_score}/{p.quiz_total}</small> : <small />}
+                    </li>
+                  );
+                })}
+                {WEEK_TESTS[w.n]?.length ? (
+                  <li className={`clickable ${t?.done_at ? "done" : ""}`} onClick={() => setView({ kind: "test", week: w.n })}>
+                    <span className="tick">{t?.done_at ? "✓" : "T"}</span>
+                    <span className="t">Test de la semana</span>
+                    <small className="muted">10 preguntas</small>
+                    {t?.quiz_total ? <small className="muted">{t.quiz_score}/{t.quiz_total}</small> : <small />}
                   </li>
-                );
-              })}
-              {WEEK_TESTS[w.n]?.length ? (
-                <li className={`clickable ${t?.done_at ? "done" : ""}`} onClick={() => setView({ kind: "test", week: w.n })}>
-                  <span className="tick">{t?.done_at ? "✓" : "T"}</span>
-                  <span className="t">Test de la semana</span>
-                  <small className="muted">10 preguntas</small>
-                  {t?.quiz_total ? <small className="muted">{t.quiz_score}/{t.quiz_total}</small> : <small />}
-                </li>
-              ) : null}
-            </ol>
-          </section>
-        );
-      })}
+                ) : null}
+              </ol>
+              <div className="meter">
+                {ids.map((id) => <i key={id} className={progress[id]?.done_at ? "d" : id === next ? "n" : ""} />)}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </main>
   );
+}
+
+function titleOf(id: string) {
+  const [w, s] = id.replace("w", "").split("-s").map(Number);
+  return SYLLABUS.find((x) => x.n === w)?.sessions[s - 1] ?? labelOf(id);
 }
 
 function labelOf(id: string) {
@@ -267,7 +303,7 @@ function SessionPage(props: {
           {timer.running ? "⏸" : "▶"} {mmss(timer.secs)} / 60:00
         </button>
       </div>
-      <p className="muted small">Semana {props.week} · {props.weekTitle} · Sesión {props.index} · {fmtDate(sessionDate(props.week, props.index))}</p>
+      <p className="kicker">Semana {props.week}, {props.weekTitle}. Sesión {props.index}, {fmtDate(sessionDate(props.week, props.index))}</p>
       <h1>{props.title}</h1>
       {!lesson ? (
         <p className="empty">Esta lección aún no está escrita.</p>

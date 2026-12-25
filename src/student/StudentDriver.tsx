@@ -107,13 +107,17 @@ export default function StudentDriver({ initialCaseId }: { initialCaseId?: strin
         </div>
       )}
       {cases === null && !labDown && <p>Cargando…</p>}
-      <ul>
-        {cases?.map((c) => (
-          <li key={c.id} className="clickable" onClick={() => setOpen(c)}>
-            <span>{c.title}</span>
-            <small>{c.brief}</small>
-          </li>
-        ))}
+      <ul className="cases">
+        {cases?.map((c) => {
+          const m = c.title.match(/^Caso (\d+) · (.*)$/);
+          return (
+            <li key={c.id} className="clickable" onClick={() => setOpen(c)}>
+              <span className="n">{m ? m[1].padStart(2, "0") : ""}</span>
+              <strong>{m ? m[2] : c.title}</strong>
+              <small>{c.brief}</small>
+            </li>
+          );
+        })}
       </ul>
     </main>
   );

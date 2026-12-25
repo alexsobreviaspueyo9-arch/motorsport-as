@@ -4,10 +4,10 @@ const FIG_LINEA = `<figure><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2
 <path d="M60,290 L60,120 A100,100 0 0 1 160,20 L620,20" fill="none" stroke="#3a3e48" stroke-width="2"/>
 <path d="M170,290 L170,130 A0,0 0 0 1 170,130 L620,130" fill="none" stroke="#3a3e48" stroke-width="2"/>
 <path d="M115,290 L115,125 A55,55 0 0 1 170,75 L620,75" fill="none" stroke="#6d7079" stroke-width="1.5" stroke-dasharray="5 4"/>
-<path d="M68,290 L68,250 C68,160 120,128 170,128 C260,128 300,30 620,28" fill="none" stroke="#c8f31d" stroke-width="2.5"/>
+<path d="M68,290 L68,250 C68,160 120,128 170,128 C260,128 300,30 620,28" fill="none" stroke="#ffc21a" stroke-width="2.5"/>
 <circle cx="170" cy="129" r="5" fill="#e76624"/><text x="180" y="150" fill="#e76624">vértice (punto de cuerda)</text>
 <text x="340" y="66" fill="#6d7079">por el centro: radio pequeño</text>
-<text x="330" y="22" fill="#c8f31d" dy="-6">trazada: de fuera a dentro y a fuera, radio grande</text>
+<text x="330" y="22" fill="#ffc21a" dy="-6">trazada: de fuera a dentro y a fuera, radio grande</text>
 <text x="20" y="290" fill="#9a9ca5" font-size="11">entrada</text><text x="575" y="50" fill="#9a9ca5" font-size="11">salida</text>
 </svg><figcaption>La trazada aprovecha todo el ancho de la pista para hacer el radio lo más grande posible. Más radio, más velocidad: v = √(μ·g·r).</figcaption></figure>`;
 
