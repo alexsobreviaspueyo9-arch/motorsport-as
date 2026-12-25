@@ -91,9 +91,7 @@ Con esto ya puedes leer cualquier gráfica de velocidad:
 - **Pequeños dientes en la subida**: cambios de marcha (el empuje se corta un instante).
 `,
       video: {
-        query: "F1 acceleration vs braking g force explained",
-        why: "Para ver con imágenes por qué un F1 frena con 4-5 g y acelera con poco más de 1 g.",
-        watch: ["Las cifras de 0-100, 0-200 y 200-0 km/h de un F1.", "Por qué el aire ayuda a frenar.", "Qué limita la aceleración a baja velocidad (tracción) y a alta (potencia y aire)."],
+        watch: ["Cuántos g se alcanzan frenando y cuántos acelerando.", "Por qué el aire ayuda a frenar a alta velocidad.", "Qué parte de la frenada hacen los discos y cuál el sistema híbrido."],
       },
       practice: {
         kind: "case",
@@ -198,8 +196,6 @@ En nuestra telemetría, cuando hay freno el gas está a cero.
 | Gas a fondo muy tarde | Pierde la salida, y eso se paga en toda la recta |
 `,
       video: {
-        query: "F1 brake pressure trace explained onboard telemetry",
-        why: "Busca un vídeo donde se vea la traza del freno de un piloto de F1 (muchos análisis de onboard la enseñan en pantalla).",
         watch: ["Lo rápido que sube el freno al principio.", "Cómo va soltando el pedal mientras gira.", "Cómo dosifica el gas a la salida de las curvas lentas."],
       },
       practice: {
@@ -293,8 +289,6 @@ Solo un 4 % en 8ª: en RISE solo hay una recta lo bastante larga para meterla.
 En las frenadas, el piloto reduce marcha a marcha. En la T3 de la referencia, de 6ª a 1ª en unos 45 m (de 1246 a 1290 m). Cada reducción hace **subir** las rpm de golpe (el motor tiene que girar más rápido a la misma velocidad). Si se reduce demasiado pronto, las rpm se pasan del límite o las ruedas traseras se bloquean un instante: lo verás como un pico en el slip ratio trasero (semana 9).
 `,
       video: {
-        query: "F1 gearbox explained seamless shift 8 speed",
-        why: "Para entender cómo es la caja de 8 marchas de un F1 y por qué los cambios tardan solo unas milésimas.",
         watch: ["Qué es un cambio «seamless» (sin cortar el empuje).", "Por qué un F1 tiene 8 marchas y no 5 o 6.", "Qué significa que una marcha sea «larga» o «corta»."],
       },
       practice: {
@@ -398,8 +392,6 @@ No todas las curvas se pilotan igual:
 - **Rápidas** (> 200 km/h, como la T5): el límite es la carga aerodinámica. Se ganan en la **velocidad de paso**; casi no se frena.
 `,
       video: {
-        query: "racing corner phases braking turn in apex exit explained",
-        why: "Busca un vídeo que explique las fases de una curva (por ejemplo de escuelas de pilotaje o de simracing).",
         watch: ["Dónde empieza y acaba cada fase.", "Por qué el vértice es el punto de transición entre frenar y acelerar.", "Por qué se dice que la salida es más importante que la entrada."],
       },
       practice: {
@@ -506,9 +498,7 @@ Conclusión: B pierde 0,37 s **frenando demasiado pronto** en la T3. En la seman
 > El método de la semana: **delta para encontrar dónde → canales para entender por qué**.
 `,
       video: {
-        query: "F1 time delta telemetry comparison qualifying lap analysis",
-        why: "Busca análisis de clasificación con delta (hay muchos en YouTube comparando la pole con el segundo).",
-        watch: ["Cómo dicen dónde se gana o se pierde mirando la pendiente del delta.", "Cómo saltan del delta a la velocidad y al freno para explicar el porqué.", "Qué tipos de curva concentran más diferencia."],
+        watch: ["Cómo se leen la velocidad, el gas y el freno en una vuelta.", "Cómo se ve en la gráfica dónde un piloto es más rápido que otro.", "Qué tipos de curva marcan más diferencia."],
       },
       practice: {
         kind: "case",

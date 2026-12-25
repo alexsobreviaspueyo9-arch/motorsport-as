@@ -142,13 +142,7 @@ Las herramientas, cada una en su pestaña:
 6. **Examen** (semana 19).
 `,
       video: {
-        query: "F1 race engineer data telemetry explained",
-        why: "Vas a ver a ingenieros de verdad trabajando con telemetría en el muro y en el garaje. Es lo que vas a hacer tú en este curso, a escala.",
-        watch: [
-          "Cuántas pantallas mira un ingeniero y qué hay en ellas (casi siempre: velocidad contra distancia y dos vueltas superpuestas).",
-          "Cómo habla el ingeniero con el piloto: mensajes cortos y concretos.",
-          "La diferencia entre el ingeniero de pista y el de rendimiento.",
-        ],
+        watch: ["Qué tipos de datos manda el coche y cuántos sensores lleva.", "Cómo comparan dos vueltas superpuestas.", "Cómo un dato se convierte en un cambio de reglaje o en un consejo al piloto."],
       },
       practice: {
         kind: "case",
@@ -278,8 +272,6 @@ Un buen análisis siempre compara las dos. Si el piloto gira mucho el volante (e
 - La carga en **newtons** (N). 1 kg pesa 9,81 N; para pasar de N a kg, divide entre 9,81. Una carga aerodinámica de 18 600 N son unos 1900 kg.
 `,
       video: {
-        query: "F1 car sensors telemetry channels explained",
-        why: "Para ver dónde van físicamente los sensores en un coche real y qué miden.",
         watch: ["Dónde está el sensor de velocidad (en las ruedas) y el de aceleraciones (cerca del centro de gravedad).", "Qué sensores miden la temperatura de los neumáticos (cámaras infrarrojas que miran la goma).", "Cuántos datos genera un coche en un fin de semana."],
       },
       practice: {
@@ -389,9 +381,7 @@ Un detalle que conviene saber: el simulador calcula la física a **500 Hz**, per
 </div>
 `,
       video: {
-        query: "Nyquist theorem aliasing explained wagon wheel effect",
-        why: "El aliasing se entiende mucho mejor viéndolo. Busca un vídeo que enseñe el efecto de la rueda que gira hacia atrás.",
-        watch: ["Por qué una rueda parece girar hacia atrás en vídeo.", "Qué pasa con una señal cuando se muestrea por debajo del doble de su frecuencia.", "Qué es un filtro anti-aliasing (se pone antes del sensor para quitar lo que va demasiado rápido)."],
+        watch: ["Qué pasa con una señal cuando se muestrea por debajo del doble de su frecuencia.", "Por qué aparece una frecuencia falsa más baja (aliasing).", "Relaciónalo con la rueda que parece girar hacia atrás en los vídeos."],
       },
       practice: {
         kind: "case",
@@ -487,9 +477,7 @@ obtienes el **delta de tiempo**: cuánto tiempo le lleva B a A en ese punto del 
 </div>
 `,
       video: {
-        query: "motorsport data analysis distance vs time overlay laps",
-        why: "Busca algún vídeo de análisis de datos (MoTeC, Pi Toolbox, Atlas o simuladores como iRacing) donde superpongan dos vueltas.",
-        watch: ["Que el eje horizontal sea la distancia (en metros o en % de vuelta).", "Cómo usan el cursor para recorrer las dos vueltas a la vez.", "La gráfica del delta (time variance) debajo o encima de la velocidad."],
+        watch: ["Qué pasa al superponer dos vueltas contra el tiempo.", "Por qué con la distancia las curvas quedan alineadas.", "Cómo se lee el delta junto a la velocidad."],
       },
       practice: {
         kind: "case",
@@ -591,9 +579,7 @@ B frena 34 m antes y más suave, y llega a la curva igual de rápido. Es decir: 
 6. Se compara **contra la distancia**, y el tiempo se convierte en **delta**.
 `,
       video: {
-        query: "F1 onboard lap explained track guide corner by corner",
-        why: "Ver una vuelta onboard comentada curva a curva te ayuda a relacionar la telemetría con lo que hace el piloto.",
-        watch: ["Cuándo frena el piloto y cuándo vuelve a acelerar en cada curva.", "Cuántas marchas reduce en las curvas lentas.", "Si puedes, busca una con la telemetría en pantalla (velocidad, marcha, gas y freno)."],
+        watch: ["Cuándo frena el piloto y cuándo vuelve a acelerar en cada curva.", "Cuántas marchas reduce en las curvas lentas.", "Qué curvas hace a fondo y cuáles le cuestan más."],
       },
       practice: {
         kind: "case",

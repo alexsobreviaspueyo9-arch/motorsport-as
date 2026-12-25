@@ -78,8 +78,6 @@ Una regla práctica: **cada minisector debería durar 2-6 segundos** y contener 
 </div>
 `,
       video: {
-        query: "F1 mini sectors explained timing purple green yellow",
-        why: "Para entender cómo se cronometran los sectores y minisectores en la F1 y qué significan los colores.",
         watch: ["Cuántos sectores y minisectores tiene un circuito de F1.", "Qué significan morado, verde y amarillo.", "Cómo usan los equipos los minisectores para ver dónde son rápidos sus rivales."],
       },
       practice: {
@@ -173,9 +171,7 @@ $$t_{\\text{teórica}} = 94{,}655 - 0{,}172 - 0{,}188 \\approx 94{,}30\\ \\text{
 </div>
 `,
       video: {
-        query: "F1 ideal lap theoretical best lap explained qualifying",
-        why: "Busca cómo se calcula la vuelta ideal en la F1 (las retransmisiones la enseñan a veces en clasificación).",
-        watch: ["Cómo se suma el mejor sector de cada vuelta.", "Cuánta diferencia suele haber entre la mejor vuelta y la ideal.", "Por qué la ideal es optimista."],
+        watch: ["Cómo se suma el mejor sector o minisector de cada vuelta.", "Cuánta diferencia suele haber entre la mejor vuelta y la teórica.", "Por qué la teórica es optimista y cómo usarla para priorizar."],
       },
       practice: {
         kind: "case",
@@ -272,8 +268,6 @@ Cuando el piloto entra al box entre tandas, el ingeniero tiene un par de minutos
 - Criticar sin dar una acción.
 `,
       video: {
-        query: "F1 team radio engineer driver best messages explained",
-        why: "Escucha radios reales y fíjate en cómo están construidos los mensajes de los ingenieros.",
         watch: ["Lo cortos que son.", "Si llevan un dato concreto (curva, metros, décimas).", "Cómo cambia el tono cuando el piloto está frustrado."],
       },
       practice: {
@@ -344,8 +338,6 @@ En un fin de semana real, con poco tiempo de pista, la opción 1 es la habitual 
 - En la T4: ¿desaparece el freno de 2031 m?
 `,
       video: {
-        query: "F1 practice session engineer debrief data explained",
-        why: "Busca cómo es un debrief entre tandas de entrenamientos libres: qué se decide y en qué orden.",
         watch: ["Cuánto dura una parada en el box y qué se habla.", "Cómo se reparten el trabajo ingeniero de pista y de rendimiento.", "Cómo se decide el plan de la siguiente tanda."],
       },
       practice: {
@@ -417,8 +409,6 @@ O, si confías en tus medidas, las dos a la vez. Lo que importa es que **comprue
 - **Órdenes**: concretas, medibles, pocas, en positivo, con su porqué.
 `,
       video: {
-        query: "F1 sector 1 Suzuka esses onboard explained",
-        why: "Las «eses» de Suzuka son el ejemplo más famoso de curvas enlazadas. Fíjate en cómo cada curva prepara la siguiente.",
         watch: ["Cómo el piloto casi no frena en toda la secuencia.", "Cómo la velocidad de cada curva depende de la anterior.", "Cuánto tiempo se puede perder con un pequeño error al principio."],
       },
       practice: {

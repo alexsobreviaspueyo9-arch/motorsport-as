@@ -1,3 +1,4 @@
+import { VIDEOS } from "./videos";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../supabase";
 import { LESSONS, SYLLABUS, WEEK_TESTS, sessionDate, sessionId } from "./syllabus";
@@ -278,11 +279,32 @@ function SessionPage(props: {
           </section>
           <section ref={(e) => { refs.current.video = e; }} className="video">
             <h2 className="part">2 · Vídeo <small>10 min</small></h2>
-            <p dangerouslySetInnerHTML={{ __html: renderMd(lesson.video.why, true) }} />
-            <a className="button" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(lesson.video.query)}`} target="_blank" rel="noreferrer">
-              Buscar en YouTube: «{lesson.video.query}»
-            </a>
-            <p className="muted small">Elige un vídeo de 5 a 15 minutos. Mientras lo ves, fíjate en:</p>
+            {VIDEOS[lesson.id] ? (
+              <>
+                <p>{VIDEOS[lesson.id].why}</p>
+                {VIDEOS[lesson.id].embed === false ? (
+                  <a className="yt yt-link" href={`https://www.youtube.com/watch?v=${VIDEOS[lesson.id].id}`} target="_blank" rel="noreferrer">
+                    <img src={`https://i.ytimg.com/vi/${VIDEOS[lesson.id].id}/hqdefault.jpg`} alt="" loading="lazy" />
+                    <span>▶ Ver en YouTube (la F1 no deja verlo aquí dentro)</span>
+                  </a>
+                ) : (
+                  <div className="yt">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${VIDEOS[lesson.id].id}?rel=0`}
+                      title={VIDEOS[lesson.id].title}
+                      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                      allowFullScreen
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <p className="muted small">
+                  «{VIDEOS[lesson.id].title}» · {VIDEOS[lesson.id].channel} · {VIDEOS[lesson.id].length} ·{" "}
+                  <a href={`https://www.youtube.com/watch?v=${VIDEOS[lesson.id].id}`} target="_blank" rel="noreferrer">abrir en YouTube</a>
+                </p>
+              </>
+            ) : null}
+            <p className="muted small">Mientras lo ves, fíjate en:</p>
             <ul>{lesson.video.watch.map((w, i) => <li key={i} dangerouslySetInnerHTML={{ __html: renderMd(w, true) }} />)}</ul>
           </section>
           <section ref={(e) => { refs.current.practica = e; }}>

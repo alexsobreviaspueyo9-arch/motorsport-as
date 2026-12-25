@@ -49,8 +49,6 @@ const content: WeekContent = {
 > Un ingeniero no da órdenes: **convence**. El piloto es quien conduce.
 `,
       video: {
-        query: "F1 race engineer radio communication driver debrief explained",
-        why: "Busca un vídeo sobre la relación entre el ingeniero de pista y el piloto (radios, debriefs).",
         watch: ["Cómo son los mensajes de radio.", "Cómo se prepara un debrief.", "Qué hace un buen ingeniero de pista según los pilotos."],
       },
       practice: {
@@ -102,8 +100,6 @@ El **Caso 3** es el ensayo general del examen: el piloto alumno tiene **varios e
 Escribe el informe de cinco puntos (síntoma, dónde, evidencia, causa, propuesta) y los mensajes de radio que le darías al piloto. Mide cuánto tiempo has tardado: en el examen tendrás unos 45 minutos.
 `,
       video: {
-        query: "motorsport data analysis driver coaching telemetry comparison example",
-        why: "Busca un ejemplo de análisis de telemetría de un piloto con un coach (comparación con una vuelta de referencia).",
         watch: ["Cómo ordenan las curvas por tiempo perdido.", "Cómo separan frenada, vértice y salida.", "Qué le dicen al piloto."],
       },
       practice: {
@@ -168,8 +164,6 @@ Antes de los exámenes, un repaso de todo el curso en una página. Repasa tambi�
 </div>
 `,
       video: {
-        query: "how to analyse motorsport telemetry beginner to advanced summary",
-        why: "Busca un vídeo de repaso general de análisis de telemetría para consolidar.",
         watch: ["Los canales básicos.", "El orden del análisis.", "Errores típicos."],
       },
       practice: {
@@ -230,8 +224,6 @@ El **Caso 10** es el más difícil: el piloto alumno tiene **varios errores** re
 </div>
 `,
       video: {
-        query: "race engineer problem solving under pressure motorsport",
-        why: "Opcional: cualquier vídeo de un ingeniero resolviendo un problema en carrera, para entrar en modo examen.",
         watch: ["Cómo priorizan.", "Cómo comunican con poco tiempo."],
       },
       practice: {
@@ -294,8 +286,6 @@ Carrera de **20 vueltas**, parada de **22 s**, **dos compuestos obligatorios**. 
 Si has llegado hasta aquí, has hecho en un semestre el recorrido de un ingeniero de pista junior: leer datos, diagnosticar, entender el coche, decidir el reglaje y la estrategia, y comunicarlo. Lo siguiente: un proyecto propio con datos reales (Formula Student, karting con un registrador, simuladores con telemetría), Python para automatizar tus análisis, y tu plan de carrera de la semana 18.
 `,
       video: {
-        query: "F1 engineering career advice how to get into Formula 1 engineer",
-        why: "Busca consejos de ingenieros de F1 sobre cómo entrar en el mundillo.",
         watch: ["Qué formación y proyectos valoran.", "Formula Student y otras vías.", "Errores típicos al buscar el primer puesto."],
       },
       practice: {

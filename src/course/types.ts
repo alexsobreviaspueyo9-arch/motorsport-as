@@ -30,11 +30,7 @@ export interface Card {
 }
 
 export interface Video {
-  /** Búsqueda de YouTube (se abre en una pestaña nueva) */
-  query: string;
-  /** Por qué verlo */
-  why: string;
-  /** En qué fijarse */
+  /** En qué fijarse (el vídeo elegido está en videos.ts) */
   watch: string[];
 }
 

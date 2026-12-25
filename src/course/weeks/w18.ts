@@ -64,8 +64,6 @@ Y entre las dos, la **sala de operaciones** (*mission control* o *race support r
 - **Restricciones de ensayos aerodinámicos**: horas de túnel y de CFD limitadas, con más tiempo para los equipos peor clasificados. Cada experimento cuenta.
 `,
       video: {
-        query: "how an F1 team is structured departments explained",
-        why: "Busca un vídeo sobre la organización de un equipo de F1 (departamentos, cuánta gente, fábrica frente a circuito).",
         watch: ["Cuánta gente trabaja en un equipo y dónde.", "Qué hace la sala de operaciones de la fábrica.", "Cómo afecta el límite de gasto."],
       },
       practice: {
@@ -141,8 +139,6 @@ Lo que has hecho en este curso (leer trazas, delta, balance, mecánica, estrateg
 </div>
 `,
       video: {
-        query: "F1 data engineer performance engineer job day in the life",
-        why: "Busca un vídeo de un día de trabajo de un ingeniero de datos o de rendimiento en F1 (muchos equipos tienen series sobre sus puestos).",
         watch: ["Qué software usan.", "Cómo se reparten el trabajo con el ingeniero de pista.", "Qué consejos dan para entrar."],
       },
       practice: {
@@ -207,8 +203,6 @@ Lo que has hecho en este curso (leer trazas, delta, balance, mecánica, estrateg
 Grado o máster en aeronáutica o mecánica, mecánica de fluidos sólida, experiencia con un código CFD (STAR-CCM+, Fluent, OpenFOAM), Python para automatizar y analizar, y a menudo Formula Student o un proyecto propio de aerodinámica.
 `,
       video: {
-        query: "F1 aerodynamicist CFD wind tunnel career explained",
-        why: "Busca un vídeo sobre el trabajo de un aerodinamicista de F1 (CFD, túnel, correlación).",
         watch: ["Cuánto tarda una pieza de la idea a la pista.", "Cómo se usan el CFD y el túnel juntos.", "Qué formación tienen."],
       },
       practice: {
@@ -280,8 +274,6 @@ $$CPI = \\frac{EV}{AC} \\qquad SPI = \\frac{EV}{PV}$$
 Coste (horas de túnel, CFD, fabricación, dinero del límite de gasto) frente a ganancia (décimas por vuelta × carreras que quedan). Es la cuenta de "puntos de carga" de la semana 15, puesta en dinero y plazos. Un buen PM de carreras entiende la ingeniería lo suficiente para hacer esa cuenta con los técnicos.
 `,
       video: {
-        query: "F1 project manager role upgrade development cycle explained",
-        why: "Busca un vídeo o artículo sobre cómo se gestionan las mejoras del coche en un equipo de F1 (de la idea a la pista en pocas semanas).",
         watch: ["Cuánto tarda una mejora de la idea a la pista.", "Quién decide qué se fabrica.", "Cómo afecta el límite de gasto a la planificación."],
       },
       practice: {
@@ -357,8 +349,6 @@ Debrief, informes, envío de piezas a la fábrica para revisar, y **la siguiente
 </div>
 `,
       video: {
-        query: "F1 race weekend behind the scenes engineers garage timeline",
-        why: "Busca un vídeo «detrás de las cámaras» de un fin de semana de F1 desde el garaje o la sala de ingenieros.",
         watch: ["Cuánta gente hay en el garaje y qué hace.", "Cómo se preparan las sesiones.", "Qué pasa en la fábrica durante la carrera."],
       },
       practice: {

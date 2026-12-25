@@ -80,8 +80,6 @@ Para estimar los pasos, mide cuántos metros después que la referencia empieza 
 $$\\text{pasos} \\approx \\frac{d_{B,\\text{gas}} - d_{A,\\text{gas}}}{20\\ \\text{m}}$$
 `,
       video: {
-        query: "racing corner exit throttle application explained",
-        why: "Busca un vídeo sobre cómo se aplica el gas a la salida de las curvas, con telemetría o con explicación de pilotaje.",
         watch: ["Cómo sube el gas mientras baja el volante.", "Qué pasa cuando un piloto acelera demasiado pronto (sobreviraje).", "Por qué se dice que la salida es la fase más importante."],
       },
       practice: {
@@ -193,9 +191,7 @@ Con esta física, el ingeniero puede ayudar desde el coche, no solo desde el pil
 - **Marchas**: una primera más larga da menos fuerza en la rueda.
 `,
       video: {
-        query: "traction limit wheelspin explained F1 rear tyres corner exit",
-        why: "Para ver qué pasa cuando las ruedas traseras de un F1 patinan a la salida de una curva lenta.",
-        watch: ["Cómo dosifica el piloto el gas en las curvas lentas.", "Qué pasa cuando las ruedas traseras patinan (onboards de lluvia lo enseñan muy bien).", "Por qué no hay control de tracción en F1."],
+        watch: ["Cómo dosifica el gas en las curvas lentas.", "Qué pasa cuando las ruedas traseras patinan.", "Cómo usa la marcha y el volante para no perder tracción."],
       },
       practice: {
         kind: "case",
@@ -285,8 +281,6 @@ Cuando un piloto tiene varios errores, ¿por dónde empezar? Una regla práctica
 </div>
 `,
       video: {
-        query: "F1 corner exit importance straight line speed overtaking",
-        why: "Busca explicaciones de por qué la salida de la curva antes de una recta larga es clave para adelantar.",
         watch: ["Cómo una buena salida permite ponerse a rebufo.", "Qué curvas de un circuito se consideran «críticas» por la recta que viene después.", "Cómo se compara la velocidad de salida entre pilotos."],
       },
       practice: {
@@ -354,8 +348,6 @@ Si le pides que acelere **demasiado pronto**, pisará fuerte con el volante muy 
 > *Caso 5. Diagnóstico: acelera tarde en T3 (gas > 50 % 38 m después que la referencia, espera a 63 km/h, −1,37 s) y T4 (…). Órdenes: … Resultado: …*
 `,
       video: {
-        query: "F1 onboard slow corner exit throttle control Monaco hairpin",
-        why: "Una onboard de una horquilla (Mónaco, Montreal, Shanghái) para ver lo delicado que es el gas en las curvas más lentas.",
         watch: ["Cuánto tarda el piloto en pisar a fondo tras el vértice.", "Cómo endereza el volante antes de pisar.", "Si se ven correcciones de volante (señal de que patina)."],
       },
       practice: {
@@ -428,8 +420,6 @@ Slip ratio trasero y gas a la salida (¿patina de verdad?), volante (¿pisa con 
 </div>
 `,
       video: {
-        query: "F1 telemetry comparison corner entry apex exit analysis",
-        why: "Busca un análisis que recorra una curva fase a fase comparando dos pilotos.",
         watch: ["Cómo separan los analistas la entrada, el vértice y la salida.", "Qué canal miran en cada fase.", "Cómo deciden en qué fase está la diferencia."],
       },
       practice: {

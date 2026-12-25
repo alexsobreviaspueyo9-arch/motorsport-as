@@ -84,9 +84,7 @@ Esta semana te centras en la segunda: el piloto que **no se atreve** a llevar el
 - **Aceleración lateral**: alta y estable alrededor del vértice.
 `,
       video: {
-        query: "minimum corner speed racing explained apex speed telemetry",
-        why: "Busca un vídeo que explique la velocidad mínima en curva y cómo se compara entre pilotos.",
-        watch: ["Por qué la velocidad mínima es el número que resume cada curva.", "Cómo afecta a la recta siguiente.", "La diferencia entre las curvas lentas y las rápidas."],
+        watch: ["Las cuatro fases de una curva y dónde está la velocidad mínima.", "Por qué la velocidad mínima resume cómo has hecho la curva.", "Cómo afecta a la recta siguiente."],
       },
       practice: {
         kind: "case",
@@ -189,9 +187,7 @@ $$\\text{déficit} = 1 - \\frac{v_B}{v_A}, \\qquad \\text{pasos} \\approx \\frac
 Mide la relación de velocidades en varios puntos de la curva (no solo en el mínimo) y usa la media.
 `,
       video: {
-        query: "F1 high speed corner confidence downforce Copse Maggotts onboard",
-        why: "Busca una onboard de una curva muy rápida (Copse, Maggotts-Becketts, 130R, Eau Rouge).",
-        watch: ["Si el piloto levanta el pie o pasa a fondo.", "Las fuerzas laterales (aparecen en algunos gráficos de TV).", "Cómo cambia la confianza con el coche (pilotos que dicen que el coche «no les deja»)."],
+        watch: ["Por qué las curvas rápidas dependen de la carga aerodinámica.", "Si el piloto levanta el pie o pasa a fondo.", "Cómo influye la confianza en el coche."],
       },
       practice: {
         kind: "case",
@@ -294,8 +290,6 @@ En nuestra telemetría no tenemos la posición lateral en la pista directamente,
 > En nuestro laboratorio, el piloto alumno siempre sigue la misma trazada que la referencia: sus fallos son de velocidad, frenada y acelerador, no de línea. Pero en coches reales (y en simuladores), la trazada es una fuente de tiempo enorme.
 `,
       video: {
-        query: "racing line explained geometric apex late apex",
-        why: "Uno de los temas más explicados del motorsport. Busca uno con animaciones de la trazada vista desde arriba.",
         watch: ["La trazada de fuera a dentro y a fuera.", "La diferencia entre vértice geométrico y vértice tardío.", "Cómo se sacrifica una curva en una chicane."],
       },
       practice: {
@@ -374,9 +368,7 @@ Si te pasas (le pides más velocidad de la que el coche da), el piloto llegará 
 > *Caso 8. Diagnóstico: T5, B frena a 2532 m (A no frena) y pasa ~10 % más lento en toda la curva con la misma trazada (2,2 → 1,7 g). Causa: falta de confianza en la curva rápida, no frenada. Orden: lleva más velocidad en la curva, ... Resultado: ...*
 `,
       video: {
-        query: "F1 engineer radio push more in high speed corners",
-        why: "Escucha cómo un ingeniero anima a su piloto a llevar más velocidad en curvas rápidas, a menudo con un dato concreto.",
-        watch: ["Mensajes con un dato comparativo («tu compañero va a fondo en la 9»).", "Cómo reacciona el piloto en la vuelta siguiente.", "Cómo se habla de confianza con el coche."],
+        watch: ["Mensajes con un dato concreto.", "Cómo reacciona el piloto.", "Cómo se habla de confianza y de ritmo."],
       },
       practice: {
         kind: "case",
@@ -445,8 +437,6 @@ Es una relación muy constante. En pilotos reales no suele ser tan limpia, pero 
 En el Caso 6, B también **frena** en las curvas rápidas de la T6-7 (o levanta mucho el gas), igual que en el Caso 8. Y en la frenada de la T6-7 frena **antes** (hacia 3141 m, además de 3253 m). ¿Es un problema de frenada? No: es otra vez el síntoma de que su objetivo de velocidad es más bajo. Por eso el Caso 6 lo describe como "un fallo de frenada (T2) y otro de paso por curva (T6-7)".
 `,
       video: {
-        query: "how to drive fast corner sequence esses racing line",
-        why: "Busca un vídeo sobre cómo enlazar curvas: qué se sacrifica y qué se prioriza.",
         watch: ["Qué curva se sacrifica en una secuencia.", "Cómo la salida de una es la entrada de la siguiente.", "Qué parte de la secuencia da más tiempo."],
       },
       practice: {

@@ -75,8 +75,6 @@ $$L = \\tfrac{1}{2}\\rho v^2 S\\, C_L \\qquad D = \\tfrac{1}{2}\\rho v^2 S\\, C_
 $C_L$ (carga) y $C_D$ (resistencia) no tienen unidades: dicen lo bueno que es un perfil, independientemente de la velocidad y del tamaño. Lo que cambia con la velocidad es $q$: **la carga va con $v^2$**.
 `,
       video: {
-        query: "Bernoulli principle explained how wings work pressure velocity",
-        why: "Busca una explicación de Bernoulli y de cómo un ala crea diferencia de presión (por ejemplo, de un canal de física o de ingeniería aeronáutica).",
         watch: ["Por qué el aire acelerado tiene menos presión.", "Qué es la presión dinámica.", "El mito de los «tiempos de tránsito iguales» (es falso)."],
       },
       practice: {
@@ -162,8 +160,6 @@ $$C_{D,i} = \\frac{C_L^2}{\\pi\\, e\\, AR}$$
 con $AR$ = envergadura²/superficie (alargamiento) y $e \\approx 0{,}7$-$0{,}9$. Por eso los alerones llevan **placas laterales** (*endplates*): reducen la fuga de aire en las puntas.
 `,
       video: {
-        query: "how F1 front wing rear wing generates downforce explained",
-        why: "Busca un vídeo que explique cómo generan carga los alerones de un F1 (placas laterales, vórtices).",
         watch: ["El ala invertida.", "Los vórtices de punta y las placas laterales.", "Cuánta carga da cada alerón."],
       },
       practice: {
@@ -227,8 +223,6 @@ El ángulo de **mejor eficiencia** está **antes** que el de carga máxima: cerc
 </div>
 `,
       video: {
-        query: "airfoil stall explained boundary layer separation angle of attack",
-        why: "Busca una explicación visual de la entrada en pérdida y de la separación de la capa límite.",
         watch: ["Qué es la capa límite.", "Por qué se despega a ángulos altos.", "Qué pasa con la carga y la resistencia en la pérdida."],
       },
       practice: {
@@ -292,8 +286,6 @@ El túnel guarda hasta **tres barridos** en la gráfica. Así puedes comparar, p
 Un informe de túnel tiene: configuración probada, condiciones (Re, velocidad), gráficas, números clave (pendiente, $C_{L,\\text{máx}}$, mejor $E$) y **limitaciones** (Re bajo, 2D, sin suelo). Sin las limitaciones, un informe de aerodinámica no es serio.
 `,
       video: {
-        query: "wind tunnel testing airfoil angle of attack sweep lift curve drag polar",
-        why: "Busca un vídeo de un ensayo en túnel de viento de un perfil (curva de sustentación y polar).",
         watch: ["Cómo se hace un barrido de ángulos.", "Qué es la polar C_L–C_D.", "Cómo se compara un perfil con otro."],
       },
       practice: {
@@ -344,8 +336,6 @@ Por encima de unos 190 km/h, el LC26 podría (en teoría) ir pegado al techo de 
 La semana que viene: el **efecto suelo**, de donde sale la mayor parte de la carga de un coche de 2026, los **flaps** y la **eficiencia** del coche entero.
 `,
       video: {
-        query: "F1 aerodynamics explained downforce basics",
-        why: "Busca un resumen general de la aerodinámica de un F1 para repasar.",
         watch: ["De dónde sale la carga en un F1 (alerones y suelo).", "Cuánta carga genera respecto a su peso.", "El compromiso carga-resistencia."],
       },
       practice: {

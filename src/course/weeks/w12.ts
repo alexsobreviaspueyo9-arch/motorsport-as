@@ -101,8 +101,6 @@ La rigidez al balanceo delante sale de un modelo simplificado ($k_{\\text{barra}
 </div>
 `,
       video: {
-        query: "anti roll bar springs load transfer understeer explained race car",
-        why: "Busca un vídeo que explique cómo las barras estabilizadoras y los muelles reparten la transferencia de carga (por ejemplo, de Driver61 o de un canal de ingeniería de competición).",
         watch: ["Por qué la transferencia total no cambia con las barras.", "La sensibilidad a la carga: por qué el eje más rígido pierde agarre.", "Qué hace un muelle blando en tracción."],
       },
       practice: {
@@ -185,8 +183,6 @@ Y con la toma de aire delantera al máximo (+3): disco delantero de 593 a **476 
 </div>
 `,
       video: {
-        query: "F1 brake bias explained steering wheel brake migration",
-        why: "Busca una explicación del reparto de frenada y de cómo lo cambian los pilotos de F1 durante la vuelta.",
         watch: ["Qué pasa si el reparto va muy adelante o muy atrás.", "Por qué los pilotos lo cambian curva a curva.", "Qué es la migración de frenada."],
       },
       practice: {
@@ -270,8 +266,6 @@ ${FIG_DIFF_T14}
 </div>
 `,
       video: {
-        query: "limited slip differential explained racing F1 differential entry mid exit",
-        why: "Busca una explicación del diferencial autoblocante y del diferencial por fases de un F1 moderno.",
         watch: ["Por qué un diferencial abierto pierde tracción.", "Qué pasa con un diferencial bloqueado en curva.", "Cómo ajustan los pilotos de F1 el diferencial de entrada y de salida."],
       },
       practice: {
@@ -344,8 +338,6 @@ Cada equipo apunta cada cambio:
 </div>
 `,
       video: {
-        query: "F1 practice session engineers setup changes explained",
-        why: "Busca un vídeo de cómo trabajan los ingenieros en unos entrenamientos libres (cambios de reglaje entre tandas).",
         watch: ["Cuánto tiempo tienen para cambiar el coche.", "Cómo deciden qué cambiar.", "El papel de la hoja de reglajes y del ingeniero de rendimiento."],
       },
       practice: {
@@ -409,8 +401,6 @@ Un informe de una página para el jefe de ingenieros:
 </div>
 `,
       video: {
-        query: "F1 setup explained compromise qualifying vs race",
-        why: "Busca un vídeo sobre el compromiso de reglaje entre clasificación y carrera.",
         watch: ["Por qué el reglaje de clasificación puede no servir en carrera.", "Qué riesgos miran los ingenieros.", "Cómo eligen el compromiso."],
       },
       practice: {

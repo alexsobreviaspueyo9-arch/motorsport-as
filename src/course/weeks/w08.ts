@@ -68,8 +68,6 @@ En suma, gana 0,24 s **porque se sale de los límites**. Con la trayectoria que 
 </div>
 `,
       video: {
-        query: "F1 track limits explained rule four wheels white line",
-        why: "Para ver cómo se aplica la regla de límites de pista y por qué es tan polémica.",
         watch: ["La regla de las cuatro ruedas fuera de la línea blanca.", "Cómo se detecta (cámaras, sensores en los pianos).", "Ejemplos de vueltas anuladas en clasificación."],
       },
       practice: {
@@ -167,8 +165,6 @@ midiendo $v_B/v_A$ en la **entrada y el vértice** (donde B va más rápido), no
 > Fíjate: aunque la vuelta sea más rápida, **la orden es ir más despacio**. Es una de las órdenes más difíciles de dar a un piloto, y una de las más importantes.
 `,
       video: {
-        query: "overdriving racing explained entry speed too fast slow exit",
-        why: "Busca un vídeo sobre «overdriving»: por qué ir más rápido en la entrada hace la vuelta más lenta.",
         watch: ["Cómo el coche se va largo cuando se entra demasiado rápido.", "Por qué la salida es más lenta.", "Cómo aprenden los pilotos a «ir más lento para ir más rápido» (slow in, fast out)."],
       },
       practice: {
@@ -265,9 +261,7 @@ Hay combinaciones peligrosas. Si un piloto entra pasado **y** acelera de más, e
 Con estas seis piezas puedes describir casi cualquier error de pilotaje de una curva. Y casi siempre aparecen **combinadas**.
 `,
       video: {
-        query: "racing combined errors corner analysis telemetry two mistakes",
-        why: "Busca análisis de vueltas donde se vea más de un error en la misma curva (entrada y salida).",
-        watch: ["Cómo separan los analistas la entrada de la salida en una misma curva.", "Cómo un error en la entrada provoca otro en la salida.", "Qué corrigen primero."],
+        watch: ["Cómo se ve cada error en la telemetría.", "Cómo un error en la entrada provoca otro en la salida.", "Qué corregirías primero."],
       },
       practice: {
         kind: "case",
@@ -339,8 +333,6 @@ Si te pasas (3 pasos o más), el piloto pasará **más lento** que la referencia
 Fíjate en la estructura: **lo bueno primero**, el problema con su **consecuencia**, la acción concreta y el **beneficio**.
 `,
       video: {
-        query: "slow in fast out racing explained",
-        why: "«Slow in, fast out» (entra despacio, sal rápido) es el principio que resume este caso.",
         watch: ["Por qué entrar algo más despacio permite salir más rápido.", "Ejemplos en los que un piloto pierde tiempo por entrar demasiado rápido.", "Cómo se combina con el vértice tardío."],
       },
       practice: {
@@ -410,9 +402,7 @@ Hacerlo en dos pasos te enseña cuánto cuesta cada error por separado: apúntal
 Hasta ahora, el coche era siempre el mismo y el problema era el piloto. A partir de la semana 9 el foco cambia: los **neumáticos**, el **balance**, el **reglaje mecánico**, el **motor**, la **aerodinámica** y la **estrategia**. Pasas de ingeniero de pista que entrena a un piloto a ingeniero que entiende y ajusta **el coche**.
 `,
       video: {
-        query: "how F1 engineers coach drivers data driver coaching",
-        why: "Busca cómo trabajan los ingenieros y los «driver coaches» con los pilotos usando datos.",
-        watch: ["Cómo combinan datos y vídeo onboard.", "Cómo adaptan el mensaje a cada piloto.", "Qué papel tiene el simulador."],
+        watch: ["Cómo trabaja el ingeniero de datos con el piloto.", "Cómo combinan datos y vídeo onboard.", "Qué le piden al piloto después de cada tanda."],
       },
       practice: {
         kind: "case",

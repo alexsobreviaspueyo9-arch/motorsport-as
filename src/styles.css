@@ -154,3 +154,8 @@ h2.part small { color: #6d7079; font-weight: 400; font-size: 13px; margin-left: 
 .flashcard.back { border-color: #c8f31d; cursor: default; }
 .flashcard .face { font-size: 17px; line-height: 1.5; }
 .grades { display: flex; gap: 8px; margin-top: 10px; }
+.video .yt { position: relative; width: 100%; max-width: 860px; aspect-ratio: 16 / 9; margin: 8px 0; border-radius: 8px; overflow: hidden; background: #000; }
+.video .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video .yt-link { display: block; text-decoration: none; }
+.video .yt-link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.video .yt-link span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #c8f31d; color: #111; font-weight: 600; padding: 10px 16px; border-radius: 6px; white-space: nowrap; }

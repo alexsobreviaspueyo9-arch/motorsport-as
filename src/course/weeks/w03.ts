@@ -119,9 +119,7 @@ El mismo μ ≈ 1,5 frenando a 268 km/h y girando a 61 km/h. La física cuadra.
 - **Carga**: cuanta más carga, un poco menos de μ (*sensibilidad a la carga*, semana 9).
 `,
       video: {
-        query: "how F1 tyres grip friction coefficient downforce explained",
-        why: "Para ver cómo se combinan el agarre del neumático y la carga aerodinámica.",
-        watch: ["Por qué un neumático de carreras agarra más que uno de calle.", "Qué significa que un F1 podría ir por el techo.", "Cómo afecta la temperatura al agarre."],
+        watch: ["Por qué la fuerza de rozamiento depende de la carga vertical.", "Qué significa el coeficiente μ.", "Por qué un neumático de carreras puede superar μ = 1."],
       },
       practice: {
         kind: "case",
@@ -229,8 +227,6 @@ Le quedan 1,8 g para girar: el 60 % del total, usando el 80 % para frenar.
 - Si **acelera mucho con el volante muy girado**: también se sale, esta vez por detrás. El coche **sobrevira** en la salida.
 `,
       video: {
-        query: "friction circle traction circle racing explained trail braking",
-        why: "Busca un vídeo que dibuje el círculo de fricción y muestre cómo se mueve el punto durante una curva.",
         watch: ["Cómo se mueve el punto por el borde del círculo en una curva bien hecha.", "Qué pasa cuando el piloto hace las cosas por separado.", "Por qué el trail braking aprovecha mejor el agarre."],
       },
       practice: {
@@ -322,8 +318,6 @@ Tres órdenes concretas sin haber visto una sola curva.
 </div>
 `,
       video: {
-        query: "g-g diagram racing data analysis friction circle telemetry",
-        why: "Busca algún ejemplo de diagrama g-g de un coche real o de simracing.",
         watch: ["La forma de la nube de un piloto rápido y de uno lento.", "La diferencia entre una nube redonda y una en cruz.", "Por qué la parte de acelerar es más pequeña."],
       },
       practice: {
@@ -446,8 +440,6 @@ A partir de unos 190 m de radio, $\\mu k r / m \\ge 1$: la curva se hace a fondo
 (Son aproximados: el piloto no va exactamente al límite en todos los puntos, y la curva no es un círculo perfecto.)
 `,
       video: {
-        query: "maximum cornering speed formula downforce racing physics",
-        why: "Para ver la fórmula de la velocidad en curva aplicada a coches reales.",
         watch: ["La fórmula v = √(μ·g·r) y de dónde sale.", "Cómo cambia con la carga aerodinámica.", "Por qué algunas curvas muy rápidas se hacen a fondo."],
       },
       practice: {
@@ -553,8 +545,6 @@ La relación $d \\propto v^2$ tiene una consecuencia práctica muy importante pa
 Si un reglaje (por ejemplo, menos carga aerodinámica) hace que el coche llegue **10 km/h más rápido** al final de una recta, el piloto tiene que **frenar antes**. Y además, con menos carga, frena menos fuerte. Son dos efectos que se suman, y lo verás en la semana 16 con el ingeniero aero.
 `,
       video: {
-        query: "F1 braking distance 300 to 0 km/h explained downforce",
-        why: "Para ver con imágenes lo corta que es una frenada de F1 y el papel de la aerodinámica.",
         watch: ["Cuántos metros necesita un F1 para frenar de 300 a 100 km/h.", "Cuánto ayuda el aire al principio de la frenada.", "Por qué la deceleración cae al final de la frenada."],
       },
       practice: {

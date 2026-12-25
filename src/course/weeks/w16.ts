@@ -48,8 +48,6 @@ En la telemetría, $k = F/v^2$ no es fijo: baja en las rectas (de 2,8 a 1,8-2,3)
 3. Al frenar el morro baja y al acelerar sube: el **cabeceo** cambia la altura de cada eje.
 `,
       video: {
-        query: "F1 downforce speed squared high speed corners vs low speed corners explained",
-        why: "Busca un vídeo sobre por qué la carga aerodinámica importa sobre todo en curvas rápidas.",
         watch: ["La carga frente a la velocidad.", "Curvas lentas (mecánica) frente a rápidas (aero).", "Cómo cambia el reglaje según el circuito."],
       },
       practice: {
@@ -126,9 +124,7 @@ En muchos coches el balance no es igual a 150 que a 300 km/h. Además cambia al 
 </div>
 `,
       video: {
-        query: "aerodynamic balance F1 front wing adjustment understeer high speed",
-        why: "Busca un vídeo sobre el balance aerodinámico y los ajustes del alerón delantero en las paradas.",
-        watch: ["Qué es el balance aerodinámico.", "Por qué se ajusta el alerón delantero en las paradas.", "La estabilidad en curvas rápidas."],
+        watch: ["Qué es el balance aerodinámico y cómo se calcula.", "Qué pasa si añades carga solo en un eje.", "Cómo afecta el balance a la estabilidad en curvas rápidas."],
       },
       practice: {
         kind: "aero",
@@ -200,8 +196,6 @@ Abre en la recta de meta (hasta unos 380 m), en la recta de la T3 a la T4 (de un
 El aerodinamicista de 2026 tiene que diseñar **dos coches**: uno para curva y otro para recta, y que la transición entre ellos sea suave y segura (que el coche no pierda la cola al cerrar los alerones en la frenada).
 `,
       video: {
-        query: "F1 2026 active aerodynamics X-mode Z-mode explained",
-        why: "Busca un vídeo sobre la aerodinámica activa del reglamento de 2026 (modo recta y modo curva).",
         watch: ["Cómo se mueven los alerones.", "Dónde se puede usar el modo recta.", "Qué cambia para los pilotos y los ingenieros."],
       },
       practice: {
@@ -272,8 +266,6 @@ Así sabes **dónde** se gana y se pierde, y no solo cuánto.
 4. Comprobar en pista y en el visor **dónde** gana o pierde cada cambio.
 `,
       video: {
-        query: "F1 trackside aerodynamicist job explained aero rake flow vis",
-        why: "Busca un vídeo sobre el trabajo de un ingeniero de aerodinámica en pista (pintura de visualización, rastrillos de sensores).",
         watch: ["Los rastrillos de sensores (aero rakes) y la pintura flow-vis.", "Cómo se comprueba en pista lo que dijo el CFD.", "Cómo se elige el paquete aero."],
       },
       practice: {
@@ -336,8 +328,6 @@ Encuentra el reglaje aerodinámico más rápido del LC26 en RISE (paquete, alero
 </div>
 `,
       video: {
-        query: "F1 setup qualifying low drag vs downforce decision engineers",
-        why: "Busca un vídeo sobre cómo deciden los equipos el reglaje aero de un fin de semana.",
         watch: ["El compromiso entre clasificación y carrera.", "Cómo influye el aire sucio en carrera.", "Por qué a veces eligen más carga de la ideal a una vuelta."],
       },
       practice: {

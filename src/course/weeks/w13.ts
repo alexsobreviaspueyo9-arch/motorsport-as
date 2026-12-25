@@ -78,8 +78,6 @@ A baja velocidad casi toda la potencia acelera el coche (pero el límite suele s
 - **Gas al 100 %** y aceleración longitudinal que va bajando según sube la velocidad: menos aceleración con la misma potencia, porque $a \\approx P/(m v)$ y el aire frena más.
 `,
       video: {
-        query: "torque vs horsepower explained engineering",
-        why: "Busca una explicación clara de la diferencia entre par y potencia (Engineering Explained o similar).",
         watch: ["La fórmula P = T·ω.", "Por qué se cambia de marcha cerca del máximo de potencia y no del de par.", "Qué es una curva de motor."],
       },
       practice: {
@@ -173,8 +171,6 @@ $$\\frac{n_{\\text{después}}}{n_{\\text{antes}}} = \\frac{i_{\\text{marcha}+1}}
 De 3.ª a 4.ª: $1{,}7155/2{,}0334 = 0{,}84$. Cambiando a 12 000 rpm, el motor cae a unas 10 100 rpm.
 `,
       video: {
-        query: "F1 gearbox explained gear ratios seamless shift",
-        why: "Busca un vídeo sobre la caja de cambios de un F1 (cambio sin interrupción, 8 marchas, relaciones fijas para la temporada).",
         watch: ["Qué es un cambio seamless.", "Por qué las relaciones son fijas para toda la temporada.", "Cómo se eligen las marchas para un circuito."],
       },
       practice: {
@@ -247,8 +243,6 @@ Más carga aerodinámica (alerones más inclinados) = más agarre en curva, pero
 Si la potencia no cambia, $v_{\\text{máx}} \\propto (C_D A)^{-1/3}$: un 3 % menos de resistencia da un 1 % más de punta (unos 3 km/h a 313 km/h). Por eso los equipos persiguen cada pequeño ahorro de resistencia en los circuitos rápidos como Monza.
 `,
       video: {
-        query: "F1 top speed drag power cubed explained Monza low downforce",
-        why: "Busca un vídeo sobre la velocidad punta, la resistencia y los reglajes de poca carga (Monza).",
         watch: ["Por qué la potencia necesaria crece con v³.", "Qué cambian los equipos para Monza.", "El compromiso carga-resistencia."],
       },
       practice: {
@@ -344,8 +338,6 @@ El volante tiene modos de energía, como en un F1 real:
 </div>
 `,
       video: {
-        query: "F1 2026 power unit explained MGU-K 350 kW energy deployment",
-        why: "Busca un vídeo oficial (F1 o FIA) o técnico sobre la unidad de potencia de 2026.",
         watch: ["Por qué casi la mitad de la potencia es eléctrica.", "Qué pasa al quitar el MGU-H.", "Cómo afecta la gestión de energía a la conducción y a los adelantamientos."],
       },
       practice: {
@@ -407,8 +399,6 @@ Con 4 MJ (11,4 s a 350 kW), ¿dónde los gastarías? Pista: mira dónde el coche
 </div>
 `,
       video: {
-        query: "F1 energy management explained deployment harvest lap",
-        why: "Busca un análisis de la gestión de energía en una vuelta de F1 (dónde se carga y dónde se gasta).",
         watch: ["Dónde recuperan energía los coches.", "Dónde la despliegan.", "Cómo cambia en clasificación y en carrera."],
       },
       practice: {

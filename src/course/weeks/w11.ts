@@ -65,8 +65,6 @@ Se encienden solo **cerca del límite**: si las ruedas van por debajo del 85 % d
 </div>
 `,
       video: {
-        query: "understeer vs oversteer explained racing car",
-        why: "Busca un vídeo con animaciones de subviraje y sobreviraje (Driver61, Chris Harris o similar).",
         watch: ["Qué eje pierde agarre en cada caso.", "Por qué el sobreviraje es inestable.", "Cómo corrige el piloto cada uno (contravolante, levantar)."],
       },
       practice: {
@@ -154,8 +152,6 @@ $$\\delta = \\frac{L}{R} + K \\cdot a_y$$
 La pendiente $K$ (en grados por g) es el **gradiente de subviraje**. $K > 0$: subvirador. $K = 0$: neutro. $K < 0$: sobrevirador. Es el número con el que un ingeniero resume el balance de un coche en una tarde de pruebas.
 `,
       video: {
-        query: "steering angle yaw rate lateral acceleration understeer gradient explained",
-        why: "Busca una explicación del gradiente de subviraje (por ejemplo, de un curso de dinámica vehicular o de un canal de ingeniería).",
         watch: ["El ángulo de Ackermann L/R.", "Cómo se calcula el gradiente de subviraje en un ensayo en círculo.", "Qué significa K positivo, cero y negativo."],
       },
       practice: {
@@ -238,8 +234,6 @@ Las soluciones serían distintas: para el vértice, barra delantera más blanda 
 En cada fase se mira la media del subviraje y el sobreviraje (o, en un coche real, de $\\delta - L/R$).
 `,
       video: {
-        query: "corner entry mid corner exit balance race car setup explained",
-        why: "Busca una explicación del balance por fases de curva (entrada, vértice, salida) y qué partes del reglaje afectan a cada una.",
         watch: ["Por qué el coche tiende a sobrevirar a la entrada al frenar.", "Qué afecta al vértice (barras, aero).", "El sobreviraje de tracción a la salida."],
       },
       practice: {
@@ -323,8 +317,6 @@ Los pilotos son muy sensibles a que les digan que el problema son ellos. Un buen
 3. **Si el problema se repite** con la conducción correcta, entonces se toca el coche.
 `,
       video: {
-        query: "F1 race engineer driver feedback understeer data debrief",
-        why: "Busca un vídeo sobre cómo trabaja un ingeniero de pista con el piloto (debrief) o radios de equipo explicadas.",
         watch: ["Cómo traduce el ingeniero las sensaciones del piloto a datos.", "Cómo se decide si se toca el coche.", "El tono de la comunicación."],
       },
       practice: {
@@ -391,8 +383,6 @@ Un informe de ingeniero tiene siempre la misma forma:
 </div>
 `,
       video: {
-        query: "race engineer debrief report telemetry understeer oversteer",
-        why: "Busca cualquier vídeo de un debrief técnico o de análisis de telemetría de un piloto real.",
         watch: ["Cómo ordenan la información.", "Qué canales enseñan.", "Qué cambios proponen."],
       },
       practice: {

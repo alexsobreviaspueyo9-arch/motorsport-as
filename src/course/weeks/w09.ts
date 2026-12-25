@@ -102,8 +102,6 @@ En nuestro laboratorio, por cada rueda:
 Y el estado del neumático (desgaste, presión) lo verás en las tandas largas de la semana 10.
 `,
       video: {
-        query: "how racing tyres work contact patch grip explained",
-        why: "Busca un vídeo que explique cómo agarra un neumático de carreras: adhesión, deformación y temperatura.",
         watch: ["El tamaño de la huella de contacto.", "La diferencia entre adhesión e histéresis.", "Por qué la goma de carreras necesita estar caliente."],
       },
       practice: {
@@ -200,8 +198,6 @@ $$F_y \\approx C_\\alpha \\cdot \\alpha$$
 $C_\\alpha$ es la **rigidez a la deriva** (*cornering stiffness*), en N/°. Un neumático más rígido da más fuerza con menos ángulo: responde más rápido al volante. La rigidez depende de la carga, la presión, la temperatura y la construcción del neumático.
 `,
       video: {
-        query: "tire slip angle explained cornering force",
-        why: "Uno de los vídeos de ingeniería del automóvil más útiles. Busca uno con animación de la huella retorciéndose.",
         watch: ["Por qué la rueda no va exactamente hacia donde apunta.", "Cómo se genera la fuerza lateral con la deformación de la huella.", "Qué pasa cuando el ángulo es demasiado grande."],
       },
       practice: {
@@ -296,8 +292,6 @@ $$\\kappa = \\frac{240 \\times 0{,}36 - 22{,}2}{22{,}2} = \\frac{86{,}4 - 22{,}2
 </div>
 `,
       video: {
-        query: "tire slip ratio explained braking lock up traction",
-        why: "Busca un vídeo que explique el slip ratio y la curva de fuerza longitudinal del neumático.",
         watch: ["Por qué el máximo de frenada está con un poco de deslizamiento, no con cero ni con la rueda bloqueada.", "Qué es un plano en el neumático (flat spot).", "Cómo dosifica el piloto para no bloquear."],
       },
       practice: {
@@ -387,8 +381,6 @@ A 4° el neumático da el **85 %** de su fuerza máxima. Para sacar el 15 % que 
 - **El simulador** (como el del laboratorio) usa curvas así para cada neumático. Lo que ves en la telemetría sale de ellas.
 `,
       video: {
-        query: "Pacejka magic formula tire model explained",
-        why: "Busca una explicación de la fórmula mágica de Pacejka con gráficas de la curva.",
         watch: ["Qué significa cada coeficiente (B, C, D, E).", "La forma de la curva lateral y longitudinal.", "Cómo se ajusta a medidas reales de neumáticos."],
       },
       practice: {
@@ -492,8 +484,6 @@ Es la base del reglaje mecánico: lo practicarás con el **ingeniero de mecánic
 5. **Carga**: transferencia $m a h / t$; μ baja con la carga; el reparto se ajusta con barras y muelles.
 `,
       video: {
-        query: "lateral load transfer explained anti roll bar understeer oversteer",
-        why: "Busca un vídeo que explique la transferencia lateral de carga y cómo las barras estabilizadoras cambian el balance.",
         watch: ["Por qué el peso se va a las ruedas exteriores.", "Qué es la sensibilidad a la carga.", "Por qué una barra delantera más dura da más subviraje."],
       },
       practice: {

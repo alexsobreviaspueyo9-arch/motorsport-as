@@ -104,9 +104,7 @@ Así que tu trabajo como ingeniero es estimar **qué porcentaje de deceleración
 Los pilotos reales frenan con referencias visuales: los **carteles de distancia** (100, 50 m antes de la curva), una marca en el asfalto, el final de un piano. Cuando un ingeniero le dice "frena 10 m más tarde", el piloto lo traduce a "medio cartel después". Por eso las órdenes tienen que ser **concretas y medibles**.
 `,
       video: {
-        query: "F1 braking point analysis onboard brake boards explained",
-        why: "Para ver cómo usan los pilotos reales los carteles de distancia y cómo se comparan frenadas entre pilotos.",
-        watch: ["Los carteles de 100 y 50 m antes de las curvas.", "Cómo comparan los analistas el punto de frenada de dos pilotos.", "Por qué un piloto con neumáticos fríos frena antes."],
+        watch: ["Cómo frenan distintos pilotos: pico fuerte o frenada más larga.", "Cómo se compara la frenada de dos pilotos en la misma curva.", "Por qué el estilo de frenada cambia cómo gira el coche."],
       },
       practice: {
         kind: "case",
@@ -214,8 +212,6 @@ No hay una cantidad perfecta: depende de la curva y del coche.
 > El piloto alumno ya hace trail braking siempre, como la referencia. Pero cuando analices pilotos reales (o tu propio pilotaje en el simulador), es lo primero que hay que mirar después del punto de frenada.
 `,
       video: {
-        query: "trail braking explained racing technique weight transfer",
-        why: "Es una de las técnicas más explicadas del motorsport. Busca un vídeo con animaciones de la transferencia de peso.",
         watch: ["Cómo se mueve el peso del coche al frenar.", "Por qué el coche gira mejor con un poco de freno.", "Qué pasa si se suelta el freno de golpe o si se mantiene demasiado."],
       },
       practice: {
@@ -305,9 +301,7 @@ Conclusión en una línea: *«T2: B frena X m antes con un pico del Y %, misma m
 </div>
 `,
       video: {
-        query: "how to analyse braking data telemetry motorsport tutorial",
-        why: "Busca un tutorial de análisis de frenada (de MoTeC, simracing o una escuela de ingenieros).",
-        watch: ["En qué orden miran los canales.", "Cómo distinguen frenar de más de entrar pasado.", "Qué otros canales usan (deceleración, temperatura de frenos)."],
+        watch: ["En qué orden mira los canales.", "Cómo usa la superposición de vueltas para encontrar dónde se pierde.", "Qué canales añade para entender una frenada (freno, deceleración)."],
       },
       practice: {
         kind: "case",
@@ -395,9 +389,7 @@ Cuando lo resuelvas, escribe en tus apuntes un **informe de sesión** de tres l�
 > *Caso 1. Diagnóstico: frena de más en T3 (34 m antes, pico 40 % frente a 61 %) y T14 (24 m antes, 41 % frente a 61 %). Órdenes: ... Resultado: ... en N salidas.*
 `,
       video: {
-        query: "F1 race engineer radio driver feedback braking corner",
-        why: "Escucha cómo hablan de verdad un ingeniero y un piloto sobre las frenadas: mensajes cortos, concretos y con números.",
-        watch: ["Mensajes del tipo «puedes frenar más tarde en la 3».", "Cómo el ingeniero da un dato y no una opinión.", "Cuántas cosas le dice a la vez (pocas)."],
+        watch: ["Lo cortos que son los mensajes.", "Cómo el ingeniero da un dato y no una opinión.", "Cuántas cosas le dice a la vez (pocas)."],
       },
       practice: {
         kind: "case",
@@ -477,8 +469,6 @@ Respuesta de manual: el delta para confirmar dónde exactamente; punto de frenad
 </div>
 `,
       video: {
-        query: "F1 brake by wire brake balance explained",
-        why: "Un adelanto de la semana 12: cómo se reparte la frenada entre los ejes en un F1 moderno.",
         watch: ["Qué es el reparto de frenada y por qué el piloto lo cambia curva a curva.", "Cómo afecta el sistema híbrido a la frenada trasera.", "Por qué los discos tienen que estar a cierta temperatura."],
       },
       practice: {

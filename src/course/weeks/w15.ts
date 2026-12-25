@@ -61,8 +61,6 @@ Muy cerca del suelo pasan cosas malas:
 Por eso los coches de efecto suelo llevan suspensiones **muy rígidas** (lo viste en la semana 12: 5,5 Hz): la plataforma tiene que estar a una altura casi constante. El aerodinamicista y el ingeniero de mecánica trabajan juntos en esto.
 `,
       video: {
-        query: "F1 ground effect explained venturi tunnels porpoising 2022",
-        why: "Busca un vídeo sobre el efecto suelo de los F1 de 2022 en adelante y el porpoising.",
         watch: ["Los túneles de Venturi y el difusor.", "Por qué el suelo es más eficiente que los alerones.", "Qué es el porpoising y cómo se arregló."],
       },
       practice: {
@@ -126,8 +124,6 @@ Un flap muy inclinado da más carga, pero:
 </div>
 `,
       video: {
-        query: "multi element wing slot flap explained F1 DRS",
-        why: "Busca una explicación de los alerones de varios elementos (ranura, flap) y del DRS.",
         watch: ["Por qué la ranura retrasa la pérdida.", "Cuántos elementos tienen los alerones de un F1.", "Qué hace el DRS (o el alerón activo de 2026)."],
       },
       practice: {
@@ -199,8 +195,6 @@ Gana dos centésimas: poco, para lo que cuesta fabricarla. En un circuito lento 
 </div>
 `,
       video: {
-        query: "F1 drag reduction aerodynamic efficiency downforce drag trade off explained",
-        why: "Busca un vídeo sobre la eficiencia aerodinámica y el compromiso carga-resistencia en F1.",
         watch: ["Qué partes del coche dan más resistencia.", "Por qué se habla de eficiencia y no solo de carga.", "Cómo cambian los paquetes según el circuito."],
       },
       practice: {
@@ -256,8 +250,6 @@ En pista, el ángulo efectivo del alerón cambia: al frenar el morro baja, al ac
 </div>
 `,
       video: {
-        query: "F1 low downforce vs high downforce rear wing Monza Monaco comparison",
-        why: "Busca una comparación visual de los alerones de Monza y de Mónaco.",
         watch: ["Cuánto cambian los alerones entre circuitos.", "Qué gana y qué pierde cada uno.", "Por qué los equipos llevan varias especificaciones."],
       },
       practice: {
@@ -299,8 +291,6 @@ En pista, el ángulo efectivo del alerón cambia: al frenar el morro baja, al ac
 Correlación CFD-pista: ¿el coche va a la altura que suponía el CFD? (la carga depende mucho de la altura), ¿el balance ha cambiado y el coche ahora subvira?, ¿la carga llega a velocidades donde sirve?, ¿hay más resistencia de la prevista? En los equipos, la **correlación** entre túnel, CFD y pista es un trabajo entero.
 `,
       video: {
-        query: "F1 CFD wind tunnel track correlation explained",
-        why: "Busca un vídeo sobre la correlación entre CFD, túnel de viento y pista en F1.",
         watch: ["Qué es la correlación.", "Por qué a veces una pieza no funciona en pista.", "Los límites de horas de túnel y CFD del reglamento."],
       },
       practice: { kind: "none", steps: ["Escribe la respuesta a la pregunta de entrevista en tus apuntes, con tus palabras.", "Haz el **test de la semana**."] },

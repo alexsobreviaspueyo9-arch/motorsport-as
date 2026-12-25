@@ -54,8 +54,6 @@ Un piloto de F1 en una tanda limpia tiene una σ de 0,1-0,2 s; un piloto aficion
 Para saber si una diferencia es real, una regla rápida: el error de la media es $\\sigma/\\sqrt{N}$. Con σ = 0,3 s y 9 vueltas, ±0,1 s.
 `,
       video: {
-        query: "F1 race pace analysis explained long run consistency",
-        why: "Busca un análisis de ritmo de carrera de F1 (por ejemplo, de un canal de datos como F1 Tempo o Peter Windsor).",
         watch: ["Cómo se limpian las vueltas.", "Cómo se compara el ritmo de dos pilotos.", "Por qué la vuelta rápida no siempre dice quién ganará."],
       },
       practice: {
@@ -133,8 +131,6 @@ $$\\Delta T = 5 \\times 0{,}022 \\times 25 = 2{,}75\\ \\text{s}$$
 Levantar el pie 100-200 m antes del punto de frenada y dejar que el coche ruede gasta mucho menos combustible y pierde poco tiempo, porque el coche ya iba a frenar. Además, en 2026, el MGU-K recupera energía mientras el coche rueda. Es uno de los primeros mensajes de radio que oirás en cualquier carrera.
 `,
       video: {
-        query: "F1 fuel load lap time effect lift and coast explained",
-        why: "Busca un vídeo sobre el efecto del combustible en el tiempo por vuelta y el «lift and coast».",
         watch: ["Cuánto cuesta cada kilo de combustible.", "Qué es lift and coast.", "Por qué los equipos no llenan el depósito."],
       },
       practice: {
@@ -209,8 +205,6 @@ Lecturas:
 En la F1 real, en carrera seca hay que usar **al menos dos compuestos distintos**: el "medio sin parar" no estaría permitido. Entonces la pregunta pasa a ser *qué dos compuestos y cuándo cambiar*. Nuestro laboratorio no tiene esa regla, pero puedes simularla tú.
 `,
       video: {
-        query: "F1 pit stop strategy explained one stop vs two stop",
-        why: "Busca una explicación de cómo se decide entre una y dos paradas en F1.",
         watch: ["Cuánto cuesta una parada en tiempo.", "Cómo influye la degradación en el número de paradas.", "La regla de los dos compuestos."],
       },
       practice: {
@@ -284,8 +278,6 @@ Con esa ventaja, para ganar 1 s de distancia harían falta $1/0{,}024 = 42$ vuel
 El estratega lleva todo esto en un **modelo de carrera** que actualiza cada vuelta. Es un trabajo de datos, probabilidades y decisiones rápidas: muy parecido a la gestión de un proyecto con incertidumbre.
 `,
       video: {
-        query: "F1 undercut overcut explained strategy",
-        why: "Busca una explicación del undercut y el overcut con un ejemplo de carrera real.",
         watch: ["Cuándo funciona el undercut.", "Cuándo funciona el overcut.", "El papel del coche de seguridad en las paradas."],
       },
       practice: {
@@ -347,8 +339,6 @@ Objetivo, plan, ventana, alternativas y riesgos: en cinco líneas. Igual que un 
 </div>
 `,
       video: {
-        query: "F1 strategy team race weekend how strategists work simulations",
-        why: "Busca un vídeo sobre cómo trabajan los estrategas de F1 (simulaciones Monte Carlo, la sala de estrategia).",
         watch: ["Cuántas simulaciones hacen.", "Quién toma la decisión en carrera.", "Cómo comunican el plan al piloto."],
       },
       practice: {

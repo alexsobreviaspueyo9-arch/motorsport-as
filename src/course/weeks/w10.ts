@@ -100,8 +100,6 @@ Al calentarse, el aire del neumático se dilata y la **presión sube** (ley de l
 Para que el neumático empiece cerca de su ventana, los equipos usan **mantas calefactoras** en el garaje (hasta 70 °C en F1). Aun así, la **vuelta de salida** sirve para terminar de calentarlos. En nuestras tandas, la **primera vuelta** es siempre la más lenta (0,2-0,5 s): los neumáticos todavía no están en temperatura.
 `,
       video: {
-        query: "F1 tyre temperature window explained graining blistering",
-        why: "Busca un vídeo de Pirelli o de un canal técnico sobre la ventana de temperatura de los neumáticos de F1.",
         watch: ["Qué pasa cuando un neumático está frío (graining).", "Qué pasa cuando se pasa de temperatura (blistering, degradación térmica).", "Por qué se usan mantas calefactoras."],
       },
       practice: {
@@ -206,8 +204,6 @@ Prácticamente igual que la vuelta 2: **el medio casi no se degrada** en 28 vuel
 </div>
 `,
       video: {
-        query: "F1 tyre degradation explained fuel corrected lap times cliff",
-        why: "Busca un análisis de ritmo de carrera que explique la degradación, el efecto del combustible y el «cliff».",
         watch: ["La diferencia entre desgaste y degradación.", "Por qué los tiempos bajan al principio de una carrera (combustible).", "Qué es el precipicio (cliff) del neumático."],
       },
       practice: {
@@ -310,8 +306,6 @@ El ingeniero puede **cuidar** los neumáticos con el coche:
 - **El piloto**: gestionar (levantar antes, acelerar más suave) cuesta tiempo por vuelta pero alarga la tanda.
 `,
       video: {
-        query: "F1 tyre compounds explained soft medium hard Pirelli strategy",
-        why: "Busca una explicación de los compuestos de Pirelli y cómo se eligen en una carrera.",
         watch: ["La gama de compuestos (C1 a C6) y los colores.", "La regla de usar dos compuestos en carrera.", "Cómo influye la temperatura de la pista."],
       },
       practice: {
@@ -393,8 +387,6 @@ donde $q$ es el consumo por vuelta. Con ese modelo puede comparar estrategias si
 Un reglaje que es más rápido en una vuelta puede ser **peor en carrera** si calienta o gasta más los neumáticos. Por eso los equipos comparan reglajes también en tandas largas. En la semana 12 lo harás con el ingeniero de mecánica.
 `,
       video: {
-        query: "F1 practice long run analysis race pace explained",
-        why: "Busca un análisis de las tandas largas de unos entrenamientos libres (muchos canales lo hacen cada viernes).",
         watch: ["Cómo limpian los tiempos (vueltas con tráfico, errores).", "Cómo comparan el ritmo de los equipos.", "Cómo estiman la degradación de cada compuesto."],
       },
       practice: {
@@ -464,9 +456,7 @@ Temperatura de los traseros (¿por encima de la ventana?), desgaste trasero (¿c
 </div>
 `,
       video: {
-        query: "F1 tyre engineer role race weekend explained",
-        why: "Busca qué hace un ingeniero de neumáticos en un equipo de F1 durante un fin de semana.",
-        watch: ["Cómo miden las temperaturas y el desgaste al volver al garaje.", "Cómo deciden las presiones.", "Cómo trabajan con el estratega."],
+        watch: ["Cómo se preparan y montan los neumáticos en el circuito.", "Cómo se controlan las presiones y las mantas.", "Qué datos miden los técnicos al volver el coche."],
       },
       practice: {
         kind: "strategy",
